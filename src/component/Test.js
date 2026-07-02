@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Clock3, Info } from "lucide-react";
+import { ChevronDown, Clock3, Info, ShieldCheck } from "lucide-react";
 import Career from "./Career";
 import ResultCard from "./ResultCard";
 import Header from "./Header";
@@ -119,33 +119,33 @@ const Test = () => {
 
 
     return (
-        <div className="diagnostic-page min-h-screen bg-[#0A0A0A] text-white">
+        <div className="diagnostic-page min-h-screen bg-[#0E1319] text-white">
 
-            <Header />
+            <Header confidential />
             {phase === "questions" && counter <= 8 && (
-                <main className="diagnostic-quiz-main px-6 py-10">
-                    <div className="diagnostic-quiz-card max-w-6xl mx-auto border border-[#1f2937] rounded-2xl bg-[#050C17] px-8 md:px-20 py-16">
+                <main className="diagnostic-quiz-main px-4 py-8 md:px-6">
+                    <div className="diagnostic-quiz-card max-w-6xl mx-auto border border-white/10 rounded-2xl bg-[#0A101B] px-5 md:px-20 py-10 md:py-16">
 
                         {/* Progress */}
                         <div className="diagnostic-progress w-full max-w-2xl md:max-w-4xl mx-auto">
-                            <div className="diagnostic-progress-label text-center text-[#D4A24A] text-xl mb-4">
+                            <div className="diagnostic-progress-label text-center text-[#D9A44A] text-[17px] mb-4">
                                 Question {counter} of 8
                             </div>
-                            <div className="h-2 bg-[#1f2937] rounded-full overflow-hidden">
+                            <div className="h-[5px] bg-[#272D38] rounded-full overflow-hidden">
                                 <div
-                                    className="h-full bg-[#D4A24A] transition-all duration-500"
-                                    style={{ width: `${((counter - 1) / 8) * 100}%` }}
+                                    className="h-full rounded-full bg-gradient-to-r from-[#C9923B] to-[#E8B563] transition-all duration-500"
+                                    style={{ width: `${(counter / 8) * 100}%` }}
                                 />
                             </div>
-                            <div className="diagnostic-time flex justify-center items-center gap-2 text-gray-400 mt-6">
-                                <Clock3 size={18} />
+                            <div className="diagnostic-time flex justify-center items-center gap-2 text-gray-400 text-[15px] mt-5">
+                                <Clock3 size={17} />
                                 <span>Takes ~5 minutes</span>
                             </div>
                         </div>
 
                         {/* Category */}
-                        <div className="diagnostic-category text-center mt-16">
-                            <span className="uppercase tracking-[0.25em] text-[#D4A24A] text-sm font-semibold">
+                        <div className="diagnostic-category text-center mt-12 md:mt-16">
+                            <span className="uppercase tracking-[0.25em] text-[#D9A44A] text-[14px] md:text-[15px] font-semibold">
                                 {p}
                             </span>
                         </div>
@@ -163,27 +163,38 @@ const Test = () => {
                         </div>
 
                         {/* Note */}
-                        <div className="diagnostic-note !flex !visible justify-center mt-10 !opacity-100">
-                            <div className="flex items-center gap-2 text-gray-500">
-                                <Info size={16} />
+                        <div className="diagnostic-note flex justify-center mt-8 md:mt-10">
+                            <div className="flex items-center gap-2 text-gray-500 text-center text-[14px] md:text-[15px]">
+                                <Info size={16} className="shrink-0" />
                                 <span>There are no right answers. Go with what feels most true right now.</span>
                             </div>
                         </div>
 
                         {/* Score grid */}
-                        <div className="diagnostic-score-area max-w-5xl mx-auto mt-14">
+                        <div className="diagnostic-score-area max-w-5xl mx-auto mt-10 md:mt-14">
                             <div className="diagnostic-score-grid grid grid-cols-5 md:grid-cols-10 gap-3">
-                                {[1,2,3,4,5,6,7,8,9,10].map(n => (
-                                    <button
-                                        key={n}
-                                        onClick={confirm}
-                                        className={`!h-14 !w-full !flex !items-center !justify-center !rounded-xl !border-2 !border-[#D4A24A] !text-xl !font-semibold !cursor-pointer !transition-all !duration-200 hover:!bg-[#D4A24A] hover:!text-black ${message && msg === n ? "!bg-[#D4A24A] !text-black" : "!bg-transparent !text-[#D4A24A]"}`}
-                                    >
-                                        {n}
-                                    </button>
-                                ))}
+                                {[1,2,3,4,5,6,7,8,9,10].map(n => {
+                                    const selected = message && msg === n;
+                                    return (
+                                        <div key={n} className="relative">
+                                            {selected && (
+                                                <ChevronDown
+                                                    size={18}
+                                                    className="absolute -top-6 left-1/2 hidden -translate-x-1/2 text-[#D9A44A] md:block"
+                                                />
+                                            )}
+                                            <button
+                                                onClick={confirm}
+                                                aria-pressed={selected}
+                                                className={`h-14 w-full flex items-center justify-center rounded-xl border text-[20px] font-medium transition-all duration-200 hover:bg-[#D9A44A] hover:text-[#161005] ${selected ? "border-[#E8B563] bg-gradient-to-b from-[#E8B563] to-[#D9A44A] text-[#161005] shadow-[0_0_18px_rgba(217,164,74,0.35)]" : "border-[#D9A44A]/80 bg-transparent text-[#D9A44A]"}`}
+                                            >
+                                                {n}
+                                            </button>
+                                        </div>
+                                    );
+                                })}
                             </div>
-                            <div className="flex justify-between mt-5 text-gray-400 text-xl">
+                            <div className="flex justify-between mt-5 text-gray-400 text-[15px] md:text-[16px]">
                                 <span>Strong No</span>
                                 <span>Strong Yes</span>
                             </div>
@@ -199,6 +210,15 @@ const Test = () => {
                                     />
                                 )}
                             </div>
+
+                            {!message && (
+                                <div className="mt-10 border-t border-white/10 pt-6 md:mt-12">
+                                    <div className="flex items-center justify-center gap-2 text-[14px] text-gray-400">
+                                        <ShieldCheck size={16} className="text-[#D9A44A]" />
+                                        <span>Your responses are confidential.</span>
+                                    </div>
+                                </div>
+                            )}
                         </div>
 
                     </div>
