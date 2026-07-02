@@ -31,36 +31,56 @@ function computeDiagnostic(rawScores) {
   };
 
   const keys = Object.keys(scores);
+  
   const highTieBreakOrder = { strengths: 1, value: 2, positioning: 3, next_move: 4, trust: 5, identity: 6, evidence: 7, leverage: 8 };
   const lowTieBreakOrder = { identity: 1, evidence: 2, leverage: 3, trust: 4, positioning: 5, value: 6, strengths: 7, next_move: 8 };
+  
   const contradictionPriority = {
     high_capability_low_leverage: 1,
     high_positioning_low_evidence: 2,
     high_value_low_evidence: 3,
     high_value_low_leverage: 4,
     high_next_move_low_identity: 5,
-    high_positioning_low_identity: 6,
-    high_trust_low_positioning: 7
+    high_identity_low_next_move: 6,
+    high_positioning_low_identity: 7,
+    high_identity_low_positioning: 8,
+    high_trust_low_positioning: 9,
+    high_positioning_low_trust: 10,
+    high_evidence_low_positioning: 11,
+    high_leverage_low_capability: 12,
+    high_leverage_low_value: 13
   };
 
   const pairs = [
     { key: 'high_capability_low_leverage', a: 'strengths', b: 'leverage' },
+    { key: 'high_leverage_low_capability', a: 'leverage', b: 'strengths' },
     { key: 'high_positioning_low_evidence', a: 'positioning', b: 'evidence' },
+    { key: 'high_evidence_low_positioning', a: 'evidence', b: 'positioning' },
     { key: 'high_value_low_evidence', a: 'value', b: 'evidence' },
     { key: 'high_value_low_leverage', a: 'value', b: 'leverage' },
+    { key: 'high_leverage_low_value', a: 'leverage', b: 'value' },
     { key: 'high_next_move_low_identity', a: 'next_move', b: 'identity' },
+    { key: 'high_identity_low_next_move', a: 'identity', b: 'next_move' },
     { key: 'high_positioning_low_identity', a: 'positioning', b: 'identity' },
-    { key: 'high_trust_low_positioning', a: 'trust', b: 'positioning' }
+    { key: 'high_identity_low_positioning', a: 'identity', b: 'positioning' },
+    { key: 'high_trust_low_positioning', a: 'trust', b: 'positioning' },
+    { key: 'high_positioning_low_trust', a: 'positioning', b: 'trust' }
   ];
 
   const patternMap = {
     high_capability_low_leverage: 'under_deployed',
+    high_leverage_low_capability: 'overextended_execution',
     high_positioning_low_evidence: 'visible_under_proven',
+    high_evidence_low_positioning: 'proven_under_seen',
     high_value_low_evidence: 'narrative_under_proven',
     high_value_low_leverage: 'clear_but_under_deployed',
+    high_leverage_low_value: 'active_but_under_defined',
     high_next_move_low_identity: 'direction_without_foundation',
+    high_identity_low_next_move: 'strong_foundation_weak_direction',
     high_positioning_low_identity: 'visible_weak_foundation',
-    high_trust_low_positioning: 'trusted_under_positioned'
+    high_identity_low_positioning: 'strong_core_under_positioned',
+    high_trust_low_positioning: 'trusted_under_positioned',
+    high_positioning_low_trust: 'visible_under_trusted'
   };
 
   const getBand = (score) => {
@@ -71,12 +91,20 @@ function computeDiagnostic(rawScores) {
   };
 
   const getBandWeight = (bandA, bandB) => {
-    const sortedPair = [bandA, bandB].sort().join('_');
-    if (sortedPair === 'high_low') return 3;
-    if (sortedPair === 'low_mid') return 2;
-    if (sortedPair === 'high_mid') return 1;
-    if (sortedPair === 'low_very_high' || sortedPair === 'mid_very_high') return 4;
-    return 0;
+    const pair = [bandA, bandB].sort();
+    const map = {
+      'high_low': 3, 
+      'low_mid': 2, 
+      'high_mid': 1,
+      'low_very_high': 4, 
+      'mid_very_high': 4, // Fixed string literal mapping from 'id_very_high'
+      'high_very_high': 2,
+      'very_high_very_high': 1, 
+      'high_high': 1, 
+      'mid_mid': 0, 
+      'low_low': 0
+    };
+    return map[`${pair[0]}_${pair[1]}`] ?? 0;
   };
 
   const topAssets = [...keys].sort((a, b) => {
@@ -89,21 +117,49 @@ function computeDiagnostic(rawScores) {
     return scores[a] - scores[b];
   }).slice(0, 3);
 
-  const contradictionScores = pairs.map(pair => {
-    const gap = Math.abs(scores[pair.a] - scores[pair.b]);
-    const weight = getBandWeight(getBand(scores[pair.a]), getBand(scores[pair.b]));
-    return { key: pair.key, gap, weight, total: gap + weight };
-  });
+  const contradictionScores = [];
 
-  contradictionScores.sort((a, b) => {
-    if (a.total !== b.total) return b.total - a.total;
-    if (a.gap !== b.gap) return b.gap - a.gap;
-    return contradictionPriority[a.key] - contradictionPriority[b.key];
-  });
+  for (const pair of pairs) {
+    const scoreA = scores[pair.a];
+    const scoreB = scores[pair.b];
 
-  const dominantContradiction = contradictionScores[0].key;
-  const secondaryContradiction = contradictionScores[1].key;
-  const patternFamily = patternMap[dominantContradiction];
+    // Rule 1: Contradictions are explicitly directional
+    if (scoreA <= scoreB) continue;
+
+    // Rule 2: Ignore weak variations (under 2 raw score points)
+    const gap = scoreA - scoreB;
+    if (gap < 2) continue;
+
+    // Rule 3: Apply system band weight mapping rules
+    const weight = getBandWeight(getBand(scoreA), getBand(scoreB));
+
+    contradictionScores.push({
+      key: pair.key,
+      gap,
+      weight,
+      total: gap + weight
+    });
+  }
+
+  // Handle flat profiles safely using structural defaults
+  let dominantContradiction = 'mixed_pattern';
+  let secondaryContradiction = null;
+
+  if (contradictionScores.length > 0) {
+    contradictionScores.sort((a, b) => {
+      if (a.total !== b.total) return b.total - a.total;
+      if (a.gap !== b.gap) return b.gap - a.gap;
+      
+      const pA = contradictionPriority[a.key] ?? 999;
+      const pB = contradictionPriority[b.key] ?? 999;
+      return pA - pB;
+    });
+
+    dominantContradiction = contradictionScores[0].key;
+    secondaryContradiction = contradictionScores[1] ? contradictionScores[1].key : null;
+  }
+
+  const patternFamily = patternMap[dominantContradiction] ?? 'mixed_pattern';
 
   const stateGroups = {
     clarity: ['identity', 'value', 'strengths', 'next_move'],
@@ -131,7 +187,6 @@ function computeDiagnostic(rawScores) {
   };
 }
 
-// PROMPT UPDATED AND CONTEXT ALIGNED WITH PREVIOUS ARRAY EXPECTATIONS
 const SYSTEM_PROMPT = `
 You are a professional leverage pattern interpreter.
 
@@ -261,37 +316,64 @@ What may become possible if the pattern becomes clearer.
 EXPANDED RULES
 ====================
 
-Expanded must explain meaning, not just comparison.
+Expanded must unfold the pattern in layers.
 
-Each sentence must do at least one:
-- explain what a gap may cause
-- explain what a mismatch may look like at work
-- explain what may be blocked, slowed, hidden, or weakened
+It is one main pattern seen from deeper angles.
+
+Do not treat it as random points.
+Do not repeat the same idea in new words.
+
+Use this order:
+
+1. Main Pattern (2 sentences)
+Use the dominant contradiction.
+Explain the main gap and what it means.
+
+2. Pressure Layer (2 sentences)
+Use the secondary contradiction.
+Show how it adds weight or makes the main gap harder.
+
+3. Bigger Pattern (2 sentences)
+Use the systemic tension.
+Show the wider pattern around the person’s work.
+
+4. Combined Effect (1–2 sentences)
+Show what all three together may lead to:
+- slower trust
+- missed chances
+- weaker results
+- hidden value
+- delayed growth
+
+Each layer must add something new.
+
+Each layer must go deeper.
 
 BANNED:
 - score summaries
 - one-category summaries
-- pure comparisons with no consequence
+- repeated points
+- pure comparison without meaning
 
 REQUIRED:
-- at least 4 sentences connect two categories
-- at least 4 sentences explain a clear consequence
-- at least 1 sentence explains the main contradiction simply
+- main contradiction must lead
+- secondary contradiction must deepen
+- systemic tension must widen
+- final lines must show the bigger cost or hidden effect
+
+Write in simple Grade 4–6 English.
+Make each point easy to picture in real work.
 
 ====================
-OUTPUT FORMAT
+OUTPUT
 ====================
 
-Return ONLY valid JSON matching this schema setup:
+Return ONLY valid JSON:
 
 {
   "your_pattern": {
     "title": "Your Pattern",
-    "value": "",
-    "summary": [
-      "Brief baseline summary sentence one.",
-      "Brief baseline summary sentence two."
-    ]
+    "value": ""
   },
   "what_this_pattern_suggests": {
     "title": "What This Pattern Suggests",
@@ -310,9 +392,17 @@ Return ONLY valid JSON matching this schema setup:
     "title": "What This May Open Up",
     "points": []
   },
+  "audit_bridge": {
+    "title": "What This Still Doesn’t Explain",
+    "body": [
+      "These scores can show the pattern, but not the deeper story behind it.”
+“Your work history — the choices you made, the wins you earned, the trust you built, and the patterns that kept showing up — often hold the clearest clues to your real strengths, missed opportunities, and strongest next move.”
+“That is what the Professional Leverage Audit™ is built to uncover."
+    ]
+  }
 }
 
-No markdown wrappers.
+No markdown.
 No extra prose.
 
 ====================
@@ -322,29 +412,26 @@ LENGTH
 your_pattern.value
 2–5 words
 
-your_pattern.summary
-exactly 2 items in the array
-
 short
-2–3 sentences (items in the array)
-max 70 words total
+2–3 sentences
+max 80 words
 
 expanded
-6–8 sentences (items in the array)
-max 22 words each string
-max 160 words total
+7–8 sentences
+max 22 words each
+max 180 words
 
 quiet_costs
-exactly 2 points
-8–18 words each
+2-3 points
+12–20 words each
 
 hidden_value
-exactly 2–3 points
-8–18 words each
+2–3 points
+12–20 words each
 
 open_up
-exactly 2 points
-10–20 words each
+2-3 points
+12–20 words each
 `;
 
 const RESPONSE_FORMAT = {
