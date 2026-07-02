@@ -97,7 +97,7 @@ function computeDiagnostic(rawScores) {
       'low_mid': 2, 
       'high_mid': 1,
       'low_very_high': 4, 
-      'mid_very_high': 4, // Fixed string literal mapping from 'id_very_high'
+      'mid_very_high': 4,
       'high_very_high': 2,
       'very_high_very_high': 1, 
       'high_high': 1, 
@@ -123,14 +123,11 @@ function computeDiagnostic(rawScores) {
     const scoreA = scores[pair.a];
     const scoreB = scores[pair.b];
 
-    // Rule 1: Contradictions are explicitly directional
     if (scoreA <= scoreB) continue;
 
-    // Rule 2: Ignore weak variations (under 2 raw score points)
     const gap = scoreA - scoreB;
     if (gap < 2) continue;
 
-    // Rule 3: Apply system band weight mapping rules
     const weight = getBandWeight(getBand(scoreA), getBand(scoreB));
 
     contradictionScores.push({
@@ -141,7 +138,6 @@ function computeDiagnostic(rawScores) {
     });
   }
 
-  // Handle flat profiles safely using structural defaults
   let dominantContradiction = 'mixed_pattern';
   let secondaryContradiction = null;
 
@@ -294,72 +290,49 @@ Avoid vague phrases like:
 SECTION ROLES
 ====================
 
-Pattern Name:
-Short label for the main pattern.
+your_pattern:
+- title: "Your Pattern"
+- value: 2–5 words naming the main pattern.
+- summary: Array of exactly 2 simple sentences explaining the baseline.
 
-Short:
-State the core pattern.
+what_this_pattern_suggests:
+- title: "What This Pattern Suggests"
+- short: Array of 2–3 short sentences showing the immediate pattern gap.
+- expanded: Array of 6–8 short sentences (max 22 words each) unfolding the deep layers.
 
-Expanded:
-Explain what the pattern means, what it may cause, and what may be blocked.
+what_may_be_quietly_costing_you:
+- title: "What May Be Quietly Costing You"
+- points: Array of exactly 2 concrete points (12–20 words each) showing the friction.
 
-Quiet Costs:
-What this pattern may quietly take away.
+where_hidden_value_may_be_sitting:
+- title: "Where Hidden Value May Be Sitting"
+- points: Array of 2–3 concrete points (12–20 words each) showing unmapped assets.
 
-Hidden Value:
-Where value may be sitting but not fully used.
-
-Open Up:
-What may become possible if the pattern becomes clearer.
+what_this_may_open_up:
+- title: "What This May Open Up"
+- points: Array of exactly 2 concrete points (12–20 words each) showing new outcomes.
 
 ====================
 EXPANDED RULES
 ====================
 
-Expanded must unfold the pattern in layers.
-
+Expanded must unfold the pattern in layers inside the array.
 It is one main pattern seen from deeper angles.
+Do not treat it as random points. Do not repeat the same idea in new words.
 
-Do not treat it as random points.
-Do not repeat the same idea in new words.
+Use this sequence for the array strings:
+1. Main Pattern (2 elements/sentences): Use dominant_contradiction. Explain the main gap and its raw impact.
+2. Pressure Layer (2 elements/sentences): Use secondary_contradiction. Show how it adds weight to the main gap.
+3. Bigger Pattern (2 elements/sentences): Use systemic_tension. Map out the wider workflow landscape.
+4. Combined Effect (1–2 elements/sentences): Show what all indicators combined lead to in daily work.
 
-Use this order:
-
-1. Main Pattern (2 sentences)
-Use the dominant contradiction.
-Explain the main gap and what it means.
-
-2. Pressure Layer (2 sentences)
-Use the secondary contradiction.
-Show how it adds weight or makes the main gap harder.
-
-3. Bigger Pattern (2 sentences)
-Use the systemic tension.
-Show the wider pattern around the person’s work.
-
-4. Combined Effect (1–2 sentences)
-Show what all three together may lead to:
-- slower trust
-- missed chances
-- weaker results
-- hidden value
-- delayed growth
-
-Each layer must add something new.
-
-Each layer must go deeper.
+Each element must add something new and go deeper.
 
 BANNED:
 - score summaries
 - one-category summaries
 - repeated points
 - pure comparison without meaning
-
-REQUIRED:
-- main contradiction must lead
-- secondary contradiction must deepen
-- systemic tension must widen
-- final lines must show the bigger cost or hidden effect
 
 Write in simple Grade 4–6 English.
 Make each point easy to picture in real work.
@@ -368,70 +341,67 @@ Make each point easy to picture in real work.
 OUTPUT
 ====================
 
-Return ONLY valid JSON:
+Return ONLY valid JSON matching this structure exactly. No markdown, no prose.
 
 {
   "your_pattern": {
     "title": "Your Pattern",
-    "value": ""
+    "value": "Name of Pattern",
+    "summary": [
+      "First sentence baseline.",
+      "Second sentence baseline definition."
+    ]
   },
   "what_this_pattern_suggests": {
     "title": "What This Pattern Suggests",
-    "short": [],
-    "expanded": []
+    "short": [
+      "First core sentence.",
+      "Second core sentence."
+    ],
+    "expanded": [
+      "Layer 1 sentence.",
+      "Layer 1 consequence.",
+      "Layer 2 sentence.",
+      "Layer 2 consequence.",
+      "Layer 3 sentence.",
+      "Layer 3 consequence.",
+      "Layer 4 combined effect.",
+      "Layer 4 concrete consequence."
+    ]
   },
   "what_may_be_quietly_costing_you": {
     "title": "What May Be Quietly Costing You",
-    "points": []
+    "points": [
+      "First cost consequence point.",
+      "Second cost consequence point."
+    ]
   },
   "where_hidden_value_may_be_sitting": {
     "title": "Where Hidden Value May Be Sitting",
-    "points": []
+    "points": [
+      "First value point.",
+      "Second value point."
+    ]
   },
   "what_this_may_open_up": {
     "title": "What This May Open Up",
-    "points": []
-  },
-  "audit_bridge": {
-    "title": "What This Still Doesn’t Explain",
-    "body": [
-      "These scores can show the pattern, but not the deeper story behind it.”
-“Your work history — the choices you made, the wins you earned, the trust you built, and the patterns that kept showing up — often hold the clearest clues to your real strengths, missed opportunities, and strongest next move.”
-“That is what the Professional Leverage Audit™ is built to uncover."
+    "points": [
+      "First opening speed point.",
+      "Second opening speed point."
     ]
   }
 }
 
-No markdown.
-No extra prose.
-
 ====================
-LENGTH
+LENGTH LIMITS
 ====================
 
-your_pattern.value
-2–5 words
-
-short
-2–3 sentences
-max 80 words
-
-expanded
-7–8 sentences
-max 22 words each
-max 180 words
-
-quiet_costs
-2-3 points
-12–20 words each
-
-hidden_value
-2–3 points
-12–20 words each
-
-open_up
-2-3 points
-12–20 words each
+your_pattern.value: 2–5 words
+short: 2-3 array items, max 80 words total
+expanded: 6-8 array items, max 22 words per item, max 180 words total
+quiet_costs.points: exactly 2 items, 12–20 words per item
+hidden_value.points: 2-3 items, 12–20 words per item
+open_up.points: exactly 2 items, 12–20 words per item
 `;
 
 const RESPONSE_FORMAT = {
@@ -599,6 +569,7 @@ module.exports = async function handler(req, res) {
     const openaiMs = Date.now() - openaiStartedAt;
     const output = extractOutputText(response);
 
+  // Remaining execution timing metrics and response delivery
     if (!output) {
       throw new Error("No output returned");
     }
