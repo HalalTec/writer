@@ -152,14 +152,14 @@ const Test = () => {
 
                         {/* Question */}
                         <div className="diagnostic-question max-w-4xl mx-auto text-center mt-6">
-                            {counter === 1 && <Career question="Can you clearly define who you are professionally beyond your title?" clarifier="Most professionals can explain what they've done. Far fewer can explain the deeper pattern underneath it." />}
-                            {counter === 2 && <Career question="Can you clearly explain the value you create?" clarifier="If your value takes too long to understand, it often gets underestimated." />}
-                            {counter === 3 && <Career question="Have you properly extracted the proof of your value from your career?" clarifier="Wins, trust, and outcomes are not just memories. They are evidence." />}
-                            {counter === 4 && <Career question="Do you know the strengths that drive your best results?" clarifier="The abilities that create your best results often feel normal to you." />}
-                            {counter === 5 && <Career question="Do you understand what people repeatedly trust you with?" clarifier="Repeated trust is rarely random." />}
-                            {counter === 6 && <Career question="Does the way you present yourself reflect the full depth of what you've built?" clarifier="Many strong professionals carry far more value than their current positioning shows." />}
-                            {counter === 7 && <Career question="Do you know what your strongest next move should be?" clarifier="More experience often creates more options. Not always more clarity." />}
-                            {counter === 8 && <Career question="Are your strongest assets being used where they create the highest return?" clarifier="Being busy is not the same as being leveraged." />}
+                            {counter === 1 && <Career question="How clearly can you explain who you are professionally beyond your title?" clarifier="If someone asked what makes you valuable at your best, could you explain it simply and clearly?" />}
+                            {counter === 2 && <Career question="How clearly can you explain the value you create?" clarifier="Could someone quickly understand what you do well, what problem you solve, and why it matters?" />}
+                            {counter === 3 && <Career question="How easy is it to point to proof of your value?" clarifier="Think about your strongest wins, outcomes, trust moments, and real results." />}
+                            {counter === 4 && <Career question="How well do you know the strengths behind your best results?" clarifier="Think about the abilities that keep helping you win, even if they now feel normal." />}
+                            {counter === 5 && <Career question="How clearly do you see what people keep trusting you with?" clarifier="Look at the kinds of problems, decisions, or responsibilities people keep bringing to you." />}
+                            {counter === 6 && <Career question="How well does the way you present yourself match the value you carry?" clarifier="Think about how you show up in conversations, online, and when explaining your work." />}
+                            {counter === 7 && <Career question="How clear are you on what your best next move is?" clarifier="Think about your next step in your career, leadership, business, or personal direction." />}
+                            {counter === 8 && <Career question="How well are your strongest strengths being used where they matter most?" clarifier="Think about where your time, energy, and skill are going right now." />}
                         </div>
 
                         {/* Note */}

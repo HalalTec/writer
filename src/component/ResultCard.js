@@ -2,56 +2,56 @@ import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 
 const descriptions = {
   "Identity Clarity": [
-    ["You mostly describe your job, not who you are.", "Your deeper edge feels hard to name.", "Your full professional story still feels unclear."],
-    ["You can explain your experience, but not your deeper pattern.", "Your identity still feels tied to titles and roles.", "You know you have value, but your edge is still fuzzy."],
-    ["You know who you are, but some parts are still hard to explain.", "Your story is strong, but not fully sharp yet.", "Some deeper value may still be sitting in the background."],
-    ["You know your professional identity very well.", "Your deeper value is easy to name.", "Your career feels clear and grounded."]
+    ["Your title carries most of your identity.", "It is hard to explain what makes you different.", "Your career feels full, but the deeper meaning still feels unclear."],
+    ["You can explain parts of your value, but not the full picture.", "Your identity still feels tied to roles and responsibilities.", "You know there is more depth there, but it is hard to name."],
+    ["You have a strong sense of who you are professionally.", "Most of your deeper value is clear to you.", "A few important parts may still be sitting in the background."],
+    ["You can explain your deeper professional identity clearly.", "Your value feels grounded beyond your title.", "You know exactly what makes you strong."]
   ],
   "Value Articulation": [
-    ["It is hard to explain what you really bring.", "People may not quickly see your strongest value.", "Your message may feel vague."],
-    ["You can explain your value, but it takes time.", "Your message is not always sharp enough.", "People need extra time to understand your best value."],
-    ["Your value is mostly clear.", "You explain yourself well, but it could be tighter.", "Some parts of your message still need sharpening."],
-    ["People quickly understand your value.", "Your message is easy to explain.", "What you bring feels clear and strong."]
+    ["It is hard to explain your value simply.", "People may not quickly understand your strongest contribution.", "Your message can feel unclear or too broad."],
+    ["You can explain your value, but it often takes too long.", "Some important parts get lost in the explanation.", "Your message still needs sharper shape."],
+    ["Your value is mostly clear and easy to explain.", "People usually understand what you bring.", "A few parts could still be tighter."],
+    ["Your value is easy to explain and easy to understand.", "People quickly get what makes you strong.", "Your message feels sharp and credible."]
   ],
   "Evidence Visibility": [
-    ["Your wins feel buried.", "Your proof is not well gathered.", "It may be hard to show strong examples quickly."],
-    ["You have proof, but some of it is scattered.", "Not all of your strongest work is easy to find.", "Some key evidence may still be hidden."],
-    ["Your proof is strong.", "Some important wins may still be missing.", "Your evidence is good, but not fully organized."],
-    ["Your proof is easy to find.", "Your best wins are well gathered.", "You can quickly show strong evidence of your value."]
+    ["Your strongest proof feels buried or scattered.", "It is hard to quickly point to your best work.", "A lot of your evidence still lives in memory."],
+    ["You have strong proof, but it is not well gathered.", "Some important wins are still hard to access.", "Your evidence is there, but not easy to use."],
+    ["Your strongest wins are mostly clear and visible.", "You can point to real proof when needed.", "Some valuable evidence may still be hidden."],
+    ["Your proof is clear, organized, and easy to access.", "Your best wins are easy to show.", "Your career evidence strongly supports your value."]
   ],
   "Signature Strength Recognition": [
-    ["You may not know your strongest repeat strengths.", "What comes easy may not feel valuable.", "Your best abilities may still be hard to spot."],
-    ["You know some strengths, but not the full pattern.", "Some key strengths still feel too normal.", "You may be missing your biggest advantages."],
-    ["Your strengths are mostly clear.", "Some familiar strengths may still be easy to overlook.", "There may still be hidden strengths in plain sight."],
-    ["You know your strongest abilities well.", "You can spot your strengths fast.", "You know what keeps driving your best results."]
+    ["You may not fully know what drives your best results.", "Some of your strongest abilities feel too normal to notice.", "Your biggest strengths may still be hidden from you."],
+    ["You know some of your strengths, but not the full pattern.", "A few key strengths may still be easy to miss.", "You may be underestimating some important advantages."],
+    ["Your strongest abilities are mostly clear to you.", "You know what helps you win most often.", "A few strengths may still be hiding in plain sight."],
+    ["You know your strongest abilities very well.", "You can quickly spot the patterns behind your best results.", "Your strengths feel clear and repeatable."]
   ],
   "Trust Pattern Awareness": [
-    ["You may not notice your trust patterns.", "The same problems may keep coming to you.", "You may not yet see what that means."],
-    ["You see some trust patterns, but not all.", "People rely on you in ways you may not fully notice.", "The pattern is there, but still blurry."],
-    ["You can see what people trust you with.", "The pattern is mostly clear.", "There may still be deeper meaning inside it."],
-    ["You clearly know what people trust you with.", "The trust pattern is easy to spot.", "You can clearly see where your value is strongest."]
+    ["You may not notice what people keep relying on you for.", "The pattern may be happening without your awareness.", "Some of your strongest trust signals may be going unseen."],
+    ["You notice some repeated trust, but not the full pattern.", "People rely on you in ways you may not fully understand.", "There is a pattern there, but it is still blurry."],
+    ["You can mostly see where trust keeps forming around you.", "The pattern is becoming clearer.", "There may still be deeper meaning inside it."],
+    ["You clearly know what people trust you with.", "You can spot the pattern quickly.", "That trust gives strong clues about your deeper value."]
   ],
   "Positioning Strength": [
-    ["Your outside image may feel smaller than your real value.", "People may not quickly see the depth you bring.", "Your positioning may be holding your career back."],
-    ["Some of your value is visible, but not all of it.", "Important parts of your story may still be missing.", "You may not fully sound like the level you've reached."],
-    ["Your positioning is strong, but not complete.", "People can see your value, but maybe not your full depth.", "There may still be stronger ways to frame what you do."],
-    ["Your outside image matches your real value well.", "People quickly understand your depth.", "Your positioning feels strong, clear, and credible."]
+    ["Your outside image feels smaller than your real value.", "People may not quickly see your depth.", "Your positioning may be limiting your growth."],
+    ["Some of your value is visible, but not all of it.", "Parts of your story may still be missing.", "You may not fully sound like the level you have reached."],
+    ["Your positioning is strong in many areas.", "People can see your value, but maybe not your full depth.", "There may still be stronger ways to frame your work."],
+    ["Your outside image matches your real value well.", "People quickly understand your depth.", "Your positioning feels sharp, clear, and strong."]
   ],
   "Next-Move Clarity": [
-    ["Your next move feels foggy or stuck.", "You may know you want more, but not what comes next.", "Too many choices may be creating pressure."],
-    ["You have good options, but no clear best one.", "You may feel pulled in different directions.", "Your next step still needs sharper shape."],
-    ["Your direction is mostly clear.", "You still have some open questions.", "The path ahead feels real, but not fully locked in."],
-    ["Your next move feels clear and grounded.", "You know what path makes the most sense.", "Your decision feels steady, not uncertain."]
+    ["Your next move feels unclear or heavy.", "You know you want more, but not what comes next.", "The options may feel confusing."],
+    ["You have options, but no clear best one yet.", "You may feel pulled in different directions.", "Your next step still needs more clarity."],
+    ["Your direction is mostly clear.", "A few questions still remain.", "The path ahead feels real, but not fully settled."],
+    ["Your next move feels clear and grounded.", "You know what makes the most sense now.", "Your direction feels steady and strong."]
   ],
   "Leverage Utilization": [
-    ["A lot of your energy may be going into low-return work.", "Your strongest assets may not be fully used.", "You may be working hard without enough return."],
-    ["Some of your strengths are working well, but not all.", "There may be more upside than your current setup is capturing.", "Your effort may not be aimed at your highest-return work yet."],
-    ["Your leverage is strong, but not fully stretched.", "You are using your strengths well, but there may still be more in them.", "There may still be room to raise your return."],
-    ["Your strongest assets are being used in smart ways.", "Your effort feels well placed.", "Your experience is likely compounding well."]
+    ["A lot of your energy may be going into the wrong places.", "Your strongest strengths may not be fully used.", "You may be working hard without enough return."],
+    ["Some of your strengths are being used well.", "Others may still be underused.", "There may be more upside than your current setup is giving you."],
+    ["Your strengths are being used well in many areas.", "Your effort feels mostly well placed.", "There may still be room to get more from your experience."],
+    ["Your strongest strengths are being used in the right places.", "Your effort feels smart and well placed.", "Your experience is compounding well."]
   ]
 };
 
-const bands = ["1–3", "4–6", "7–8", "9–10"];
+const bands = ["1-3", "4-6", "7-8", "9-10"];
 const getBandIndex = (score) => score <= 3 ? 0 : score <= 6 ? 1 : score <= 8 ? 2 : 3;
 
 export default function ResultCard({ category, score, onAdjust, onConfirm }) {
@@ -70,7 +70,7 @@ export default function ResultCard({ category, score, onAdjust, onConfirm }) {
           <div className="flex-1 text-center md:text-left">
             <h2 className="text-[#D9A44A] text-[19px] md:text-[21px] font-semibold mb-4">A {bands[bandIndex]} in {category} often looks like:</h2>
             <ul className="space-y-3 text-gray-300 text-[14px] md:text-[15px] leading-relaxed text-left">
-              {bullets.map((bullet) => <li key={bullet} className="flex gap-3"><span className="text-[#D9A44A]">•</span><span>{bullet}</span></li>)}
+              {bullets.map((bullet) => <li key={bullet} className="flex gap-3"><span className="text-[#D9A44A]">&bull;</span><span>{bullet}</span></li>)}
             </ul>
           </div>
         </div>
