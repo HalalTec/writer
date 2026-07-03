@@ -115,8 +115,8 @@ export default function Email() {
   }, [navigate]);
 
   return (
-    <div className="diagnostic-page min-h-screen bg-[#070d16] text-white">
-      <Header />
+    <div className="diagnostic-page min-h-screen bg-[#0E1319] text-white">
+      <Header confidential="Your results are private and confidential." />
 
       {loading && (
         <main className="flex min-h-[70vh] items-center justify-center px-6">

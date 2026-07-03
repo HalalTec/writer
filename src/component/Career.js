@@ -1,11 +1,11 @@
 const Career = ({ question, clarifier }) => {
     return (
-        <div className="mb-10">
-            <h2 className="text-3xl lg:text-4xl font-serif leading-snug text-white mb-5">
+        <div className="mb-6 md:mb-10">
+            <h2 className="font-serif text-[30px] md:text-[38px] font-medium leading-[1.2] text-[#F5F1E8] mb-5">
                 {question}
             </h2>
             {clarifier && (
-                <p className="text-white text-sm">
+                <p className="text-gray-400 text-[15px] md:text-[16px] leading-[1.6]">
                     {clarifier}
                 </p>
             )}

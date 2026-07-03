@@ -1,37 +1,92 @@
-import { Lock } from "lucide-react";
+import { Lock, Users, ShieldCheck } from "lucide-react";
+
+function CTACard() {
+  return (
+    <div className="relative rounded-xl border border-[#D9A44A]/35 bg-[#0B121C] px-6 pb-10 pt-16 text-center md:px-16 md:pb-12">
+
+      {/* PL circle bridging the top border */}
+      <div className="absolute -top-7 left-1/2 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full border border-[#D9A44A] bg-[#0B121C] font-serif text-xl text-[#D9A44A]">
+        PL
+      </div>
+
+      <h2 className="font-serif text-[30px] font-medium leading-tight tracking-tight text-[#F5F1E8] md:text-[42px]">
+        Ready to uncover what's been hidden?
+      </h2>
+
+      <a
+        href="/wheel"
+        className="mt-8 inline-flex items-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-8 py-4 text-[16px] font-semibold text-[#161005] transition duration-300 hover:from-[#EFC078] hover:to-[#E0AC53] md:text-[17px]"
+      >
+        Start Your Free 5-Minute Diagnostic
+        <span aria-hidden="true" className="text-xl leading-none">→</span>
+      </a>
+
+      <div className="mt-6 flex items-center justify-center gap-2 text-sm text-gray-400">
+        <Lock size={14} className="text-[#D9A44A]" />
+        <span>Your results are immediate.</span>
+      </div>
+    </div>
+  );
+}
+
+function MobileTrustBlock({ Icon, title, children }) {
+  return (
+    <div className="flex flex-col items-center px-6 text-center">
+      <Icon size={34} strokeWidth={1.4} className="text-[#D9A44A]" />
+      <h3 className="mt-4 font-serif text-[16px] font-semibold tracking-[0.18em] text-[#D9A44A]">
+        {title}
+      </h3>
+      <p className="mt-4 max-w-[320px] text-[16px] leading-[1.7] text-gray-200">
+        {children}
+      </p>
+    </div>
+  );
+}
 
 export default function CTASection() {
   return (
-    <section className="w-full mb-0 bg-[#050B14] px-6 pt-20 pb-0">
-      <div className="max-w-6xl mx-auto">
+    <section className="w-full px-5 pb-10 pt-14 sm:px-8 md:pb-14 md:pt-20">
+      <div className="mx-auto max-w-5xl">
+        <CTACard />
 
-        {/* Main Card */}
-        <div className="relative border border-[#3A2E20] rounded-md bg-[#07111B] pt-16 pb-10 px-8 md:px-16 text-center">
+        {/* Mobile-only trust sections */}
+        <div className="mt-14 space-y-12 md:hidden">
+          <MobileTrustBlock Icon={Users} title="BUILT FOR AMBITIOUS PROFESSIONALS">
+            Join thousands of high-achievers who are uncovering hidden blind
+            spots and unlocking their next level.
+          </MobileTrustBlock>
 
-          {/* PL Circle Connected To Top Border */}
-          <div className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full border border-[#C89B43] bg-[#07111B] flex items-center justify-center text-[#C89B43] font-serif text-xl">
-            PL
-          </div>
+          <div className="mx-auto h-px w-32 bg-[#D9A44A]/30" />
 
-          {/* Title */}
-          <h2 className="text-center text-white font-serif text-[28px] md:text-[42px] font-light tracking-tight leading-tight">
-            Ready to uncover what’s been hidden?
-          </h2>
+          <MobileTrustBlock Icon={ShieldCheck} title="PRIVATE. SECURE. RESPECTFUL.">
+            Your responses are confidential and used only to generate your
+            personalized results.
+          </MobileTrustBlock>
 
-          {/* Button */}
-          <a
-            href="/wheel"
-            className="inline-block mt-8 bg-[#D9A44A] text-black font-semibold px-8 py-4 rounded-md hover:bg-[#c89435] transition"
-          >
-            Start Your Free 5-Minute Diagnostic →
-          </a>
+          <div className="mx-auto h-px w-32 bg-[#D9A44A]/30" />
 
-          {/* Footer Note */}
-          <div className="flex items-center justify-center gap-2 mt-5 text-gray-400 text-sm">
-            <Lock size={14} className="text-[#C89B43]" />
-            <span>Your results are immediate.</span>
-          </div>
+          <CTACard />
         </div>
+
+        {/* Footer */}
+        <footer className="mt-14 bg-transparent p-0 md:mt-16">
+          <div className="mb-6 flex items-center justify-center gap-3 md:hidden">
+            <div className="flex h-9 w-9 items-center justify-center border border-[#D9A44A] font-serif text-lg text-[#D9A44A]">
+              PL
+            </div>
+            <div className="flex flex-col">
+              <span className="font-serif text-[15px] font-semibold tracking-[0.18em] text-[#D9A44A]">
+                <span className="text-[#EDE6D6]">PROF</span>LEVERAGE
+              </span>
+              <span className="mt-[2px] text-[6px] tracking-[0.28em] text-gray-400">
+                CLARITY. LEVERAGE. NEXT LEVEL.
+              </span>
+            </div>
+          </div>
+          <p className="text-center text-sm text-gray-500">
+            © 2024 ProfLeverage. All rights reserved.
+          </p>
+        </footer>
       </div>
     </section>
   );

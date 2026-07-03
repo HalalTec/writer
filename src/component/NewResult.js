@@ -2,26 +2,38 @@ import { useState } from "react";
 import {
   Lightbulb,
   ChevronDown,
-  AlertTriangle,
+  TriangleAlert,
   Gem,
-  Compass,
+  ArrowUpRight,
   ArrowRight,
   Calendar,
   User,
   Fingerprint,
-  Sparkles,
+  Sparkle,
 } from "lucide-react";
 import ScoreSnapshot from "./ScoreSnapshot";
 
+const GOLD = "#D9A44A";
+const GREEN = "#7ED9A6";
+
 const BulletList = ({ items }) => (
-  <ul className="space-y-3 text-left text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+  <ul className="space-y-3 text-left text-[14px] leading-[1.6] text-slate-300 sm:text-[15px]">
     {items.map((item, index) => (
-      <li key={index} className="flex items-start gap-2 text-left">
-        <span className="shrink-0 text-[#D4A44B]" aria-hidden="true">•</span>
+      <li key={index} className="flex items-start gap-3 text-left">
+        <span className="shrink-0 text-slate-400" aria-hidden="true">•</span>
         <span>{item}</span>
       </li>
     ))}
   </ul>
+);
+
+const IconBadge = ({ Icon, color, size = 44, iconSize = 20 }) => (
+  <div
+    className="flex shrink-0 items-center justify-center rounded-full border"
+    style={{ width: size, height: size, borderColor: `${color}66` }}
+  >
+    <Icon style={{ color }} size={iconSize} strokeWidth={1.6} />
+  </div>
 );
 
 export default function NewResult({ interpretation, scores }) {
@@ -35,26 +47,29 @@ export default function NewResult({ interpretation, scores }) {
     what_this_may_open_up: possibilities,
   } = interpretation;
 
-
-  
   return (
-    <section className="mx-auto max-w-6xl space-y-8 px-6 py-10">
-      <div className="rounded-2xl border border-[#1B2A45] bg-[#08111F] px-6 py-10 text-center shadow-[0_0_40px_rgba(0,0,0,0.4)] md:px-8">
-        <div className="mb-4 flex justify-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#D4A44B]/30 bg-[#0C1728]">
-            <Sparkles className="h-5 w-5 text-[#D4A44B]" />
+    <section className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 md:py-10">
+
+      {/* Pattern hero */}
+      <div className="rounded-2xl border border-white/10 bg-[#10161F] px-6 py-12 text-center md:px-8">
+        <div className="mb-5 flex justify-center">
+          <div
+            className="flex h-14 w-14 items-center justify-center rounded-full border border-[#D9A44A]/60"
+            style={{ filter: "drop-shadow(0 0 12px rgba(217,164,74,0.45))" }}
+          >
+            <Sparkle className="h-6 w-6 text-[#D9A44A]" strokeWidth={1.4} />
           </div>
         </div>
 
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-[#D4A44B]">
+        <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.3em] text-[#D9A44A] md:text-sm">
           {pattern.title}
         </p>
 
-        <h1 className="font-serif text-3xl text-white sm:text-4xl md:text-5xl">
+        <h1 className="font-serif text-[34px] font-medium leading-tight text-[#F5F1E8] sm:text-5xl md:text-[52px]">
           {pattern.value}
         </h1>
 
-        <div className="mt-4 space-y-1 text-base leading-relaxed text-slate-300 sm:text-base">
+        <div className="mt-5 space-y-1 text-[16px] leading-relaxed text-slate-300 md:text-[18px]">
           {pattern.summary.map((line, index) => (
             <p key={index}>{line}</p>
           ))}
@@ -63,23 +78,24 @@ export default function NewResult({ interpretation, scores }) {
 
       <ScoreSnapshot scores={scores} />
 
-      <div className="rounded-xl border border-[#1B2A45] bg-[#08111F] px-6 py-6">
-        <div className="flex items-start gap-4">
-          <Lightbulb className="mt-1 h-5 w-5 shrink-0 text-[#D4A44B]" />
+      {/* What this pattern suggests */}
+      <div className="rounded-xl border border-white/10 bg-[#10161F] px-6 py-6 md:px-8">
+        <div className="flex items-start gap-4 md:gap-5">
+          <IconBadge Icon={Lightbulb} color={GOLD} />
 
-          <div className="min-w-0 flex-1">
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.15em] text-[#D4A44B] sm:text-[13px] sm:tracking-[0.2em]">
+          <div className="min-w-0 flex-1 pt-2">
+            <h3 className="mb-4 text-[13px] font-bold uppercase tracking-[0.2em] text-[#D9A44A] sm:text-sm">
               {suggestion.title}
             </h3>
 
-            <div className="space-y-2 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+            <div className="space-y-3 text-[14px] leading-[1.7] text-slate-300 sm:text-[15px]">
               {suggestion.short.map((item, index) => (
                 <p key={index}>{item}</p>
               ))}
             </div>
 
             {showExpanded && (
-              <div className="mt-5 border-t border-[#1B2A45] pt-5">
+              <div className="mt-5 border-t border-white/10 pt-5">
                 <BulletList items={suggestion.expanded} />
               </div>
             )}
@@ -88,87 +104,89 @@ export default function NewResult({ interpretation, scores }) {
               type="button"
               onClick={() => setShowExpanded((current) => !current)}
               aria-expanded={showExpanded}
-              className="!mt-6 !flex !items-center !gap-2 !text-sm !font-medium !text-[#D4A44B] hover:!opacity-80"
+              className="mt-6 flex w-full items-center justify-between border-t border-white/10 pt-5 text-[16px] font-medium text-[#D9A44A] transition hover:opacity-80"
             >
-              {showExpanded ? "Show less" : "Read deeper"}
+              <span>{showExpanded ? "Show less" : "Read deeper"}</span>
               <ChevronDown
-                className={`h-4 w-4 transition-transform ${showExpanded ? "rotate-180" : ""}`}
+                className={`h-5 w-5 transition-transform ${showExpanded ? "rotate-180" : ""}`}
               />
             </button>
           </div>
         </div>
       </div>
 
+      {/* Three insight columns */}
       <div className="grid gap-6 md:grid-cols-3">
-        <div className="rounded-xl border border-[#1B2A45] bg-[#08111F] p-6 text-left">
-          <div className="mb-4 flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-[#D4A44B]" />
-            <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-[#D4A44B] sm:text-[13px] sm:tracking-[0.2em]">
-              {quietCost.title}
-            </h3>
+        {[
+          { data: quietCost, Icon: TriangleAlert, color: GOLD },
+          { data: hiddenValue, Icon: Gem, color: GREEN },
+          { data: possibilities, Icon: ArrowUpRight, color: GREEN },
+        ].map(({ data, Icon, color }) => (
+          <div key={data.title} className="rounded-xl border border-white/10 bg-[#10161F] p-6 text-left">
+            <div className="mb-5 flex items-center gap-4">
+              <IconBadge Icon={Icon} color={color} />
+              <h3
+                className="text-[13px] font-bold uppercase leading-[1.5] tracking-[0.12em]"
+                style={{ color }}
+              >
+                {data.title}
+              </h3>
+            </div>
+            <BulletList items={data.points} />
           </div>
-          <BulletList items={quietCost.points} />
-        </div>
-
-        <div className="rounded-xl border border-[#1B2A45] bg-[#08111F] p-6 text-left">
-          <div className="mb-4 flex items-start gap-3">
-            <Gem className="mt-0.5 h-6 w-6 shrink-0 text-emerald-400" />
-            <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-emerald-400 sm:text-[13px] sm:tracking-[0.2em]">
-              {hiddenValue.title}
-            </h3>
-          </div>
-          <BulletList items={hiddenValue.points} />
-        </div>
-
-        <div className="rounded-xl border border-[#1B2A45] bg-[#08111F] p-6 text-left">
-          <div className="mb-4 flex items-start gap-3">
-            <Compass className="mt-0.5 h-6 w-6 shrink-0 text-green-400" />
-            <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-green-400 sm:text-[13px] sm:tracking-[0.2em]">
-              {possibilities.title}
-            </h3>
-          </div>
-          <BulletList items={possibilities.points} />
-        </div>
+        ))}
       </div>
 
-      <div className="rounded-xl border border-[#1B2A45] bg-[#08111F] px-6 py-5">
-        <div className="flex flex-col gap-6 md:flex-row md:items-start">
+      {/* What this diagnostic cannot yet show */}
+      <div className="rounded-xl border border-white/10 bg-[#10161F] px-6 py-8 md:px-8">
+        <div className="flex flex-col items-center gap-6 md:flex-row md:items-center md:gap-8">
           <div className="shrink-0">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[#D4A44B]/20 bg-[#07101B]">
-              <Fingerprint className="h-10 w-10 text-[#D4A44B]" />
+            <div
+              className="flex h-28 w-28 items-center justify-center rounded-full border border-[#D9A44A]/25 bg-[#0C121B]"
+              style={{ filter: "drop-shadow(0 0 16px rgba(217,164,74,0.25))" }}
+            >
+              <Fingerprint className="h-14 w-14 text-[#D9A44A]" strokeWidth={1.2} />
             </div>
           </div>
 
-          <div className="hidden h-20 w-px bg-[#24324B] md:block" />
+          <div className="hidden self-stretch w-px bg-white/10 md:block" />
 
-          <div className="min-w-0 flex-1">
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.15em] text-[#D4A44B] sm:text-[13px] sm:tracking-[0.2em]">
-              What This Still Doesn’t Explain
+          <div className="min-w-0 flex-1 text-center md:text-left">
+            <h3 className="mb-4 text-[14px] font-bold uppercase tracking-[0.12em] text-[#D9A44A] sm:text-[15px]">
+              What This Diagnostic Cannot Yet Show
             </h3>
-            <div className="space-y-2 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
-              These scores can show the pattern, but not the deeper story behind it.
-              Your work history — the choices you made, the wins you earned, the trust you built, and the patterns that kept showing up — often hold the clearest clues to your real strengths, missed opportunities, and strongest next move.
-              That is what the Professional Leverage Audit™ is built to uncover.
+            <div className="space-y-3 text-[15px] leading-[1.65] text-slate-300 sm:text-[16px]">
+              <p>This diagnostic can reveal patterns.</p>
+              <p>
+                It cannot fully extract the actual strengths, trust signals,
+                leverage zones, and career evidence underneath those patterns.
+              </p>
+              <p>That is what the Professional Leverage Audit™ is designed to uncover.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#1B2A45] bg-[#08111F] p-6 shadow-[0_0_30px_rgba(0,0,0,0.35)]">
-        <div className="flex flex-col gap-6 md:flex-row">
+      {/* Final CTA */}
+      <div className="rounded-xl border border-white/10 bg-[#10161F] p-6 md:p-8">
+        <div className="flex flex-col items-center gap-8 md:flex-row">
           <div className="shrink-0">
-            <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-[#D4A44B]/20">
-              <div className="absolute inset-2 rounded-full border border-dashed border-[#D4A44B]/20" />
-              <Sparkles className="h-10 w-10 text-[#D4A44B]" />
+            <div
+              className="relative flex h-32 w-32 items-center justify-center rounded-full border border-[#D9A44A]/30"
+              style={{ filter: "drop-shadow(0 0 20px rgba(217,164,74,0.3))" }}
+            >
+              <div className="absolute inset-2 rounded-full border border-dashed border-[#D9A44A]/30" />
+              <div className="absolute inset-5 rounded-full border border-[#D9A44A]/20" />
+              <Sparkle className="h-12 w-12 fill-[#D9A44A] text-[#D9A44A]" />
             </div>
           </div>
 
-          <div className="min-w-0 flex-1">
-            <h2 className="font-serif text-2xl text-white sm:text-3xl">
+          <div className="min-w-0 flex-1 text-center md:text-left">
+            <h2 className="font-serif text-[26px] font-medium leading-tight text-[#F5F1E8] sm:text-[30px] md:text-[34px]">
               Ready to turn these patterns into your next advantage?
             </h2>
 
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300">
+            <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-slate-300 sm:text-[15px]">
               The Professional Leverage Audit™ goes beyond the diagnostic to
               uncover your unique leverage map, evidence bank, and strategic
               direction dossier.
@@ -176,7 +194,7 @@ export default function NewResult({ interpretation, scores }) {
 
             <button
               type="button"
-              className="group !mt-6 !flex !w-full !max-w-full !box-border !items-center !justify-center !gap-2 !overflow-hidden !rounded-md !bg-gradient-to-r !from-[#D9A34A] !to-[#E2B156] !px-3 sm:!px-6 !py-4 !text-center !text-xs sm:!text-sm !font-bold !uppercase !tracking-normal sm:!tracking-wider !leading-relaxed !text-[#111827] !transition hover:!brightness-105"
+              className="group mt-6 flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-4 py-4 text-center text-[13px] font-bold uppercase tracking-[0.08em] text-[#161005] transition hover:from-[#EFC078] hover:to-[#E0AC53] sm:px-6 sm:text-[15px]"
             >
               <span className="min-w-0 whitespace-normal break-words [overflow-wrap:anywhere]">
                 Request Your Professional Leverage Audit™
@@ -184,16 +202,16 @@ export default function NewResult({ interpretation, scores }) {
               <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
             </button>
 
-            <div className="mt-5 flex flex-wrap items-center gap-6 text-xs text-slate-400 sm:text-[13px]">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-5 text-[13px] text-slate-400 sm:text-[14px] md:justify-start">
               <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-[#D4A44B]" />
+                <Calendar className="h-4 w-4 text-[#D9A44A]" />
                 <span>2 deep-dive sessions</span>
               </div>
 
-              <div className="hidden h-4 w-px bg-slate-700 md:block" />
+              <div className="hidden h-4 w-px bg-slate-600 md:block" />
 
               <div className="flex items-center gap-2">
-                <User className="h-4 w-4 text-[#D4A44B]" />
+                <User className="h-4 w-4 text-[#D9A44A]" />
                 <span>Personally led by Prof. Leverage</span>
               </div>
             </div>
