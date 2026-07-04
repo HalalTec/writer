@@ -6,8 +6,19 @@ import {
   Gem,
   ArrowUpRight,
   ArrowRight,
+  Award,
+  Briefcase,
   Calendar,
+  ChartColumnIncreasing,
+  Check,
+  Lock,
+  LockKeyhole,
+  Map,
+  MessageSquareMore,
+  ShieldCheck,
+  Target,
   User,
+  Users,
   Fingerprint,
   Sparkle,
 } from "lucide-react";
@@ -137,85 +148,263 @@ export default function NewResult({ interpretation, scores }) {
         ))}
       </div>
 
-      {/* What this diagnostic cannot yet show */}
-      <div className="rounded-xl border border-white/10 bg-[#10161F] px-6 py-8 md:px-8">
-        <div className="flex flex-col items-center gap-6 md:flex-row md:items-center md:gap-8">
-          <div className="shrink-0">
+      {/* This is the surface, not the full story */}
+      <div className="rounded-xl border border-white/10 bg-[#10161F] px-6 py-8 md:px-10 md:py-10">
+        <div className="flex flex-col items-center gap-8 md:flex-row md:items-start md:gap-12">
+          <div className="shrink-0 md:pl-2">
             <div
-              className="flex h-28 w-28 items-center justify-center rounded-full border border-[#D9A44A]/25 bg-[#0C121B]"
-              style={{ filter: "drop-shadow(0 0 16px rgba(217,164,74,0.25))" }}
+              className="relative flex h-44 w-44 items-center justify-center rounded-full border border-dotted border-[#D9A44A]/40"
+              style={{ filter: "drop-shadow(0 0 22px rgba(217,164,74,0.25))" }}
             >
-              <Fingerprint className="h-14 w-14 text-[#D9A44A]" strokeWidth={1.2} />
+              <div className="absolute inset-3 rounded-full border border-[#D9A44A]/25" />
+              <div className="absolute inset-6 rounded-full border border-dashed border-[#D9A44A]/20" />
+              <Fingerprint className="h-20 w-20 text-[#D9A44A]" strokeWidth={1.1} />
             </div>
           </div>
 
-          <div className="hidden self-stretch w-px bg-white/10 md:block" />
-
           <div className="min-w-0 flex-1 text-center md:text-left">
-            <h3 className="mb-4 text-[14px] font-bold uppercase tracking-[0.12em] text-[#D9A44A] sm:text-[15px]">
-              What This Diagnostic Cannot Yet Show
-            </h3>
-            <div className="space-y-3 text-[15px] leading-[1.65] text-slate-300 sm:text-[16px]">
-              <p>This diagnostic can reveal patterns.</p>
+            <h2 className="font-serif text-[26px] font-medium leading-tight text-[#F5F1E8] sm:text-[30px]">
+              This Is The Surface. Not The Full Story.
+            </h2>
+            <div className="mx-auto mt-4 h-[3px] w-12 rounded-full bg-[#D9A44A] md:mx-0" />
+
+            <div className="mt-5 space-y-2 text-[14px] leading-[1.7] text-slate-300 sm:text-[15px]">
+              <p>These patterns show where the friction is.</p>
               <p>
-                It cannot fully extract the actual strengths, trust signals,
-                leverage zones, and career evidence underneath those patterns.
+                But they do not yet reveal the deeper proof, repeated trust, hidden strengths,
+                and career moments underneath them.
               </p>
-              <p>That is what the Professional Leverage Audit™ is designed to uncover.</p>
+              <p>
+                That deeper layer often explains your biggest wins, missed opportunities,
+                and strongest next move.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 grid grid-cols-2 gap-y-8 sm:grid-cols-3 md:grid-cols-5 md:divide-x md:divide-white/10">
+          {[
+            { Icon: Users, label: ["Deeper Strengths", "& Proof"], circled: true },
+            { Icon: Target, label: ["Repeatable Trust", "Patterns"], circled: true },
+            { Icon: Map, label: ["Leverage", "Zones"], circled: false },
+            { Icon: ChartColumnIncreasing, label: ["Strategic Direction", "Dossier"], circled: false },
+            { Icon: Sparkle, label: ["Your Unique", "Advantage"], circled: true },
+          ].map(({ Icon, label, circled }, index) => (
+            <div
+              key={label[0]}
+              className={`flex flex-col items-center gap-3 px-2 text-center ${index === 4 ? "col-span-2 sm:col-span-1" : ""}`}
+            >
+              {circled ? (
+                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9A44A]/50">
+                  <Icon className="h-5 w-5 text-[#D9A44A]" strokeWidth={1.6} />
+                </div>
+              ) : (
+                <div className="flex h-11 w-11 items-center justify-center">
+                  <Icon className="h-7 w-7 text-[#D9A44A]" strokeWidth={1.4} />
+                </div>
+              )}
+              <p className="text-[13px] leading-[1.45] text-slate-200 sm:text-[14px]">
+                {label[0]}
+                <br />
+                {label[1]}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-9 text-center text-[15px] font-medium text-[#D9A44A] sm:text-[16px]">
+          The Professional Leverage Audit™ uncovers this deeper layer.
+        </p>
+      </div>
+
+      {/* Choose your next step */}
+      <div className="rounded-xl border border-white/10 bg-[#10161F] px-4 py-8 sm:px-6 md:px-8 md:py-10">
+        <div className="mb-8 flex items-center justify-center gap-4">
+          <div className="h-px w-10 bg-[#D9A44A]/70 sm:w-14" />
+          <h2 className="whitespace-nowrap font-serif text-[26px] font-medium text-[#F5F1E8] sm:text-[32px]">
+            Choose Your Next Step
+          </h2>
+          <div className="h-px w-10 bg-[#D9A44A]/70 sm:w-14" />
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          {/* Debrief option */}
+          <div className="flex flex-col rounded-xl border border-[#7ED9A6]/30 bg-[#0C1510] p-6 md:p-7">
+            <div className="flex items-start gap-5">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#7ED9A6]/50">
+                <MessageSquareMore className="h-7 w-7 text-[#7ED9A6]" strokeWidth={1.5} />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7ED9A6] sm:text-[12px]">
+                  Best for Quick Clarity
+                </p>
+                <h3 className="mt-1 font-serif text-[24px] font-medium leading-[1.15] text-[#F5F1E8] sm:text-[28px]">
+                  Professional
+                  <br />
+                  Leverage Debrief™
+                </h3>
+                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7ED9A6] sm:text-[12px]">
+                  30-Minute Guided Interpretation
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 space-y-1 text-[14px] leading-[1.65] text-slate-300 sm:text-[15px]">
+              <p>For when the results hit hard and you need clarity.</p>
+              <p>
+                We help you make sense of the pattern, identify what matters most,
+                and separate signal from noise.
+              </p>
+            </div>
+
+            <div className="my-5 h-px bg-white/10" />
+
+            <ul className="space-y-3 text-[14px] text-slate-200 sm:text-[15px]">
+              {[
+                "Clarify your main bottleneck",
+                "Understand what may be costing you most",
+                "Decide what deserves deeper work",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <Check className="mt-[2px] h-4 w-4 shrink-0 text-[#7ED9A6]" strokeWidth={2.5} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-auto pt-6">
+              <button
+                type="button"
+                className="flex w-full items-center justify-center gap-3 rounded-lg border border-[#7ED9A6]/60 bg-transparent px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#7ED9A6] transition hover:bg-[#7ED9A6]/10 sm:text-[14px]"
+              >
+                <Calendar className="h-4 w-4 shrink-0" />
+                <span>Book Your Debrief</span>
+              </button>
+              <p className="mt-3 text-center text-[12px] text-slate-400 sm:text-[13px]">
+                30 minutes  •  Focused  •  Practical clarity
+              </p>
+            </div>
+          </div>
+
+          {/* Audit option */}
+          <div className="flex flex-col rounded-xl border border-[#D9A44A]/40 bg-[#171208] p-6 md:p-7">
+            <div className="flex items-start gap-5">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#D9A44A]/60">
+                <Briefcase className="h-7 w-7 text-[#D9A44A]" strokeWidth={1.5} />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D9A44A] sm:text-[12px]">
+                  Best for Deep Transformation
+                </p>
+                <h3 className="mt-1 font-serif text-[24px] font-medium leading-[1.15] text-[#F5F1E8] sm:text-[28px]">
+                  Professional
+                  <br />
+                  Leverage Audit™
+                </h3>
+                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D9A44A] sm:text-[12px]">
+                  Deep-Dive Extraction & Mapping
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 space-y-1 text-[14px] leading-[1.65] text-slate-300 sm:text-[15px]">
+              <p>For when you want the deeper layer.</p>
+              <p>
+                We uncover the strengths, proof, trust patterns, leverage zones,
+                and strategic signals hidden across your career history.
+              </p>
+            </div>
+
+            <div className="my-5 h-px bg-white/10" />
+
+            <ul className="space-y-3 text-[14px] text-slate-200 sm:text-[15px]">
+              {[
+                "Signature strength extraction",
+                "Evidence bank & leverage map",
+                "Positioning narrative & next-move dossier",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <Check className="mt-[2px] h-4 w-4 shrink-0 text-[#D9A44A]" strokeWidth={2.5} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-auto pt-6">
+              <button
+                type="button"
+                className="group flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#161005] transition hover:from-[#EFC078] hover:to-[#E0AC53] sm:text-[14px]"
+              >
+                <span>Request Your Audit</span>
+                <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+              </button>
+              <p className="mt-3 text-center text-[12px] text-slate-400 sm:text-[13px]">
+                2 deep-dive sessions  •  Comprehensive  •  Transformational
+              </p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Final CTA */}
-      <div className="rounded-xl border border-white/10 bg-[#10161F] p-6 md:p-8">
-        <div className="flex flex-col items-center gap-8 md:flex-row">
-          <div className="shrink-0">
-            <div
-              className="relative flex h-32 w-32 items-center justify-center rounded-full border border-[#D9A44A]/30"
-              style={{ filter: "drop-shadow(0 0 20px rgba(217,164,74,0.3))" }}
-            >
-              <div className="absolute inset-2 rounded-full border border-dashed border-[#D9A44A]/30" />
-              <div className="absolute inset-5 rounded-full border border-[#D9A44A]/20" />
-              <Sparkle className="h-12 w-12 fill-[#D9A44A] text-[#D9A44A]" />
-            </div>
-          </div>
-
-          <div className="min-w-0 flex-1 text-center md:text-left">
-            <h2 className="font-serif text-[26px] font-medium leading-tight text-[#F5F1E8] sm:text-[30px] md:text-[34px]">
-              Ready to turn these patterns into your next advantage?
-            </h2>
-
-            <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-slate-300 sm:text-[15px]">
-              The Professional Leverage Audit™ goes beyond the diagnostic to
-              uncover your unique leverage map, evidence bank, and strategic
-              direction dossier.
-            </p>
-
-            <button
-              type="button"
-              className="group mt-6 flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-4 py-4 text-center text-[13px] font-bold uppercase tracking-[0.08em] text-[#161005] transition hover:from-[#EFC078] hover:to-[#E0AC53] sm:px-6 sm:text-[15px]"
-            >
-              <span className="min-w-0 whitespace-normal break-words [overflow-wrap:anywhere]">
-                Request Your Professional Leverage Audit™
-              </span>
-              <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
-            </button>
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-5 text-[13px] text-slate-400 sm:text-[14px] md:justify-start">
-              <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-[#D9A44A]" />
-                <span>2 deep-dive sessions</span>
-              </div>
-
-              <div className="hidden h-4 w-px bg-slate-600 md:block" />
-
-              <div className="flex items-center gap-2">
-                <User className="h-4 w-4 text-[#D9A44A]" />
-                <span>Personally led by Prof. Leverage</span>
+      {/* Trust strip */}
+      <div className="rounded-xl border border-white/10 bg-[#10161F] px-6 py-6 md:px-8">
+        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-4 md:gap-0 md:divide-x md:divide-white/10">
+          {[
+            {
+              Icon: ShieldCheck,
+              title: "100% Confidential",
+              text: "Your results are private and never shared.",
+            },
+            {
+              Icon: LockKeyhole,
+              title: "Professional Standards",
+              text: "Methodology built on real career data and expert frameworks.",
+            },
+            {
+              Icon: User,
+              title: "Expert Led",
+              text: "Personally led by Prof. Leverage.",
+            },
+            {
+              Icon: Award,
+              title: "Proven Impact",
+              text: "Helping ambitious professionals unlock their next level.",
+            },
+          ].map(({ Icon, title, text }) => (
+            <div key={title} className="flex items-start gap-3 md:px-5 md:first:pl-0 md:last:pr-0">
+              <Icon className="mt-[2px] h-6 w-6 shrink-0 text-[#D9A44A]" strokeWidth={1.5} />
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#D9A44A] sm:text-[12px]">
+                  {title}
+                </p>
+                <p className="mt-1 text-[12px] leading-[1.5] text-slate-400 sm:text-[13px]">
+                  {text}
+                </p>
               </div>
             </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Page footer */}
+      <div className="flex flex-col items-center justify-between gap-4 px-1 pb-2 pt-2 sm:flex-row">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center border border-[#D9A44A] font-serif text-lg text-[#D9A44A]">
+            PL
           </div>
+          <div className="flex flex-col">
+            <span className="font-serif text-[15px] font-semibold tracking-[0.18em] text-[#D9A44A]">
+              <span className="text-[#EDE6D6]">PROF</span>LEVERAGE
+            </span>
+            <span className="mt-[2px] text-[6px] tracking-[0.28em] text-gray-400">
+              CLARITY. LEVERAGE. NEXT LEVEL.
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 text-[13px] text-slate-400">
+          <Lock className="h-4 w-4 text-[#D9A44A]" />
+          <span>All rights reserved. ProfLeverage.</span>
         </div>
       </div>
     </section>
