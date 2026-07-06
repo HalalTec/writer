@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Lightbulb,
   ChevronDown,
@@ -23,6 +23,8 @@ import {
   Sparkle,
 } from "lucide-react";
 import ScoreSnapshot from "./ScoreSnapshot";
+import ShareModal from "./ShareModal";
+import { markSharePrompted, wasSharePrompted } from "../utils/referral";
 
 const GOLD = "#D9A44A";
 const GREEN = "#7ED9A6";
@@ -49,6 +51,16 @@ const IconBadge = ({ Icon, color, size = 44, iconSize = 20 }) => (
 
 export default function NewResult({ interpretation, scores }) {
   const [showExpanded, setShowExpanded] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+
+  useEffect(() => {
+    if (wasSharePrompted()) return;
+    const timer = setTimeout(() => {
+      markSharePrompted();
+      setShareOpen(true);
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const {
     your_pattern: pattern,
@@ -402,11 +414,23 @@ export default function NewResult({ interpretation, scores }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-[13px] text-slate-400">
-          <Lock className="h-4 w-4 text-[#D9A44A]" />
-          <span>All rights reserved. ProfLeverage.</span>
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => setShareOpen(true)}
+            className="text-[13px] font-medium text-[#D9A44A] underline underline-offset-4 transition hover:opacity-80"
+          >
+            Share the diagnostic
+          </button>
+          <div className="h-4 w-px bg-white/15" />
+          <div className="flex items-center gap-2 text-[13px] text-slate-400">
+            <Lock className="h-4 w-4 text-[#D9A44A]" />
+            <span>All rights reserved. ProfLeverage.</span>
+          </div>
         </div>
       </div>
+
+      <ShareModal open={shareOpen} onClose={() => setShareOpen(false)} />
     </section>
   );
 }
