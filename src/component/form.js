@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import {
   CheckCircle2,
   Shield,
@@ -6,8 +6,76 @@ import {
   Target,
   ArrowUpRight,
 } from "lucide-react";
+const EMAIL_PATTERN = /[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+/i;
+const COMPLETION_EMAIL_WAIT_MS = 1200;
 
+const extractEmailFromFormMessage = (value, depth = 0) => {
+  if (!value || depth > 4) return "";
+
+  if (typeof value === "string") {
+    try {
+      const decoded = decodeURIComponent(value.replace(/\+/g, " "));
+      return decoded.match(EMAIL_PATTERN)?.[0] || "";
+    } catch (error) {
+      return value.match(EMAIL_PATTERN)?.[0] || "";
+    }
+  }
+
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const email = extractEmailFromFormMessage(item, depth + 1);
+      if (email) return email;
+    }
+    return "";
+  }
+
+  if (typeof value === "object") {
+    for (const [key, item] of Object.entries(value)) {
+      if (/email/i.test(key) && typeof item === "string") {
+        const email = extractEmailFromFormMessage(item, depth + 1);
+        if (email) return email;
+      }
+    }
+
+    for (const item of Object.values(value)) {
+      const email = extractEmailFromFormMessage(item, depth + 1);
+      if (email) return email;
+    }
+  }
+
+  return "";
+};
 export default function FinalStepForm({ onComplete, resultUrl }) {
+  const completionTimerRef = useRef(null);
+  const completedRef = useRef(false);
+  const latestEmailRef = useRef("");
+
+  const finishForm = useCallback((email = "") => {
+    if (completedRef.current) return;
+
+    completedRef.current = true;
+    if (completionTimerRef.current) {
+      window.clearTimeout(completionTimerRef.current);
+      completionTimerRef.current = null;
+    }
+
+    onComplete?.(email || latestEmailRef.current);
+  }, [onComplete]);
+
+  const completeWhenEmailSettles = useCallback((email = "") => {
+    if (email) {
+      latestEmailRef.current = email;
+      finishForm(email);
+      return;
+    }
+
+    if (completionTimerRef.current || completedRef.current) return;
+
+    completionTimerRef.current = window.setTimeout(() => {
+      completionTimerRef.current = null;
+      finishForm(latestEmailRef.current);
+    }, COMPLETION_EMAIL_WAIT_MS);
+  }, [finishForm]);
   const formUrl = new URL(
     "https://link.msgsndr.com/widget/form/7NRMz5kJUIxJuRh7ToGv"
   );
@@ -36,21 +104,31 @@ export default function FinalStepForm({ onComplete, resultUrl }) {
       if (!iframe || event.source !== iframe.contentWindow) return;
 
       const action = Array.isArray(event.data) ? event.data[0] : null;
+      const email = extractEmailFromFormMessage(event.data);
+
+      if (email) {
+        latestEmailRef.current = email;
+      }
 
       if (action === "modify-parent-url") {
         event.stopImmediatePropagation();
-        onComplete?.();
+        completeWhenEmailSettles(email);
         return;
       }
 
       if (action === "set-sticky-contacts") {
-        onComplete?.();
+        completeWhenEmailSettles(email);
       }
     };
 
     window.addEventListener("message", handleFormMessage, true);
-    return () => window.removeEventListener("message", handleFormMessage, true);
-  }, [onComplete]);
+    return () => {
+      if (completionTimerRef.current) {
+        window.clearTimeout(completionTimerRef.current);
+      }
+      window.removeEventListener("message", handleFormMessage, true);
+    };
+  }, [completeWhenEmailSettles]);
 
   return (
     <section className="relative overflow-hidden rounded-xl border border-[#1B2A45] bg-[#050D18] px-6 py-10" data-result-url-ready={Boolean(resultUrl)}>

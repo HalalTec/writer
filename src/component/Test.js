@@ -6,7 +6,14 @@ import ResultCard from "./ResultCard";
 import Header from "./Header";
 import FinalStepForm from "./form";
 import { encodeResultPayload } from "../utils/resultPayload";
+const addEmailToResultUrl = (resultUrl, email) => {
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    if (!normalizedEmail) return resultUrl;
 
+    const url = new URL(resultUrl, window.location.origin);
+    url.searchParams.set("email", normalizedEmail);
+    return `${url.pathname}${url.search}${url.hash}`;
+};
 const Test = () => {
     const navigate = useNavigate();
     const [counter, setCounter] = useState(1);
@@ -249,7 +256,7 @@ const Test = () => {
                     <div className="max-w-6xl mx-auto">
                         <FinalStepForm
                             resultUrl={preparedResultUrl}
-                            onComplete={() => { setFormCompleted(true); navigate(preparedResultUrl); }}
+                            onComplete={(email) => { const nextUrl = addEmailToResultUrl(preparedResultUrl, email); setFormCompleted(true); navigate(nextUrl); }}
                         />
                     </div>
                 </main>

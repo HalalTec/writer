@@ -10,8 +10,11 @@ import {
   User,
   Fingerprint,
   Sparkle,
+  Send,
 } from "lucide-react";
 import ScoreSnapshot from "./ScoreSnapshot";
+import ReferralModal from "./ReferralModal";
+import ShareDiagnosticModal from "./ShareDiagnosticModal";
 
 const GOLD = "#D9A44A";
 const GREEN = "#7ED9A6";
@@ -35,9 +38,17 @@ const IconBadge = ({ Icon, color, size = 44, iconSize = 20 }) => (
     <Icon style={{ color }} size={iconSize} strokeWidth={1.6} />
   </div>
 );
-
-export default function NewResult({ interpretation, scores }) {
+const normalizeEmail = (email) => String(email || "").trim().toLowerCase();
+const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizeEmail(email));
+export default function NewResult({ interpretation, scores, contactEmail = "" }) {
   const [showExpanded, setShowExpanded] = useState(false);
+  const [emailModalOpen, setEmailModalOpen] = useState(false);
+  const [emailInput, setEmailInput] = useState("");
+  const [referrerLoading, setReferrerLoading] = useState(false);
+  const [referrerError, setReferrerError] = useState("");
+  const [referralModalOpen, setReferralModalOpen] = useState(false);
+  const [referralUrl, setReferralUrl] = useState("");
+  const [shareModalOpen, setShareModalOpen] = useState(false);
 
   const {
     your_pattern: pattern,
@@ -46,7 +57,68 @@ export default function NewResult({ interpretation, scores }) {
     where_hidden_value_may_be_sitting: hiddenValue,
     what_this_may_open_up: possibilities,
   } = interpretation;
+  const requestReferrerLink = async (email) => {
+    const normalizedEmail = normalizeEmail(email);
 
+    if (!isValidEmail(normalizedEmail)) {
+      setReferrerError("Enter a valid email to continue.");
+      return false;
+    }
+
+    setReferrerLoading(true);
+    setReferrerError("");
+
+    try {
+      const response = await fetch("/api/referrer-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: normalizedEmail }),
+      });
+      const data = await response.json();
+
+      if (!response.ok || !data?.url) {
+        throw new Error(data?.error || "Could not prepare your link.");
+      }
+
+      setReferralUrl(data.url);
+      setReferralModalOpen(true);
+
+      return true;
+    } catch (error) {
+      setReferrerError(error.message || "Could not prepare your link.");
+      return false;
+    } finally {
+      setReferrerLoading(false);
+    }
+  };
+
+  const handleAuditRequest = async () => {
+    const emailFromUrl = normalizeEmail(contactEmail);
+
+    if (!isValidEmail(emailFromUrl)) {
+      setEmailInput(emailFromUrl);
+      setReferrerError("");
+      setEmailModalOpen(true);
+      return;
+    }
+
+    await requestReferrerLink(emailFromUrl);
+  };
+
+
+  const handleSendReferral = () => {
+    if (!referralUrl) return;
+    setReferralModalOpen(false);
+    setShareModalOpen(true);
+  };
+  const handleEmailSubmit = async (event) => {
+    event.preventDefault();
+    const created = await requestReferrerLink(emailInput);
+
+    if (created) {
+      setEmailModalOpen(false);
+    }
+  };
   return (
     <section className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 md:py-10">
 
@@ -194,13 +266,31 @@ export default function NewResult({ interpretation, scores }) {
 
             <button
               type="button"
-              className="group mt-6 flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-4 py-4 text-center text-[13px] font-bold uppercase tracking-[0.08em] text-[#161005] transition hover:from-[#EFC078] hover:to-[#E0AC53] sm:px-6 sm:text-[15px]"
+              onClick={handleAuditRequest}
+              disabled={referrerLoading}
+              className="group mt-6 flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-4 py-4 text-center text-[13px] font-bold uppercase tracking-[0.08em] text-[#161005] transition hover:from-[#EFC078] hover:to-[#E0AC53] disabled:cursor-wait disabled:opacity-75 sm:px-6 sm:text-[15px]"
             >
               <span className="min-w-0 whitespace-normal break-words [overflow-wrap:anywhere]">
-                Request Your Professional Leverage Audit™
+                {referrerLoading ? "Preparing your link..." : "Request Your Professional Leverage Audit™"}
               </span>
               <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
             </button>
+
+
+            <button
+              type="button"
+              onClick={handleAuditRequest}
+              disabled={referrerLoading}
+              className="mt-3 flex w-full items-center justify-center gap-3 rounded-lg border border-[#D9A44A]/50 px-4 py-4 text-center text-[13px] font-bold uppercase tracking-[0.08em] text-[#D9A44A] transition hover:border-[#D9A44A] hover:bg-[#D9A44A]/10 disabled:cursor-wait disabled:opacity-75 sm:px-6 sm:text-[15px]"
+            >
+              <Send className="h-5 w-5 shrink-0" />
+              <span className="min-w-0 whitespace-normal break-words [overflow-wrap:anywhere]">
+                {referrerLoading ? "Preparing referral link..." : "Refer Someone"}
+              </span>
+            </button>
+            {referrerError && !emailModalOpen && (
+              <p className="mt-3 text-center text-sm text-red-300 md:text-left">{referrerError}</p>
+            )}
 
             <div className="mt-5 flex flex-wrap items-center justify-center gap-5 text-[13px] text-slate-400 sm:text-[14px] md:justify-start">
               <div className="flex items-center gap-2">
@@ -218,6 +308,68 @@ export default function NewResult({ interpretation, scores }) {
           </div>
         </div>
       </div>
+
+      {emailModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4">
+          <form
+            onSubmit={handleEmailSubmit}
+            className="w-full max-w-md rounded-xl border border-white/10 bg-[#10161F] p-6 shadow-2xl"
+          >
+            <h3 className="font-serif text-2xl text-[#F5F1E8]">Enter your email</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              Use the same email you used for your diagnostic.
+            </p>
+
+            <label className="mt-5 block text-left text-xs font-semibold uppercase tracking-[0.16em] text-[#D9A44A]">
+              Email
+            </label>
+            <input
+              type="email"
+              value={emailInput}
+              onChange={(event) => setEmailInput(event.target.value)}
+              className="mt-2 w-full rounded-lg border border-white/10 bg-[#0B1320] px-4 py-3 text-white outline-none transition focus:border-[#D9A44A]"
+              autoComplete="email"
+              required
+            />
+
+            {referrerError && <p className="mt-3 text-sm text-red-300">{referrerError}</p>}
+
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={() => setEmailModalOpen(false)}
+                className="rounded-lg border border-white/10 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/5"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={referrerLoading}
+                className="rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-5 py-3 text-sm font-bold uppercase tracking-[0.08em] text-[#161005] transition disabled:cursor-wait disabled:opacity-75"
+              >
+                {referrerLoading ? "Preparing..." : "Continue"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+
+      {shareModalOpen && (
+        <ShareDiagnosticModal
+          shareUrl={referralUrl}
+          resultTitle={pattern.title}
+          resultHeading={pattern.value}
+          onClose={() => setShareModalOpen(false)}
+        />
+      )}
+      {referralModalOpen && (
+        <ReferralModal
+          referralUrl={referralUrl}
+          onSend={handleSendReferral}
+          onClose={() => setReferralModalOpen(false)}
+        />
+      )}
     </section>
   );
 }

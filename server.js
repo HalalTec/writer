@@ -6,8 +6,9 @@ const { URL } = require("url");
 loadEnvFile(path.join(__dirname, ".env"));
 
 const interpretHandler = require("./api/interpret");
+const referrerHandler = require("./api/referrer");
 
-const PORT = Number(process.env.PORT || 3000);
+const PORT = Number(process.env.PORT || 3001);
 const BUILD_DIR = path.join(__dirname, "build");
 
 function loadEnvFile(filePath) {
@@ -119,10 +120,10 @@ function readJsonBody(req) {
   });
 }
 
-async function handleApiRequest(req, res) {
+async function handleApiRequest(req, res, handler) {
   try {
     req.body = await readJsonBody(req);
-    await interpretHandler(req, createApiResponse(res));
+    await handler(req, createApiResponse(res));
   } catch (error) {
     sendJson(res, 400, { error: "Invalid JSON body" });
   }
@@ -152,7 +153,12 @@ function handleStaticRequest(req, res) {
 
 const server = http.createServer((req, res) => {
   if (req.url.startsWith("/api/interpret")) {
-    handleApiRequest(req, res);
+    handleApiRequest(req, res, interpretHandler);
+    return;
+  }
+
+  if (req.url.startsWith("/api/referrer-link")) {
+    handleApiRequest(req, res, referrerHandler);
     return;
   }
 

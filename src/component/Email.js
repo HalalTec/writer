@@ -45,16 +45,21 @@ const decodeScoresFromUrl = (url) => {
 
   return scores;
 };
-
+const getContactEmailFromUrl = (url) => {
+  const urlParams = new URL(url).searchParams;
+  return (urlParams.get("email") || urlParams.get("e") || "").trim();
+};
 export default function Email() {
   const navigate = useNavigate();
   const [interpretation, setInterpretation] = useState(null);
   const [scores, setScores] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [contactEmail, setContactEmail] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
+    setContactEmail(getContactEmailFromUrl(window.location.href));
 
     const loadInterpretation = async () => {
       try {
@@ -138,7 +143,7 @@ export default function Email() {
       )}
 
       {interpretation && scores && (
-        <NewResult interpretation={interpretation} scores={scores} />
+        <NewResult interpretation={interpretation} scores={scores} contactEmail={contactEmail} />
       )}
 
     </div>
