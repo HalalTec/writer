@@ -1,9 +1,13 @@
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
+const os = require("os");
 const initSqlJs = require("sql.js");
 
-const DB_PATH = process.env.REFERRER_DB_PATH || path.join(__dirname, "..", "data", "referrers.sqlite");
+const DEFAULT_DB_PATH = process.env.VERCEL
+  ? path.join(os.tmpdir(), "referrers.sqlite")
+  : path.join(__dirname, "..", "data", "referrers.sqlite");
+const DB_PATH = process.env.REFERRER_DB_PATH || DEFAULT_DB_PATH;
 const REFERRER_BASE_URL = process.env.REFERRER_BASE_URL || "https://professional-leverage/referrer";
 
 let dbPromise;
@@ -21,7 +25,12 @@ function getNow() {
   return new Date().toISOString();
 }
 
-function generateReferrerCode() {
+function generateReferrerCode(email) {
+  const secret = process.env.REFERRER_CODE_SECRET || "professional-leverage-referrals";
+  return crypto.createHmac("sha256", secret).update(email).digest("base64url").slice(0, 8).toUpperCase();
+}
+
+function generateFallbackReferrerCode() {
   return crypto.randomBytes(5).toString("base64url").toUpperCase();
 }
 
@@ -97,12 +106,12 @@ function codeExists(db, code) {
   return Boolean(result[0]?.values?.length);
 }
 
-function createCode(db, userId) {
+function createCode(db, userId, email) {
   const now = getNow();
-  let code = generateReferrerCode();
+  let code = generateReferrerCode(email);
 
   while (codeExists(db, code)) {
-    code = generateReferrerCode();
+    code = generateFallbackReferrerCode();
   }
 
   db.run("INSERT INTO referrer_codes (user_id, code, created_at, updated_at) VALUES (?, ?, ?, ?)", [
@@ -115,6 +124,15 @@ function createCode(db, userId) {
   return code;
 }
 
+function parseRequestBody(body) {
+  if (typeof body !== "string") return body || {};
+
+  try {
+    return JSON.parse(body || "{}");
+  } catch (error) {
+    return {};
+  }
+}
 function buildReferrerUrl(code) {
   const url = new URL(REFERRER_BASE_URL);
   url.searchParams.set("code", code);
@@ -135,7 +153,7 @@ async function getOrCreateReferrer(email) {
     let code = getCodeByUserId(db, user.id);
 
     if (!code) {
-      code = createCode(db, user.id);
+      code = createCode(db, user.id, normalizedEmail);
     }
 
     persistDatabase(db);
@@ -156,7 +174,8 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const email = normalizeEmail(req.body?.email);
+  const body = parseRequestBody(req.body);
+  const email = normalizeEmail(body.email);
 
   if (!isValidEmail(email)) {
     return res.status(400).json({ error: "A valid email is required." });
