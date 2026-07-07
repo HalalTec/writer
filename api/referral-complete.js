@@ -33,7 +33,11 @@ module.exports = async function handler(req, res) {
       return res.status(404).json({ error: "Referral code was not found." });
     }
 
-    return res.status(200).json({ completed: true, progress });
+    return res.status(200).json({
+      completed: progress.counted !== false,
+      selfReferral: progress.selfReferral === true,
+      progress,
+    });
   } catch (error) {
     console.error("Referral completion error:", error);
     return res.status(500).json({ error: "Could not record referral completion." });

@@ -187,7 +187,13 @@ async function findReferrerCode(code) {
 
   const normalizedCode = normalizeReferralCode(code);
   const result = await getPool().query(
-    "SELECT id, code FROM referrer_codes WHERE code = $1 LIMIT 1",
+    `
+      SELECT referrer_codes.id, referrer_codes.code, users.email AS owner_email
+      FROM referrer_codes
+      INNER JOIN users ON users.id = referrer_codes.user_id
+      WHERE referrer_codes.code = $1
+      LIMIT 1
+    `,
     [normalizedCode]
   );
 
@@ -204,6 +210,11 @@ async function completeInvitation(code, invitedToken, invitedEmail = "") {
     return null;
   }
 
+  if (normalizedEmail && normalizeEmail(referrerCode.owner_email) === normalizedEmail) {
+    const progress = await getReferralProgress(normalizedCode);
+    return progress ? { ...progress, selfReferral: true, counted: false } : null;
+  }
+
   await getPool().query(
     `
       INSERT INTO invitations (referrer_code_id, invited_token, status, invited_email, completed_at)
@@ -217,7 +228,8 @@ async function completeInvitation(code, invitedToken, invitedEmail = "") {
     [referrerCode.id, normalizedToken, normalizedEmail]
   );
 
-  return getReferralProgress(normalizedCode);
+  const progress = await getReferralProgress(normalizedCode);
+  return progress ? { ...progress, selfReferral: false, counted: true } : null;
 }
 
 async function getReferralProgress(code) {
@@ -274,3 +286,4 @@ module.exports = {
   normalizeReferralCode,
   parseRequestBody,
 };
+
