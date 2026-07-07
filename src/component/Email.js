@@ -45,10 +45,43 @@ const decodeScoresFromUrl = (url) => {
 
   return scores;
 };
+
 const getContactEmailFromUrl = (url) => {
   const urlParams = new URL(url).searchParams;
   return (urlParams.get("email") || urlParams.get("e") || "").trim();
 };
+
+const getReferralTrackingFromUrl = (url) => {
+  const urlParams = new URL(url).searchParams;
+  const code = String(urlParams.get("ref") || localStorage.getItem("professional_leverage_referrer_code") || "").trim().toUpperCase();
+  const invitedToken = String(urlParams.get("invite") || localStorage.getItem("professional_leverage_invited_token") || "").trim();
+
+  if (!code || !invitedToken) {
+    return null;
+  }
+
+  localStorage.setItem("professional_leverage_referrer_code", code);
+  localStorage.setItem("professional_leverage_invited_token", invitedToken);
+
+  return { code, invitedToken };
+};
+
+const markReferralResultViewed = async ({ code, invitedToken }) => {
+  const response = await fetch("/api/referral-complete", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code, invitedToken }),
+  });
+
+  const data = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    throw new Error(data?.error || "Could not update referral progress.");
+  }
+
+  return data;
+};
+
 export default function Email() {
   const navigate = useNavigate();
   const [interpretation, setInterpretation] = useState(null);
@@ -119,6 +152,28 @@ export default function Email() {
     return () => controller.abort();
   }, [navigate]);
 
+  useEffect(() => {
+    if (!interpretation || !scores) return;
+
+    const tracking = getReferralTrackingFromUrl(window.location.href);
+
+    if (!tracking) return;
+
+    const completionKey = `professional_leverage_referral_completed_${tracking.code}_${tracking.invitedToken}`;
+
+    if (localStorage.getItem(completionKey) === "1") {
+      return;
+    }
+
+    markReferralResultViewed(tracking)
+      .then(() => {
+        localStorage.setItem(completionKey, "1");
+      })
+      .catch((requestError) => {
+        console.error("Referral completion tracking error:", requestError);
+      });
+  }, [interpretation, scores]);
+
   return (
     <div className="diagnostic-page min-h-screen bg-[#0E1319] text-white">
       <Header confidential="Your results are private and confidential." />
@@ -128,7 +183,7 @@ export default function Email() {
           <div className="text-center">
             <div className="mx-auto mb-6 h-10 w-10 animate-spin rounded-full border-2 border-[#D9A44A] border-t-transparent" />
             <p className="text-sm uppercase tracking-widest text-[#D9A44A]">
-              Generating your professional leverage interpretation…
+              Generating your professional leverage interpretation...
             </p>
           </div>
         </main>

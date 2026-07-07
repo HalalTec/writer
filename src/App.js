@@ -3,6 +3,7 @@ import './index.css'
 import DiagnosticLanding from './component/DiagnosticLanding';
 import Wheel from './component/Wheel';
 import Email from './component/Email';
+import ReferralEntry from './component/ReferralEntry';
 
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
         <Route path="/" element={<DiagnosticLanding />} />
         <Route path='/wheel' element={<Wheel />} />
         <Route path='email' element={<Email />} />
+        <Route path='referrer' element={<ReferralEntry />} />
       </Routes>
     </div>
     </Router>

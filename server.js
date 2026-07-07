@@ -7,6 +7,8 @@ loadEnvFile(path.join(__dirname, ".env"));
 
 const interpretHandler = require("./api/interpret");
 const referrerHandler = require("./api/referrer");
+const referralCompleteHandler = require("./api/referral-complete");
+const referralProgressHandler = require("./api/referral-progress");
 
 const PORT = Number(process.env.PORT || 3001);
 const BUILD_DIR = path.join(__dirname, "build");
@@ -162,9 +164,20 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (req.url.startsWith("/api/referral-complete")) {
+    handleApiRequest(req, res, referralCompleteHandler);
+    return;
+  }
+
+  if (req.url.startsWith("/api/referral-progress")) {
+    handleApiRequest(req, res, referralProgressHandler);
+    return;
+  }
+
   handleStaticRequest(req, res);
 });
 
 server.listen(PORT, () => {
   console.log(`App and API running together at http://localhost:${PORT}`);
 });
+

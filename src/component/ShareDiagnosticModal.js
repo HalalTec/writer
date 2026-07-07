@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   X,
   Link,
@@ -12,13 +12,68 @@ import {
   TrendingUp,
 } from "lucide-react";
 
+const getReferralCodeFromUrl = (shareUrl) => {
+  if (!shareUrl) return "";
+
+  try {
+    const url = new URL(shareUrl, window.location.origin);
+    return String(url.searchParams.get("code") || "").trim().toUpperCase();
+  } catch (error) {
+    return "";
+  }
+};
+
 export default function ShareDiagnosticModal({ onClose, shareUrl = "", resultHeading = "Professional Leverage", resultTitle = "Your Pattern" }) {
   const [copied, setCopied] = useState(false);
+  const [progress, setProgress] = useState({ completed: 0, goal: 5 });
+  const [progressLoading, setProgressLoading] = useState(false);
+  const referralCode = useMemo(() => getReferralCodeFromUrl(shareUrl), [shareUrl]);
+  const completedSteps = Math.min(progress.completed, progress.goal);
   const encodedUrl = encodeURIComponent(shareUrl);
   const shareSubject = `Professional Leverage Diagnostic: ${resultHeading}`;
   const shareText = `I thought of you after seeing this Professional Leverage Diagnostic result: ${resultHeading}. You can take the diagnostic here: ${shareUrl}`;
   const encodedText = encodeURIComponent(shareText);
   const encodedSubject = encodeURIComponent(shareSubject);
+
+  useEffect(() => {
+    if (!referralCode) return;
+
+    let cancelled = false;
+    setProgressLoading(true);
+
+    fetch("/api/referral-progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: referralCode }),
+    })
+      .then(async (response) => {
+        const data = await response.json().catch(() => null);
+
+        if (!response.ok) {
+          throw new Error(data?.error || "Could not load referral progress.");
+        }
+
+        return data;
+      })
+      .then((data) => {
+        if (cancelled) return;
+        setProgress({ completed: Number(data.completed || 0), goal: Number(data.goal || 5) });
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          console.error("Referral progress load error:", error);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setProgressLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [referralCode]);
 
   const copyShareLink = async () => {
     if (!shareUrl) return;
@@ -109,7 +164,7 @@ export default function ShareDiagnosticModal({ onClose, shareUrl = "", resultHea
         </div>
 
         <h3 className="text-center text-base font-extrabold text-[#061f46]">
-          Choose how you’d like to share it:
+          Choose how you would like to share it:
         </h3>
 
         <div className="mt-2 space-y-2">
@@ -173,7 +228,7 @@ export default function ShareDiagnosticModal({ onClose, shareUrl = "", resultHea
                   <div key={step} className="flex items-center">
                     <div
                       className={`flex h-6 w-6 items-center justify-center rounded-full border text-xs font-bold ${
-                        step === 1
+                        step <= completedSteps
                           ? "border-[#d49a10] bg-[#d49a10] text-white"
                           : "border-gray-300 bg-white text-gray-600"
                       }`}
@@ -181,19 +236,17 @@ export default function ShareDiagnosticModal({ onClose, shareUrl = "", resultHea
                       {step}
                     </div>
 
-                    {step !== 5 && <div className="h-px w-4 bg-gray-300" />}
+                    {step !== 5 && <div className={`h-px w-4 ${step < completedSteps ? "bg-[#d49a10]" : "bg-gray-300"}`} />}
                   </div>
                 ))}
               </div>
 
               <p className="mt-1.5 text-xs leading-snug text-[#061f46]">
-                Invite 5 professionals who complete the diagnostic
+                {progressLoading ? "Loading progress..." : `${progress.completed}/${progress.goal} invited professionals have completed the diagnostic.`}
                 <br className="hidden sm:block" />
-                and receive a complimentary{" "}
+                Reach 5 completions to receive a complimentary{" "}
                 <span className="font-extrabold text-[#c98b10]">
-                  (FREE) 30-minute
-                  <br className="hidden sm:block" />
-                  Professional Leverage Debrief™.
+                  FREE 30-minute Professional Leverage Debrief.
                 </span>
               </p>
             </div>

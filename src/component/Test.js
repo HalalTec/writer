@@ -6,6 +6,32 @@ import ResultCard from "./ResultCard";
 import Header from "./Header";
 import FinalStepForm from "./form";
 import { encodeResultPayload } from "../utils/resultPayload";
+const getReferralTracking = () => {
+    const params = new URLSearchParams(window.location.search);
+    const code = String(params.get("ref") || localStorage.getItem("professional_leverage_referrer_code") || "").trim().toUpperCase();
+    const invitedToken = String(params.get("invite") || localStorage.getItem("professional_leverage_invited_token") || "").trim();
+
+    if (!code || !invitedToken) {
+        return null;
+    }
+
+    localStorage.setItem("professional_leverage_referrer_code", code);
+    localStorage.setItem("professional_leverage_invited_token", invitedToken);
+
+    return { code, invitedToken };
+};
+
+const addReferralTrackingToResultUrl = (resultUrl) => {
+    const tracking = getReferralTracking();
+
+    if (!tracking) return resultUrl;
+
+    const url = new URL(resultUrl, window.location.origin);
+    url.searchParams.set("ref", tracking.code);
+    url.searchParams.set("invite", tracking.invitedToken);
+    return `${url.pathname}${url.search}${url.hash}`;
+};
+
 const addEmailToResultUrl = (resultUrl, email) => {
     const normalizedEmail = String(email || "").trim().toLowerCase();
     if (!normalizedEmail) return resultUrl;
@@ -52,7 +78,7 @@ const Test = () => {
                 processingMs: Math.round(resultReadyAt - responseReceivedAt),
                 totalMs: Math.round(resultReadyAt - requestStartedAt),
             });
-            setPreparedResultUrl("/email#r=" + payload);
+            setPreparedResultUrl(addReferralTrackingToResultUrl("/email#r=" + payload));
             setPhase("form");
         } catch (error) {
             console.error("Result generation error:", {
@@ -267,3 +293,4 @@ const Test = () => {
 }
 
 export default Test;
+
