@@ -4,6 +4,7 @@ import DiagnosticLanding from './component/DiagnosticLanding';
 import Wheel from './component/Wheel';
 import Email from './component/Email';
 import ReferralEntry from './component/ReferralEntry';
+import ReferralProgress from './component/ReferralProgress';
 
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
         <Route path='/wheel' element={<Wheel />} />
         <Route path='email' element={<Email />} />
         <Route path='referrer' element={<ReferralEntry />} />
+        <Route path='referrals' element={<ReferralProgress />} />
       </Routes>
     </div>
     </Router>

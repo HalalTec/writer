@@ -103,10 +103,13 @@ async function ensureSchema() {
         referrer_code_id BIGINT NOT NULL REFERENCES referrer_codes(id) ON DELETE CASCADE,
         invited_token TEXT NOT NULL,
         status TEXT NOT NULL DEFAULT 'completed',
+        invited_email TEXT,
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
         completed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
         UNIQUE (referrer_code_id, invited_token)
       );
+
+      ALTER TABLE invitations ADD COLUMN IF NOT EXISTS invited_email TEXT;
 
       CREATE INDEX IF NOT EXISTS idx_referrer_codes_code ON referrer_codes(code);
       CREATE INDEX IF NOT EXISTS idx_invitations_referrer_code_id ON invitations(referrer_code_id);
@@ -191,9 +194,10 @@ async function findReferrerCode(code) {
   return result.rows[0] || null;
 }
 
-async function completeInvitation(code, invitedToken) {
+async function completeInvitation(code, invitedToken, invitedEmail = "") {
   const normalizedCode = normalizeReferralCode(code);
   const normalizedToken = normalizeInviteToken(invitedToken);
+  const normalizedEmail = isValidEmail(normalizeEmail(invitedEmail)) ? normalizeEmail(invitedEmail) : null;
   const referrerCode = await findReferrerCode(normalizedCode);
 
   if (!referrerCode) {
@@ -202,12 +206,15 @@ async function completeInvitation(code, invitedToken) {
 
   await getPool().query(
     `
-      INSERT INTO invitations (referrer_code_id, invited_token, status, completed_at)
-      VALUES ($1, $2, 'completed', NOW())
+      INSERT INTO invitations (referrer_code_id, invited_token, status, invited_email, completed_at)
+      VALUES ($1, $2, 'completed', $3, NOW())
       ON CONFLICT (referrer_code_id, invited_token)
-      DO UPDATE SET status = 'completed', completed_at = invitations.completed_at
+      DO UPDATE SET
+        status = 'completed',
+        invited_email = COALESCE(invitations.invited_email, EXCLUDED.invited_email),
+        completed_at = invitations.completed_at
     `,
-    [referrerCode.id, normalizedToken]
+    [referrerCode.id, normalizedToken, normalizedEmail]
   );
 
   return getReferralProgress(normalizedCode);
@@ -229,6 +236,16 @@ async function getReferralProgress(code) {
     `,
     [referrerCode.id]
   );
+  const invitationsResult = await getPool().query(
+    `
+      SELECT invited_email, completed_at
+      FROM invitations
+      WHERE referrer_code_id = $1 AND status = 'completed'
+      ORDER BY completed_at DESC
+      LIMIT 25
+    `,
+    [referrerCode.id]
+  );
 
   const completed = Number(result.rows[0]?.completed || 0);
 
@@ -236,6 +253,11 @@ async function getReferralProgress(code) {
     code: referrerCode.code,
     completed,
     goal: REFERRAL_GOAL,
+    invitations: invitationsResult.rows.map((row, index) => ({
+      name: row.invited_email ? row.invited_email.split("@")[0] : `Invite ${index + 1}`,
+      email: row.invited_email || "Email not captured",
+      completedAt: row.completed_at,
+    })),
   };
 }
 
@@ -252,5 +274,3 @@ module.exports = {
   normalizeReferralCode,
   parseRequestBody,
 };
-
-

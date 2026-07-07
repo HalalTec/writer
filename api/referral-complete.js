@@ -20,13 +20,14 @@ module.exports = async function handler(req, res) {
   const body = parseRequestBody(req.body);
   const code = normalizeReferralCode(body.code);
   const invitedToken = normalizeInviteToken(body.invitedToken);
+  const invitedEmail = body.invitedEmail || body.email || "";
 
   if (!isValidReferralCode(code) || !isValidInviteToken(invitedToken)) {
     return res.status(400).json({ error: "A valid referral code and invite token are required." });
   }
 
   try {
-    const progress = await completeInvitation(code, invitedToken);
+    const progress = await completeInvitation(code, invitedToken, invitedEmail);
 
     if (!progress) {
       return res.status(404).json({ error: "Referral code was not found." });

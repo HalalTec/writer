@@ -1,20 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  Lightbulb,
+  Award,
+  Briefcase,
+  Calendar,
+  ChartColumnIncreasing,
+  Check,
   ChevronDown,
-  TriangleAlert,
+  Fingerprint,
   Gem,
+  Lightbulb,
+  Lock,
+  LockKeyhole,
+  Map,
+  MessageSquareMore,
+  Send,
+  ShieldCheck,
+  Sparkle,
+  Target,
+  TriangleAlert,
   ArrowUpRight,
   ArrowRight,
-  Calendar,
   User,
-  Fingerprint,
-  Sparkle,
-  Send,
+  Users,
 } from "lucide-react";
 import ScoreSnapshot from "./ScoreSnapshot";
-import ReferralModal from "./ReferralModal";
-import ShareDiagnosticModal from "./ShareDiagnosticModal";
+import ShareModal from "./ShareModal";
+import { markSharePrompted, rememberReferralLink, wasSharePrompted } from "../utils/referral";
 
 const GOLD = "#D9A44A";
 const GREEN = "#7ED9A6";
@@ -23,7 +34,7 @@ const BulletList = ({ items }) => (
   <ul className="space-y-3 text-left text-[14px] leading-[1.6] text-slate-300 sm:text-[15px]">
     {items.map((item, index) => (
       <li key={index} className="flex items-start gap-3 text-left">
-        <span className="shrink-0 text-slate-400" aria-hidden="true">•</span>
+        <span className="shrink-0 text-slate-400" aria-hidden="true">-</span>
         <span>{item}</span>
       </li>
     ))}
@@ -31,24 +42,34 @@ const BulletList = ({ items }) => (
 );
 
 const IconBadge = ({ Icon, color, size = 44, iconSize = 20 }) => (
-  <div
-    className="flex shrink-0 items-center justify-center rounded-full border"
-    style={{ width: size, height: size, borderColor: `${color}66` }}
-  >
+  <div className="flex shrink-0 items-center justify-center rounded-full border" style={{ width: size, height: size, borderColor: `${color}66` }}>
     <Icon style={{ color }} size={iconSize} strokeWidth={1.6} />
   </div>
 );
+
 const normalizeEmail = (email) => String(email || "").trim().toLowerCase();
 const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizeEmail(email));
+
 export default function NewResult({ interpretation, scores, contactEmail = "" }) {
   const [showExpanded, setShowExpanded] = useState(false);
   const [emailModalOpen, setEmailModalOpen] = useState(false);
   const [emailInput, setEmailInput] = useState("");
   const [referrerLoading, setReferrerLoading] = useState(false);
   const [referrerError, setReferrerError] = useState("");
-  const [referralModalOpen, setReferralModalOpen] = useState(false);
   const [referralUrl, setReferralUrl] = useState("");
-  const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [openShareAfterEmail, setOpenShareAfterEmail] = useState(false);
+
+  useEffect(() => {
+    if (wasSharePrompted()) return undefined;
+
+    const timer = setTimeout(() => {
+      markSharePrompted();
+      setShareOpen(true);
+    }, 2500);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   const {
     your_pattern: pattern,
@@ -57,6 +78,7 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
     where_hidden_value_may_be_sitting: hiddenValue,
     what_this_may_open_up: possibilities,
   } = interpretation;
+
   const requestReferrerLink = async (email) => {
     const normalizedEmail = normalizeEmail(email);
 
@@ -81,8 +103,7 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
       }
 
       setReferralUrl(data.url);
-      setReferralModalOpen(true);
-
+      rememberReferralLink(data.url);
       return true;
     } catch (error) {
       setReferrerError(error.message || "Could not prepare your link.");
@@ -92,78 +113,87 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
     }
   };
 
+  const prepareReferralForSharing = async () => {
+    if (referralUrl) return true;
+
+    const emailFromUrl = normalizeEmail(contactEmail);
+
+    if (!isValidEmail(emailFromUrl)) {
+      setEmailInput(emailFromUrl);
+      setOpenShareAfterEmail(true);
+      setReferrerError("");
+      setEmailModalOpen(true);
+      return false;
+    }
+
+    return requestReferrerLink(emailFromUrl);
+  };
+
+  const openShareFlow = async () => {
+    setShareOpen(true);
+
+    if (!referralUrl && isValidEmail(contactEmail)) {
+      await requestReferrerLink(contactEmail);
+    }
+  };
+
   const handleAuditRequest = async () => {
     const emailFromUrl = normalizeEmail(contactEmail);
 
     if (!isValidEmail(emailFromUrl)) {
       setEmailInput(emailFromUrl);
+      setOpenShareAfterEmail(true);
       setReferrerError("");
       setEmailModalOpen(true);
       return;
     }
 
-    await requestReferrerLink(emailFromUrl);
+    const ok = await requestReferrerLink(emailFromUrl);
+    if (ok) setShareOpen(true);
   };
 
-
-  const handleSendReferral = () => {
-    if (!referralUrl) return;
-    setReferralModalOpen(false);
-    setShareModalOpen(true);
-  };
   const handleEmailSubmit = async (event) => {
     event.preventDefault();
     const created = await requestReferrerLink(emailInput);
 
     if (created) {
       setEmailModalOpen(false);
+      if (openShareAfterEmail) {
+        setOpenShareAfterEmail(false);
+        setShareOpen(true);
+      }
     }
   };
+
   return (
     <section className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 md:py-10">
-
-      {/* Pattern hero */}
       <div className="rounded-2xl border border-white/10 bg-[#10161F] px-6 py-12 text-center md:px-8">
         <div className="mb-5 flex justify-center">
-          <div
-            className="flex h-14 w-14 items-center justify-center rounded-full border border-[#D9A44A]/60"
-            style={{ filter: "drop-shadow(0 0 12px rgba(217,164,74,0.45))" }}
-          >
+          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#D9A44A]/60" style={{ filter: "drop-shadow(0 0 12px rgba(217,164,74,0.45))" }}>
             <Sparkle className="h-6 w-6 text-[#D9A44A]" strokeWidth={1.4} />
           </div>
         </div>
 
-        <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.3em] text-[#D9A44A] md:text-sm">
-          {pattern.title}
-        </p>
+        <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.3em] text-[#D9A44A] md:text-sm">{pattern.title}</p>
 
-        <h1 className="font-serif text-[34px] font-medium leading-tight text-[#F5F1E8] sm:text-5xl md:text-[52px]">
-          {pattern.value}
-        </h1>
+        <h1 className="font-serif text-[34px] font-medium leading-tight text-[#F5F1E8] sm:text-5xl md:text-[52px]">{pattern.value}</h1>
 
         <div className="mt-5 space-y-1 text-[16px] leading-relaxed text-slate-300 md:text-[18px]">
-          {pattern.summary.map((line, index) => (
-            <p key={index}>{line}</p>
-          ))}
+          {pattern.summary.map((line, index) => <p key={index}>{line}</p>)}
         </div>
       </div>
 
       <ScoreSnapshot scores={scores} />
 
-      {/* What this pattern suggests */}
       <div className="rounded-xl border border-white/10 bg-[#10161F] px-6 py-6 md:px-8">
         <div className="flex items-start gap-4 md:gap-5">
           <IconBadge Icon={Lightbulb} color={GOLD} />
 
           <div className="min-w-0 flex-1 pt-2">
-            <h3 className="mb-4 text-[13px] font-bold uppercase tracking-[0.2em] text-[#D9A44A] sm:text-sm">
-              {suggestion.title}
-            </h3>
+            <h3 className="mb-4 text-[13px] font-bold uppercase tracking-[0.2em] text-[#D9A44A] sm:text-sm">{suggestion.title}</h3>
 
             <div className="space-y-3 text-[14px] leading-[1.7] text-slate-300 sm:text-[15px]">
-              {suggestion.short.map((item, index) => (
-                <p key={index}>{item}</p>
-              ))}
+              {suggestion.short.map((item, index) => <p key={index}>{item}</p>)}
             </div>
 
             {showExpanded && (
@@ -172,22 +202,14 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
               </div>
             )}
 
-            <button
-              type="button"
-              onClick={() => setShowExpanded((current) => !current)}
-              aria-expanded={showExpanded}
-              className="mt-6 flex w-full items-center justify-between border-t border-white/10 pt-5 text-[16px] font-medium text-[#D9A44A] transition hover:opacity-80"
-            >
+            <button type="button" onClick={() => setShowExpanded((current) => !current)} aria-expanded={showExpanded} className="mt-6 flex w-full items-center justify-between border-t border-white/10 pt-5 text-[16px] font-medium text-[#D9A44A] transition hover:opacity-80">
               <span>{showExpanded ? "Show less" : "Read deeper"}</span>
-              <ChevronDown
-                className={`h-5 w-5 transition-transform ${showExpanded ? "rotate-180" : ""}`}
-              />
+              <ChevronDown className={`h-5 w-5 transition-transform ${showExpanded ? "rotate-180" : ""}`} />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Three insight columns */}
       <div className="grid gap-6 md:grid-cols-3">
         {[
           { data: quietCost, Icon: TriangleAlert, color: GOLD },
@@ -197,179 +219,193 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
           <div key={data.title} className="rounded-xl border border-white/10 bg-[#10161F] p-6 text-left">
             <div className="mb-5 flex items-center gap-4">
               <IconBadge Icon={Icon} color={color} />
-              <h3
-                className="text-[13px] font-bold uppercase leading-[1.5] tracking-[0.12em]"
-                style={{ color }}
-              >
-                {data.title}
-              </h3>
+              <h3 className="text-[13px] font-bold uppercase leading-[1.5] tracking-[0.12em]" style={{ color }}>{data.title}</h3>
             </div>
             <BulletList items={data.points} />
           </div>
         ))}
       </div>
 
-      {/* What this diagnostic cannot yet show */}
-      <div className="rounded-xl border border-white/10 bg-[#10161F] px-6 py-8 md:px-8">
-        <div className="flex flex-col items-center gap-6 md:flex-row md:items-center md:gap-8">
-          <div className="shrink-0">
-            <div
-              className="flex h-28 w-28 items-center justify-center rounded-full border border-[#D9A44A]/25 bg-[#0C121B]"
-              style={{ filter: "drop-shadow(0 0 16px rgba(217,164,74,0.25))" }}
-            >
-              <Fingerprint className="h-14 w-14 text-[#D9A44A]" strokeWidth={1.2} />
+      <div className="rounded-xl border border-white/10 bg-[#10161F] px-6 py-8 md:px-10 md:py-10">
+        <div className="flex flex-col items-center gap-8 md:flex-row md:items-start md:gap-12">
+          <div className="shrink-0 md:pl-2">
+            <div className="relative flex h-44 w-44 items-center justify-center rounded-full border border-dotted border-[#D9A44A]/40" style={{ filter: "drop-shadow(0 0 22px rgba(217,164,74,0.25))" }}>
+              <div className="absolute inset-3 rounded-full border border-[#D9A44A]/25" />
+              <div className="absolute inset-6 rounded-full border border-dashed border-[#D9A44A]/20" />
+              <Fingerprint className="h-20 w-20 text-[#D9A44A]" strokeWidth={1.1} />
             </div>
           </div>
 
-          <div className="hidden self-stretch w-px bg-white/10 md:block" />
-
           <div className="min-w-0 flex-1 text-center md:text-left">
-            <h3 className="mb-4 text-[14px] font-bold uppercase tracking-[0.12em] text-[#D9A44A] sm:text-[15px]">
-              What This Diagnostic Cannot Yet Show
-            </h3>
-            <div className="space-y-3 text-[15px] leading-[1.65] text-slate-300 sm:text-[16px]">
-              <p>This diagnostic can reveal patterns.</p>
-              <p>
-                It cannot fully extract the actual strengths, trust signals,
-                leverage zones, and career evidence underneath those patterns.
-              </p>
-              <p>That is what the Professional Leverage Audit™ is designed to uncover.</p>
+            <h2 className="font-serif text-[26px] font-medium leading-tight text-[#F5F1E8] sm:text-[30px]">This Is The Surface. Not The Full Story.</h2>
+            <div className="mx-auto mt-4 h-[3px] w-12 rounded-full bg-[#D9A44A] md:mx-0" />
+            <div className="mt-5 space-y-2 text-[14px] leading-[1.7] text-slate-300 sm:text-[15px]">
+              <p>These patterns show where the friction is.</p>
+              <p>But they do not yet reveal the deeper proof, repeated trust, hidden strengths, and career moments underneath them.</p>
+              <p>That deeper layer often explains your biggest wins, missed opportunities, and strongest next move.</p>
             </div>
           </div>
         </div>
+
+        <div className="mt-10 grid grid-cols-2 gap-y-8 sm:grid-cols-3 md:grid-cols-5 md:divide-x md:divide-white/10">
+          {[
+            { Icon: Users, label: ["Deeper Strengths", "& Proof"], circled: true },
+            { Icon: Target, label: ["Repeatable Trust", "Patterns"], circled: true },
+            { Icon: Map, label: ["Leverage", "Zones"], circled: false },
+            { Icon: ChartColumnIncreasing, label: ["Strategic Direction", "Dossier"], circled: false },
+            { Icon: Sparkle, label: ["Your Unique", "Advantage"], circled: true },
+          ].map(({ Icon, label, circled }, index) => (
+            <div key={label[0]} className={`flex flex-col items-center gap-3 px-2 text-center ${index === 4 ? "col-span-2 sm:col-span-1" : ""}`}>
+              <div className={circled ? "flex h-11 w-11 items-center justify-center rounded-full border border-[#D9A44A]/50" : "flex h-11 w-11 items-center justify-center"}>
+                <Icon className={circled ? "h-5 w-5 text-[#D9A44A]" : "h-7 w-7 text-[#D9A44A]"} strokeWidth={circled ? 1.6 : 1.4} />
+              </div>
+              <p className="text-[13px] leading-[1.45] text-slate-200 sm:text-[14px]">{label[0]}<br />{label[1]}</p>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-9 text-center text-[15px] font-medium text-[#D9A44A] sm:text-[16px]">The Professional Leverage Audit uncovers this deeper layer.</p>
       </div>
 
-      {/* Final CTA */}
-      <div className="rounded-xl border border-white/10 bg-[#10161F] p-6 md:p-8">
-        <div className="flex flex-col items-center gap-8 md:flex-row">
-          <div className="shrink-0">
-            <div
-              className="relative flex h-32 w-32 items-center justify-center rounded-full border border-[#D9A44A]/30"
-              style={{ filter: "drop-shadow(0 0 20px rgba(217,164,74,0.3))" }}
-            >
-              <div className="absolute inset-2 rounded-full border border-dashed border-[#D9A44A]/30" />
-              <div className="absolute inset-5 rounded-full border border-[#D9A44A]/20" />
-              <Sparkle className="h-12 w-12 fill-[#D9A44A] text-[#D9A44A]" />
+      <div className="rounded-xl border border-white/10 bg-[#10161F] px-4 py-8 sm:px-6 md:px-8 md:py-10">
+        <div className="mb-8 flex items-center justify-center gap-4">
+          <div className="h-px w-10 bg-[#D9A44A]/70 sm:w-14" />
+          <h2 className="whitespace-nowrap font-serif text-[26px] font-medium text-[#F5F1E8] sm:text-[32px]">Choose Your Next Step</h2>
+          <div className="h-px w-10 bg-[#D9A44A]/70 sm:w-14" />
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="flex flex-col rounded-xl border border-[#7ED9A6]/30 bg-[#0C1510] p-6 md:p-7">
+            <div className="flex items-start gap-5">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#7ED9A6]/50">
+                <MessageSquareMore className="h-7 w-7 text-[#7ED9A6]" strokeWidth={1.5} />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7ED9A6] sm:text-[12px]">Best for Quick Clarity</p>
+                <h3 className="mt-1 font-serif text-[24px] font-medium leading-[1.15] text-[#F5F1E8] sm:text-[28px]">Professional<br />Leverage Debrief</h3>
+                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7ED9A6] sm:text-[12px]">30-Minute Guided Interpretation</p>
+              </div>
+            </div>
+
+            <div className="mt-5 space-y-1 text-[14px] leading-[1.65] text-slate-300 sm:text-[15px]">
+              <p>For when the results hit hard and you need clarity.</p>
+              <p>We help you make sense of the pattern, identify what matters most, and separate signal from noise.</p>
+            </div>
+
+            <div className="my-5 h-px bg-white/10" />
+            <ul className="space-y-3 text-[14px] text-slate-200 sm:text-[15px]">
+              {["Clarify your main bottleneck", "Understand what may be costing you most", "Decide what deserves deeper work"].map((item) => (
+                <li key={item} className="flex items-start gap-3"><Check className="mt-[2px] h-4 w-4 shrink-0 text-[#7ED9A6]" strokeWidth={2.5} /><span>{item}</span></li>
+              ))}
+            </ul>
+
+            <div className="mt-auto pt-6">
+              <button type="button" onClick={handleAuditRequest} disabled={referrerLoading} className="flex w-full items-center justify-center gap-3 rounded-lg border border-[#7ED9A6]/60 bg-transparent px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#7ED9A6] transition hover:bg-[#7ED9A6]/10 disabled:cursor-wait disabled:opacity-75 sm:text-[14px]">
+                <Calendar className="h-4 w-4 shrink-0" />
+                <span>{referrerLoading ? "Preparing..." : "Book Your Debrief"}</span>
+              </button>
+              <p className="mt-3 text-center text-[12px] text-slate-400 sm:text-[13px]">30 minutes - Focused - Practical clarity</p>
             </div>
           </div>
 
-          <div className="min-w-0 flex-1 text-center md:text-left">
-            <h2 className="font-serif text-[26px] font-medium leading-tight text-[#F5F1E8] sm:text-[30px] md:text-[34px]">
-              Ready to turn these patterns into your next advantage?
-            </h2>
-
-            <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-slate-300 sm:text-[15px]">
-              The Professional Leverage Audit™ goes beyond the diagnostic to
-              uncover your unique leverage map, evidence bank, and strategic
-              direction dossier.
-            </p>
-
-            <button
-              type="button"
-              onClick={handleAuditRequest}
-              disabled={referrerLoading}
-              className="group mt-6 flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-4 py-4 text-center text-[13px] font-bold uppercase tracking-[0.08em] text-[#161005] transition hover:from-[#EFC078] hover:to-[#E0AC53] disabled:cursor-wait disabled:opacity-75 sm:px-6 sm:text-[15px]"
-            >
-              <span className="min-w-0 whitespace-normal break-words [overflow-wrap:anywhere]">
-                {referrerLoading ? "Preparing your link..." : "Request Your Professional Leverage Audit™"}
-              </span>
-              <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
-            </button>
-
-
-            <button
-              type="button"
-              onClick={handleAuditRequest}
-              disabled={referrerLoading}
-              className="mt-3 flex w-full items-center justify-center gap-3 rounded-lg border border-[#D9A44A]/50 px-4 py-4 text-center text-[13px] font-bold uppercase tracking-[0.08em] text-[#D9A44A] transition hover:border-[#D9A44A] hover:bg-[#D9A44A]/10 disabled:cursor-wait disabled:opacity-75 sm:px-6 sm:text-[15px]"
-            >
-              <Send className="h-5 w-5 shrink-0" />
-              <span className="min-w-0 whitespace-normal break-words [overflow-wrap:anywhere]">
-                {referrerLoading ? "Preparing referral link..." : "Refer Someone"}
-              </span>
-            </button>
-            {referrerError && !emailModalOpen && (
-              <p className="mt-3 text-center text-sm text-red-300 md:text-left">{referrerError}</p>
-            )}
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-5 text-[13px] text-slate-400 sm:text-[14px] md:justify-start">
-              <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-[#D9A44A]" />
-                <span>2 deep-dive sessions</span>
+          <div className="flex flex-col rounded-xl border border-[#D9A44A]/40 bg-[#171208] p-6 md:p-7">
+            <div className="flex items-start gap-5">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#D9A44A]/60">
+                <Briefcase className="h-7 w-7 text-[#D9A44A]" strokeWidth={1.5} />
               </div>
-
-              <div className="hidden h-4 w-px bg-slate-600 md:block" />
-
-              <div className="flex items-center gap-2">
-                <User className="h-4 w-4 text-[#D9A44A]" />
-                <span>Personally led by Prof. Leverage</span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D9A44A] sm:text-[12px]">Best for Deep Transformation</p>
+                <h3 className="mt-1 font-serif text-[24px] font-medium leading-[1.15] text-[#F5F1E8] sm:text-[28px]">Professional<br />Leverage Audit</h3>
+                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D9A44A] sm:text-[12px]">Deep-Dive Extraction & Mapping</p>
               </div>
+            </div>
+
+            <div className="mt-5 space-y-1 text-[14px] leading-[1.65] text-slate-300 sm:text-[15px]">
+              <p>For when you want the deeper layer.</p>
+              <p>We uncover the strengths, proof, trust patterns, leverage zones, and strategic signals hidden across your career history.</p>
+            </div>
+
+            <div className="my-5 h-px bg-white/10" />
+            <ul className="space-y-3 text-[14px] text-slate-200 sm:text-[15px]">
+              {["Signature strength extraction", "Evidence bank & leverage map", "Positioning narrative & next-move dossier"].map((item) => (
+                <li key={item} className="flex items-start gap-3"><Check className="mt-[2px] h-4 w-4 shrink-0 text-[#D9A44A]" strokeWidth={2.5} /><span>{item}</span></li>
+              ))}
+            </ul>
+
+            <div className="mt-auto pt-6">
+              <button type="button" onClick={handleAuditRequest} disabled={referrerLoading} className="group flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#161005] transition hover:from-[#EFC078] hover:to-[#E0AC53] disabled:cursor-wait disabled:opacity-75 sm:text-[14px]">
+                <span>{referrerLoading ? "Preparing..." : "Request Your Audit"}</span>
+                <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+              </button>
+              <p className="mt-3 text-center text-[12px] text-slate-400 sm:text-[13px]">2 deep-dive sessions - Comprehensive - Transformational</p>
             </div>
           </div>
         </div>
+
+        <button type="button" onClick={openShareFlow} disabled={referrerLoading} className="mt-6 flex w-full items-center justify-center gap-3 rounded-lg border border-[#D9A44A]/50 px-4 py-4 text-center text-[13px] font-bold uppercase tracking-[0.08em] text-[#D9A44A] transition hover:border-[#D9A44A] hover:bg-[#D9A44A]/10 disabled:cursor-wait disabled:opacity-75 sm:px-6 sm:text-[15px]">
+          <Send className="h-5 w-5 shrink-0" />
+          <span>{referrerLoading ? "Preparing referral link..." : "Refer Someone"}</span>
+        </button>
+        {referrerError && !emailModalOpen && <p className="mt-3 text-center text-sm text-red-300">{referrerError}</p>}
       </div>
 
       {emailModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4">
-          <form
-            onSubmit={handleEmailSubmit}
-            className="w-full max-w-md rounded-xl border border-white/10 bg-[#10161F] p-6 shadow-2xl"
-          >
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 px-4">
+          <form onSubmit={handleEmailSubmit} className="w-full max-w-md rounded-xl border border-white/10 bg-[#10161F] p-6 shadow-2xl">
             <h3 className="font-serif text-2xl text-[#F5F1E8]">Enter your email</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              Use the same email you used for your diagnostic.
-            </p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">Use the same email you used for your diagnostic.</p>
 
-            <label className="mt-5 block text-left text-xs font-semibold uppercase tracking-[0.16em] text-[#D9A44A]">
-              Email
-            </label>
-            <input
-              type="email"
-              value={emailInput}
-              onChange={(event) => setEmailInput(event.target.value)}
-              className="mt-2 w-full rounded-lg border border-white/10 bg-[#0B1320] px-4 py-3 text-white outline-none transition focus:border-[#D9A44A]"
-              autoComplete="email"
-              required
-            />
+            <label className="mt-5 block text-left text-xs font-semibold uppercase tracking-[0.16em] text-[#D9A44A]">Email</label>
+            <input type="email" value={emailInput} onChange={(event) => setEmailInput(event.target.value)} className="mt-2 w-full rounded-lg border border-white/10 bg-[#0B1320] px-4 py-3 text-white outline-none transition focus:border-[#D9A44A]" autoComplete="email" required />
 
             {referrerError && <p className="mt-3 text-sm text-red-300">{referrerError}</p>}
 
             <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-              <button
-                type="button"
-                onClick={() => setEmailModalOpen(false)}
-                className="rounded-lg border border-white/10 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/5"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={referrerLoading}
-                className="rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-5 py-3 text-sm font-bold uppercase tracking-[0.08em] text-[#161005] transition disabled:cursor-wait disabled:opacity-75"
-              >
-                {referrerLoading ? "Preparing..." : "Continue"}
-              </button>
+              <button type="button" onClick={() => setEmailModalOpen(false)} className="rounded-lg border border-white/10 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/5">Cancel</button>
+              <button type="submit" disabled={referrerLoading} className="rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-5 py-3 text-sm font-bold uppercase tracking-[0.08em] text-[#161005] transition disabled:cursor-wait disabled:opacity-75">{referrerLoading ? "Preparing..." : "Continue"}</button>
             </div>
           </form>
         </div>
       )}
 
+      <div className="rounded-xl border border-white/10 bg-[#10161F] px-6 py-6 md:px-8">
+        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-4 md:gap-0 md:divide-x md:divide-white/10">
+          {[
+            { Icon: ShieldCheck, title: "100% Confidential", text: "Your results are private and never shared." },
+            { Icon: LockKeyhole, title: "Professional Standards", text: "Methodology built on real career data and expert frameworks." },
+            { Icon: User, title: "Expert Led", text: "Personally led by Prof. Leverage." },
+            { Icon: Award, title: "Proven Impact", text: "Helping ambitious professionals unlock their next level." },
+          ].map(({ Icon, title, text }) => (
+            <div key={title} className="flex items-start gap-3 md:px-5 md:first:pl-0 md:last:pr-0">
+              <Icon className="mt-[2px] h-6 w-6 shrink-0 text-[#D9A44A]" strokeWidth={1.5} />
+              <div className="min-w-0"><p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#D9A44A] sm:text-[12px]">{title}</p><p className="mt-1 text-[12px] leading-[1.5] text-slate-400 sm:text-[13px]">{text}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
 
-      {shareModalOpen && (
-        <ShareDiagnosticModal
-          shareUrl={referralUrl}
-          resultTitle={pattern.title}
-          resultHeading={pattern.value}
-          onClose={() => setShareModalOpen(false)}
-        />
-      )}
-      {referralModalOpen && (
-        <ReferralModal
-          referralUrl={referralUrl}
-          onSend={handleSendReferral}
-          onClose={() => setReferralModalOpen(false)}
-        />
-      )}
+      <div className="flex flex-col items-center justify-between gap-4 px-1 pb-2 pt-2 sm:flex-row">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center border border-[#D9A44A] font-serif text-lg text-[#D9A44A]">PL</div>
+          <div className="flex flex-col"><span className="font-serif text-[15px] font-semibold tracking-[0.18em] text-[#D9A44A]"><span className="text-[#EDE6D6]">PROF</span>LEVERAGE</span><span className="mt-[2px] text-[6px] tracking-[0.28em] text-gray-400">CLARITY. LEVERAGE. NEXT LEVEL.</span></div>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <button type="button" onClick={openShareFlow} className="text-[13px] font-medium text-[#D9A44A] underline underline-offset-4 transition hover:opacity-80">Share the diagnostic</button>
+          <div className="h-4 w-px bg-white/15" />
+          <div className="flex items-center gap-2 text-[13px] text-slate-400"><Lock className="h-4 w-4 text-[#D9A44A]" /><span>All rights reserved. ProfLeverage.</span></div>
+        </div>
+      </div>
+
+      <ShareModal
+        open={shareOpen}
+        onClose={() => setShareOpen(false)}
+        referralUrl={referralUrl}
+        onPrepareReferral={prepareReferralForSharing}
+        preparing={referrerLoading}
+        error={referrerError}
+        resultHeading={pattern.value}
+      />
     </section>
   );
 }

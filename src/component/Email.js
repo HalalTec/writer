@@ -70,7 +70,7 @@ const markReferralResultViewed = async ({ code, invitedToken }) => {
   const response = await fetch("/api/referral-complete", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ code, invitedToken }),
+    body: JSON.stringify({ code, invitedToken, invitedEmail: getContactEmailFromUrl(window.location.href) }),
   });
 
   const data = await response.json().catch(() => null);
@@ -204,3 +204,4 @@ export default function Email() {
     </div>
   );
 }
+
