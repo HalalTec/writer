@@ -10,7 +10,8 @@ const referrerHandler = require("./api/referrer");
 const referralCompleteHandler = require("./api/referral-complete");
 const referralProgressHandler = require("./api/referral-progress");
 
-const PORT = Number(process.env.PORT || 3001);
+const PORT = Number(process.env.PORT || 8080);
+const HOST = process.env.HOST || "0.0.0.0";
 const BUILD_DIR = path.join(__dirname, "build");
 
 function loadEnvFile(filePath) {
@@ -177,7 +178,8 @@ const server = http.createServer((req, res) => {
   handleStaticRequest(req, res);
 });
 
-server.listen(PORT, () => {
-  console.log(`App and API running together at http://localhost:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`App and API running together at http://${HOST}:${PORT}`);
 });
+
 
