@@ -47,6 +47,8 @@ export default function ShareModal({
   preparing = false,
   error = "",
   resultHeading = "Professional Leverage Diagnostic",
+  onReferralActionComplete,
+  initialStep = "prompt",
 }) {
   const navigate = useNavigate();
   const [step, setStep] = useState("prompt");
@@ -59,14 +61,14 @@ export default function ShareModal({
   useEffect(() => {
     if (!open) return undefined;
 
-    setStep("prompt");
+    setStep(initialStep);
     setCopied(false);
     document.body.style.overflow = "hidden";
 
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, [open, initialStep]);
 
   useEffect(() => {
     if (!open || !referralCode) return undefined;
@@ -104,11 +106,13 @@ export default function ShareModal({
     if (key === "copy") {
       const ok = await copyReferralLink(referralUrl);
       setCopied(ok);
+      if (ok) onReferralActionComplete?.();
       setTimeout(() => setCopied(false), 2000);
       return;
     }
 
     window.open(shareTargets[key](), "_blank", "noopener,noreferrer");
+    onReferralActionComplete?.();
   };
 
   return (
@@ -233,7 +237,7 @@ export default function ShareModal({
                     type="button"
                     onClick={() => {
                       onClose();
-                      navigate(referralCode ? `/referrals?code=${encodeURIComponent(referralCode)}` : "/referrals");
+                      navigate(referralCode ? `/progress?code=${encodeURIComponent(referralCode)}` : "/progress");
                     }}
                     className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D69E1F] px-5 py-3 text-[14px] font-bold text-white transition hover:bg-[#C79218] sm:w-auto"
                   >
@@ -249,4 +253,3 @@ export default function ShareModal({
     </div>
   );
 }
-

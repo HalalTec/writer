@@ -3,6 +3,8 @@ export const REFERRAL_GOAL = 5;
 const PROMPT_KEY = "pl_share_prompted";
 const LINK_KEY = "professional_leverage_referral_url";
 const CODE_KEY = "professional_leverage_referral_code";
+const EMAIL_KEY = "professional_leverage_referral_email";
+const SHARED_KEY = "professional_leverage_referral_shared";
 
 export const getReferralCodeFromLink = (referralUrl = "") => {
   try {
@@ -13,7 +15,7 @@ export const getReferralCodeFromLink = (referralUrl = "") => {
   }
 };
 
-export const rememberReferralLink = (referralUrl = "") => {
+export const rememberReferralLink = (referralUrl = "", email = "") => {
   if (!referralUrl) return;
 
   try {
@@ -22,8 +24,30 @@ export const rememberReferralLink = (referralUrl = "") => {
     if (code) {
       localStorage.setItem(CODE_KEY, code);
     }
+    if (email) {
+      localStorage.setItem(EMAIL_KEY, String(email).trim().toLowerCase());
+    }
   } catch (storageError) {
     // Non-blocking.
+  }
+};
+
+export const rememberReferralEmail = (email = "") => {
+  const normalizedEmail = String(email || "").trim().toLowerCase();
+  if (!normalizedEmail) return;
+
+  try {
+    localStorage.setItem(EMAIL_KEY, normalizedEmail);
+  } catch (storageError) {
+    // Non-blocking.
+  }
+};
+
+export const getStoredReferralEmail = () => {
+  try {
+    return localStorage.getItem(EMAIL_KEY) || "";
+  } catch (storageError) {
+    return "";
   }
 };
 
@@ -112,3 +136,19 @@ export const markSharePrompted = () => {
     // Non-blocking.
   }
 };
+export const wasReferralShared = () => {
+  try {
+    return localStorage.getItem(SHARED_KEY) === "1";
+  } catch (storageError) {
+    return false;
+  }
+};
+
+export const markReferralShared = () => {
+  try {
+    localStorage.setItem(SHARED_KEY, "1");
+  } catch (storageError) {
+    // Non-blocking.
+  }
+};
+

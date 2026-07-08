@@ -16,7 +16,7 @@ function App() {
         <Route path='/wheel' element={<Wheel />} />
         <Route path='email' element={<Email />} />
         <Route path='referrer' element={<ReferralEntry />} />
-        <Route path='referrals' element={<ReferralProgress />} />
+        <Route path='progress' element={<ReferralProgress />} />
       </Routes>
     </div>
     </Router>

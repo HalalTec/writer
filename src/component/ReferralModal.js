@@ -1,12 +1,14 @@
 import { X, Send, Lock, Gift, Lightbulb, Sparkles } from "lucide-react";
 
-export default function ReferralModal({ onClose, referralUrl, onSend }) {
+export default function ReferralModal({ onClose, referralUrl, onSend, preparing = false }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 px-4">
       <div className="relative w-full max-w-md rounded-xl bg-white px-4 py-5 shadow-2xl sm:px-6">
         <button
+          type="button"
           onClick={onClose}
           className="absolute right-4 top-4 text-gray-500 hover:text-gray-800"
+          aria-label="Close referral prompt"
         >
           <X size={22} />
         </button>
@@ -58,9 +60,9 @@ export default function ReferralModal({ onClose, referralUrl, onSend }) {
           </div>
         </div>
 
-        <button type="button" onClick={onSend} disabled={!referralUrl} className="mt-5 flex w-full items-center justify-center gap-3 rounded-lg bg-[#061f46] px-4 py-3 text-sm font-extrabold uppercase text-white shadow-lg transition hover:bg-[#092b60] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base">
+        <button type="button" onClick={onSend} disabled={preparing} className="mt-5 flex w-full items-center justify-center gap-3 rounded-lg bg-[#061f46] px-4 py-3 text-sm font-extrabold uppercase text-white shadow-lg transition hover:bg-[#092b60] disabled:cursor-wait disabled:opacity-60 sm:text-base">
           <Send size={22} />
-          Send them the assessment
+          {preparing ? "Preparing link..." : referralUrl ? "Send them the assessment" : "Create share link"}
         </button>
 
         <div className="mt-4 flex items-center justify-center gap-2 text-center text-gray-500">

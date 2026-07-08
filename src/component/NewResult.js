@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Award,
   Briefcase,
@@ -25,10 +26,13 @@ import {
 } from "lucide-react";
 import ScoreSnapshot from "./ScoreSnapshot";
 import ShareModal from "./ShareModal";
-import { markSharePrompted, rememberReferralLink, wasSharePrompted } from "../utils/referral";
+import ReferralModal from "./ReferralModal";
+import ReferralFloatingPill from "./ReferralFloatingPill";
+import { markReferralShared, markSharePrompted, rememberReferralLink, wasReferralShared, wasSharePrompted } from "../utils/referral";
 
 const GOLD = "#D9A44A";
 const GREEN = "#7ED9A6";
+const INITIAL_SHARE_PROMPT_DELAY_MS = 12000;
 
 const BulletList = ({ items }) => (
   <ul className="space-y-3 text-left text-[14px] leading-[1.6] text-slate-300 sm:text-[15px]">
@@ -51,6 +55,7 @@ const normalizeEmail = (email) => String(email || "").trim().toLowerCase();
 const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizeEmail(email));
 
 export default function NewResult({ interpretation, scores, contactEmail = "" }) {
+  const navigate = useNavigate();
   const [showExpanded, setShowExpanded] = useState(false);
   const [emailModalOpen, setEmailModalOpen] = useState(false);
   const [emailInput, setEmailInput] = useState("");
@@ -58,19 +63,29 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
   const [referrerError, setReferrerError] = useState("");
   const [referralUrl, setReferralUrl] = useState("");
   const [shareOpen, setShareOpen] = useState(false);
+  const [referralPromptOpen, setReferralPromptOpen] = useState(false);
   const [openShareAfterEmail, setOpenShareAfterEmail] = useState(false);
+  const [shareDismissed, setShareDismissed] = useState(false);
+  const [showSharePill, setShowSharePill] = useState(false);
+  const [hasSharedReferral, setHasSharedReferral] = useState(() => wasReferralShared());
 
   useEffect(() => {
     if (wasSharePrompted()) return undefined;
 
     const timer = setTimeout(() => {
       markSharePrompted();
-      setShareOpen(true);
-    }, 2500);
+      setReferralPromptOpen(true);
+    }, INITIAL_SHARE_PROMPT_DELAY_MS);
 
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    if (!shareDismissed || referralPromptOpen || shareOpen || showSharePill) return undefined;
+
+    const timer = setTimeout(() => setShowSharePill(true), 12000);
+    return () => clearTimeout(timer);
+  }, [shareDismissed, referralPromptOpen, shareOpen, showSharePill]);
   const {
     your_pattern: pattern,
     what_this_pattern_suggests: suggestion,
@@ -103,7 +118,7 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
       }
 
       setReferralUrl(data.url);
-      rememberReferralLink(data.url);
+      rememberReferralLink(data.url, normalizedEmail);
       return true;
     } catch (error) {
       setReferrerError(error.message || "Could not prepare your link.");
@@ -123,6 +138,7 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
       setOpenShareAfterEmail(true);
       setReferrerError("");
       setEmailModalOpen(true);
+      setReferralPromptOpen(false);
       return false;
     }
 
@@ -130,7 +146,8 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
   };
 
   const openShareFlow = async () => {
-    setShareOpen(true);
+    setReferralPromptOpen(true);
+    setShareDismissed(false);
 
     if (!referralUrl && isValidEmail(contactEmail)) {
       await requestReferrerLink(contactEmail);
@@ -145,6 +162,7 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
       setOpenShareAfterEmail(true);
       setReferrerError("");
       setEmailModalOpen(true);
+      setReferralPromptOpen(false);
       return;
     }
 
@@ -158,11 +176,43 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
 
     if (created) {
       setEmailModalOpen(false);
+      setReferralPromptOpen(false);
       if (openShareAfterEmail) {
         setOpenShareAfterEmail(false);
         setShareOpen(true);
       }
     }
+  };
+
+  const handleReferralPromptClose = () => {
+    setReferralPromptOpen(false);
+    setShareDismissed(true);
+  };
+
+  const handleReferralPromptSend = async () => {
+    const ok = await prepareReferralForSharing();
+    if (!ok) return;
+
+    setReferralPromptOpen(false);
+    setShareOpen(true);
+  };
+  const handleShareClose = () => {
+    setShareOpen(false);
+    setShareDismissed(true);
+  };
+
+  const handleReferralActionComplete = () => {
+    markReferralShared();
+    setHasSharedReferral(true);
+  };
+
+  const handlePillInvite = () => {
+    setShareDismissed(false);
+    setReferralPromptOpen(true);
+  };
+
+  const handlePillProgress = () => {
+    navigate("/progress");
   };
 
   return (
@@ -397,15 +447,28 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
         </div>
       </div>
 
+      {referralPromptOpen && (
+        <ReferralModal
+          onClose={handleReferralPromptClose}
+          referralUrl={referralUrl}
+          onSend={handleReferralPromptSend}
+          preparing={referrerLoading}
+        />
+      )}
       <ShareModal
         open={shareOpen}
-        onClose={() => setShareOpen(false)}
+        onClose={handleShareClose}
         referralUrl={referralUrl}
         onPrepareReferral={prepareReferralForSharing}
         preparing={referrerLoading}
         error={referrerError}
         resultHeading={pattern.value}
+        onReferralActionComplete={handleReferralActionComplete}
+        initialStep="share"
       />
+      {showSharePill && !referralPromptOpen && !shareOpen && !emailModalOpen && (
+        <ReferralFloatingPill shared={hasSharedReferral} onInvite={handlePillInvite} onProgress={handlePillProgress} />
+      )}
     </section>
   );
 }

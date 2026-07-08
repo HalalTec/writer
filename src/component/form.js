@@ -131,7 +131,7 @@ export default function FinalStepForm({ onComplete, resultUrl }) {
   }, [completeWhenEmailSettles]);
 
   return (
-    <section className="relative overflow-hidden rounded-xl border border-[#1B2A45] bg-[#050D18] px-6 py-10" data-result-url-ready={Boolean(resultUrl)}>
+    <section className="relative overflow-hidden rounded-xl border border-[#1B2A45] bg-[#050D18] px-5 py-7 sm:px-6 sm:py-8" data-result-url-ready={Boolean(resultUrl)}>
       {/* Background Glow */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,164,75,0.06),transparent_60%)]" />
 
@@ -165,7 +165,7 @@ export default function FinalStepForm({ onComplete, resultUrl }) {
         </p>
 
         {/* Benefits */}
-        <div className="mt-10 grid grid-cols-1 gap-8 text-center md:grid-cols-3">
+        <div className="mt-7 grid grid-cols-1 gap-6 text-center md:grid-cols-3">
           <div>
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D4A44B]/40">
               <TrendingUp className="h-5 w-5 text-[#D4A44B]" />
@@ -210,7 +210,7 @@ export default function FinalStepForm({ onComplete, resultUrl }) {
         </div>
 
         {/* Embedded Form */}
-        <div className="mt-10 overflow-hidden rounded-lg border border-[#22324A] bg-[#0B1320]">
+        <div className="mt-7 overflow-hidden rounded-lg border border-[#22324A] bg-[#0B1320]">
           <iframe
             src={formUrl.toString()}
             sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
@@ -218,7 +218,7 @@ export default function FinalStepForm({ onComplete, resultUrl }) {
             title="PLA Wheel Pre-Result Form"
             className="w-full border-0"
             style={{
-              minHeight: "650px",
+              minHeight: "520px",
               width: "100%",
             }}
             data-layout='{"id":"INLINE"}'
@@ -235,7 +235,7 @@ export default function FinalStepForm({ onComplete, resultUrl }) {
         </div>
 
         {/* Privacy Note */}
-        <div className="mt-6 flex items-center justify-center gap-2 text-xs text-slate-500">
+        <div className="mt-4 flex items-center justify-center gap-2 text-xs text-slate-500">
           <Shield className="h-3.5 w-3.5 text-[#D4A44B]" />
           <span>No spam. Your results are private.</span>
         </div>
