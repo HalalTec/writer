@@ -23,7 +23,7 @@ const Result = ({
         const jsonString = JSON.stringify(cats);
         const compressed = pako.deflate(jsonString, { to: 'string' });
         const base64Encoded = Buffer.from(compressed).toString('base64');
-        return `/email?payload=${encodeURIComponent(base64Encoded)}`;
+        return `/result?payload=${encodeURIComponent(base64Encoded)}`;
     };
 
     const newUrl = encodeCategoriesToShortUrl(categories);
@@ -41,7 +41,7 @@ const Result = ({
             <div className="text-center">
                 <div className="w-10 h-10 border-2 border-[#D9A44A] border-t-transparent rounded-full animate-spin mx-auto mb-6" />
                 <p className="text-[#D9A44A] uppercase tracking-widest text-sm">
-                    Analysing your results…
+                    Analysing your results...
                 </p>
             </div>
         </div>

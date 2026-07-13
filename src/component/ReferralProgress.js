@@ -382,7 +382,7 @@ export default function ReferralProgress() {
             </div>
 
             <div className="flex flex-col items-center">
-              <button type="button" disabled={!unlocked} className={`flex w-full max-w-sm items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-[15px] font-bold text-white transition ${unlocked ? "bg-[#22A75D] hover:bg-[#1D9250]" : "cursor-not-allowed bg-[#22A75D]/90 opacity-90"}`}>
+              <button type="button" disabled={!unlocked} className={`flex w-full max-w-sm items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-[15px] font-bold text-white transition ${unlocked ? "bg-[#22A75D] hover:bg-[#1D9250]" : "cursor-not-allowed bg-slate-400"}`}>
                 <CalendarCheck className="h-5 w-5" />
                 <span>Schedule My Session</span>
               </button>

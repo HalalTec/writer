@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronDown, Clock3, Info, ShieldCheck } from "lucide-react";
 import Career from "./Career";
@@ -58,6 +58,16 @@ const Test = () => {
     const [generationError, setGenerationError] = useState(null)
     const [preparedResultUrl, setPreparedResultUrl] = useState("")
     const [finalScores, setFinalScores] = useState(null)
+    const feedbackRef = useRef(null)
+
+    useEffect(() => {
+        if (!message || !feedbackRef.current) return
+
+        feedbackRef.current.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            block: "start",
+        })
+    }, [message, msg])
 
     const generateResult = async (scores) => {
         const requestStartedAt = performance.now();
@@ -78,7 +88,7 @@ const Test = () => {
                 processingMs: Math.round(resultReadyAt - responseReceivedAt),
                 totalMs: Math.round(resultReadyAt - requestStartedAt),
             });
-            setPreparedResultUrl(addReferralTrackingToResultUrl("/email#r=" + payload));
+            setPreparedResultUrl(addReferralTrackingToResultUrl("/result#r=" + payload));
             setPhase("form");
         } catch (error) {
             console.error("Result generation error:", {
@@ -233,7 +243,7 @@ const Test = () => {
                             </div>
 
 
-                            <div className="diagnostic-feedback-slot">
+                            <div ref={feedbackRef} className="diagnostic-feedback-slot scroll-mt-6">
                                 {message && (
                                     <ResultCard
                                         category={p}

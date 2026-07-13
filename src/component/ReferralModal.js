@@ -62,7 +62,7 @@ export default function ReferralModal({ onClose, referralUrl, onSend, preparing 
 
         <button type="button" onClick={onSend} disabled={preparing} className="mt-5 flex w-full items-center justify-center gap-3 rounded-lg bg-[#061f46] px-4 py-3 text-sm font-extrabold uppercase text-white shadow-lg transition hover:bg-[#092b60] disabled:cursor-wait disabled:opacity-60 sm:text-base">
           <Send size={22} />
-          {preparing ? "Preparing link..." : referralUrl ? "Send them the assessment" : "Create share link"}
+          {preparing ? "Preparing link..." : referralUrl ? "Send them the assessment" : "Send them the assessment"}
         </button>
 
         <div className="mt-4 flex items-center justify-center gap-2 text-center text-gray-500">

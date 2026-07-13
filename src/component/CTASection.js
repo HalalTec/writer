@@ -83,9 +83,9 @@ export default function CTASection() {
               </span>
             </div>
           </div>
-          <p className="text-center text-sm text-gray-500">
-            © 2024 ProfLeverage. All rights reserved.
-          </p>
+         <p className="text-center text-sm text-gray-500">
+          © {new Date().getFullYear()} ProfLeverage. All rights reserved.
+        </p>
         </footer>
       </div>
     </section>

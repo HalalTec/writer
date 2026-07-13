@@ -154,22 +154,6 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
     }
   };
 
-  const handleAuditRequest = async () => {
-    const emailFromUrl = normalizeEmail(contactEmail);
-
-    if (!isValidEmail(emailFromUrl)) {
-      setEmailInput(emailFromUrl);
-      setOpenShareAfterEmail(true);
-      setReferrerError("");
-      setEmailModalOpen(true);
-      setReferralPromptOpen(false);
-      return;
-    }
-
-    const ok = await requestReferrerLink(emailFromUrl);
-    if (ok) setShareOpen(true);
-  };
-
   const handleEmailSubmit = async (event) => {
     event.preventDefault();
     const created = await requestReferrerLink(emailInput);
@@ -350,10 +334,10 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
             </ul>
 
             <div className="mt-auto pt-6">
-              <button type="button" onClick={handleAuditRequest} disabled={referrerLoading} className="flex w-full items-center justify-center gap-3 rounded-lg border border-[#7ED9A6]/60 bg-transparent px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#7ED9A6] transition hover:bg-[#7ED9A6]/10 disabled:cursor-wait disabled:opacity-75 sm:text-[14px]">
+              <a href="https://profleverage.com/debrief" className="flex w-full items-center justify-center gap-3 rounded-lg border border-[#7ED9A6]/60 bg-transparent px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#7ED9A6] transition hover:bg-[#7ED9A6]/10 sm:text-[14px]">
                 <Calendar className="h-4 w-4 shrink-0" />
-                <span>{referrerLoading ? "Preparing..." : "Book Your Debrief"}</span>
-              </button>
+                <span>Book Your Debrief</span>
+              </a>
               <p className="mt-3 text-center text-[12px] text-slate-400 sm:text-[13px]">30 minutes - Focused - Practical clarity</p>
             </div>
           </div>
@@ -383,20 +367,20 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
             </ul>
 
             <div className="mt-auto pt-6">
-              <button type="button" onClick={handleAuditRequest} disabled={referrerLoading} className="group flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#161005] transition hover:from-[#EFC078] hover:to-[#E0AC53] disabled:cursor-wait disabled:opacity-75 sm:text-[14px]">
-                <span>{referrerLoading ? "Preparing..." : "Request Your Audit"}</span>
+              <a href="https://go.profleverage.com/" className="group flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#161005] transition hover:from-[#EFC078] hover:to-[#E0AC53] sm:text-[14px]">
+                <span>Request Your Audit</span>
                 <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
-              </button>
+              </a>
               <p className="mt-3 text-center text-[12px] text-slate-400 sm:text-[13px]">2 deep-dive sessions - Comprehensive - Transformational</p>
             </div>
           </div>
         </div>
 
-        <button type="button" onClick={openShareFlow} disabled={referrerLoading} className="mt-6 flex w-full items-center justify-center gap-3 rounded-lg border border-[#D9A44A]/50 px-4 py-4 text-center text-[13px] font-bold uppercase tracking-[0.08em] text-[#D9A44A] transition hover:border-[#D9A44A] hover:bg-[#D9A44A]/10 disabled:cursor-wait disabled:opacity-75 sm:px-6 sm:text-[15px]">
+        {/* <button type="button" onClick={openShareFlow} disabled={referrerLoading} className="mt-6 flex w-full items-center justify-center gap-3 rounded-lg border border-[#D9A44A]/50 px-4 py-4 text-center text-[13px] font-bold uppercase tracking-[0.08em] text-[#D9A44A] transition hover:border-[#D9A44A] hover:bg-[#D9A44A]/10 disabled:cursor-wait disabled:opacity-75 sm:px-6 sm:text-[15px]">
           <Send className="h-5 w-5 shrink-0" />
           <span>{referrerLoading ? "Preparing referral link..." : "Refer Someone"}</span>
         </button>
-        {referrerError && !emailModalOpen && <p className="mt-3 text-center text-sm text-red-300">{referrerError}</p>}
+        {referrerError && !emailModalOpen && <p className="mt-3 text-center text-sm text-red-300">{referrerError}</p>} */}
       </div>
 
       {emailModalOpen && (
@@ -423,7 +407,7 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
           {[
             { Icon: ShieldCheck, title: "100% Confidential", text: "Your results are private and never shared." },
             { Icon: LockKeyhole, title: "Professional Standards", text: "Methodology built on real career data and expert frameworks." },
-            { Icon: User, title: "Expert Led", text: "Personally led by Prof. Leverage." },
+            { Icon: User, title: "Expert Led", text: "Personally led by Ibrahim Kaizen & his team" },
             { Icon: Award, title: "Proven Impact", text: "Helping ambitious professionals unlock their next level." },
           ].map(({ Icon, title, text }) => (
             <div key={title} className="flex items-start gap-3 md:px-5 md:first:pl-0 md:last:pr-0">
