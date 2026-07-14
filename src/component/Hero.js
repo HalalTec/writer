@@ -1,11 +1,11 @@
 export default function Hero() {
   return (
-    <section className="mx-auto max-w-[1400px] px-5 pb-4 pt-5 sm:px-8 md:pb-8">
+    <section className="mx-auto max-w-[1400px] px-5 pb-4 pt-7 sm:px-8 md:pb-8">
       <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
 
-        <div className="max-w-2xl">
+        <div className="max-w-2xl lg:pt-8">
           {/* Hero Text */}
-          <h1 className="font-serif text-[40px] font-medium leading-[1.08] tracking-[-0.01em] text-[#F5F1E8] md:text-[56px] lg:text-[62px]">
+          <h1 className="font-serif text-[40px] font-medium leading-[1.02] tracking-[-0.01em] text-[#F5F1E8] md:text-[56px] lg:text-[62px]">
             You may be carrying
             <br className="hidden md:block" />
             {" "}more <span className="text-[#D9A44A]">value</span> than your
