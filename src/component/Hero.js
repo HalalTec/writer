@@ -1,6 +1,6 @@
 export default function Hero() {
   return (
-    <section className="mx-auto max-w-[1400px] px-5 pb-4 pt-2 sm:px-8 md:pb-8 md:pt-3">
+    <section className="mx-auto max-w-[1400px] px-5 pb-4 pt-5 sm:px-8 md:pb-8">
       <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
 
         <div className="max-w-2xl">

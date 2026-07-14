@@ -14,7 +14,6 @@ import {
   LockKeyhole,
   Map,
   MessageSquareMore,
-  Send,
   ShieldCheck,
   Sparkle,
   Target,
