@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import {
   Award,
   Briefcase,
@@ -54,7 +53,6 @@ const normalizeEmail = (email) => String(email || "").trim().toLowerCase();
 const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizeEmail(email));
 
 export default function NewResult({ interpretation, scores, contactEmail = "" }) {
-  const navigate = useNavigate();
   const [showExpanded, setShowExpanded] = useState(false);
   const [emailModalOpen, setEmailModalOpen] = useState(false);
   const [emailInput, setEmailInput] = useState("");
@@ -195,7 +193,8 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
   };
 
   const handlePillProgress = () => {
-    navigate("/progress");
+    setShareDismissed(false);
+    setReferralPromptOpen(true);
   };
 
   return (
@@ -314,20 +313,20 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
                 <MessageSquareMore className="h-7 w-7 text-[#7ED9A6]" strokeWidth={1.5} />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7ED9A6] sm:text-[12px]">Best for Quick Clarity</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7ED9A6] sm:text-[12px]">Best for Understanding Your Results</p>
                 <h3 className="mt-1 font-serif text-[24px] font-medium leading-[1.15] text-[#F5F1E8] sm:text-[28px]">Professional<br />Leverage Debrief</h3>
-                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7ED9A6] sm:text-[12px]">30-Minute Guided Interpretation</p>
+                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7ED9A6] sm:text-[12px]">30-MINUTE LIVE 1-on-1 SESSION</p>
               </div>
             </div>
 
             <div className="mt-5 space-y-1 text-[14px] leading-[1.65] text-slate-300 sm:text-[15px]">
-              <p>For when the results hit hard and you need clarity.</p>
-              <p>We help you make sense of the pattern, identify what matters most, and separate signal from noise.</p>
+              <p>Your diagnostic may have raised more questions than it answered.</p>
+              <p>We'll help you understand what your results may be pointing to, what stands out most, and what deserves a closer look.</p>
             </div>
 
             <div className="my-5 h-px bg-white/10" />
             <ul className="space-y-3 text-[14px] text-slate-200 sm:text-[15px]">
-              {["Clarify your main bottleneck", "Understand what may be costing you most", "Decide what deserves deeper work"].map((item) => (
+              {["Understand what your results may really mean", "Separate the biggest signals from the background noise", "Decide what deserves deeper exploration"].map((item) => (
                 <li key={item} className="flex items-start gap-3"><Check className="mt-[2px] h-4 w-4 shrink-0 text-[#7ED9A6]" strokeWidth={2.5} /><span>{item}</span></li>
               ))}
             </ul>
@@ -335,9 +334,9 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
             <div className="mt-auto pt-6">
               <a href="https://profleverage.com/debrief" className="flex w-full items-center justify-center gap-3 rounded-lg border border-[#7ED9A6]/60 bg-transparent px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#7ED9A6] transition hover:bg-[#7ED9A6]/10 sm:text-[14px]">
                 <Calendar className="h-4 w-4 shrink-0" />
-                <span>Book Your Debrief</span>
+                <span>SCHEDULE MY 1-ON-1 DEBRIEF</span>
               </a>
-              <p className="mt-3 text-center text-[12px] text-slate-400 sm:text-[13px]">30 minutes - Focused - Practical clarity</p>
+              <p className="mt-3 text-center text-[12px] text-slate-400 sm:text-[13px]">30 Minutes • Live 1-on-1 • Personalized</p>
             </div>
           </div>
 
@@ -347,30 +346,30 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
                 <Briefcase className="h-7 w-7 text-[#D9A44A]" strokeWidth={1.5} />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D9A44A] sm:text-[12px]">Best for Deep Transformation</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D9A44A] sm:text-[12px]">Best for Going Beyond the Results</p>
                 <h3 className="mt-1 font-serif text-[24px] font-medium leading-[1.15] text-[#F5F1E8] sm:text-[28px]">Professional<br />Leverage Audit</h3>
-                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D9A44A] sm:text-[12px]">Deep-Dive Extraction & Mapping</p>
+                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D9A44A] sm:text-[12px]">Deep Career Extraction & Strategic Mapping</p>
               </div>
             </div>
 
             <div className="mt-5 space-y-1 text-[14px] leading-[1.65] text-slate-300 sm:text-[15px]">
-              <p>For when you want the deeper layer.</p>
-              <p>We uncover the strengths, proof, trust patterns, leverage zones, and strategic signals hidden across your career history.</p>
+              <p>The diagnostic showed the pattern.</p>
+              <p>The Audit uncovers the career story, strengths, proof, and trust behind it—revealing what your results alone cannot explain.</p>
             </div>
 
             <div className="my-5 h-px bg-white/10" />
             <ul className="space-y-3 text-[14px] text-slate-200 sm:text-[15px]">
-              {["Signature strength extraction", "Evidence bank & leverage map", "Positioning narrative & next-move dossier"].map((item) => (
+              {["Uncover strengths hidden across your career history", "Extract proof, trust signals, and leverage you may be overlooking", "Build a clearer picture of where your greatest opportunity really lies"].map((item) => (
                 <li key={item} className="flex items-start gap-3"><Check className="mt-[2px] h-4 w-4 shrink-0 text-[#D9A44A]" strokeWidth={2.5} /><span>{item}</span></li>
               ))}
             </ul>
 
             <div className="mt-auto pt-6">
               <a href="https://go.profleverage.com/" className="group flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#161005] transition hover:from-[#EFC078] hover:to-[#E0AC53] sm:text-[14px]">
-                <span>Request Your Audit</span>
+                <span>Request My Professional Leverage Audit</span>
                 <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
               </a>
-              <p className="mt-3 text-center text-[12px] text-slate-400 sm:text-[13px]">2 deep-dive sessions - Comprehensive - Transformational</p>
+              <p className="mt-3 text-center text-[12px] text-slate-400 sm:text-[13px]">2 Deep-Dive Sessions • Personalized • Comprehensive</p>
             </div>
           </div>
         </div>
@@ -424,7 +423,7 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
         </div>
 
         <div className="flex items-center gap-4">
-          <button type="button" onClick={openShareFlow} className="text-[13px] font-medium text-[#D9A44A] underline underline-offset-4 transition hover:opacity-80">Share the diagnostic</button>
+          {/* <button type="button" onClick={openShareFlow} className="text-[13px] font-medium text-[#D9A44A] underline underline-offset-4 transition hover:opacity-80">Share the diagnostic</button> */}
           <div className="h-4 w-px bg-white/15" />
           <div className="flex items-center gap-2 text-[13px] text-slate-400"><Lock className="h-4 w-4 text-[#D9A44A]" /><span>All rights reserved. ProfLeverage.</span></div>
         </div>

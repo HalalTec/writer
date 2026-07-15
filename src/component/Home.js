@@ -7,7 +7,7 @@ const Home = () => {
     const scrollRef = useRef(null);
 
     const access = () => {
-        window.location.href = '/wheel';
+        window.location.href = '/assessment';
     }
     return (
         <>

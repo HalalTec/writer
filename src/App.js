@@ -13,9 +13,10 @@ function App() {
        <div className="App">
       <Routes>
         <Route path="/" element={<DiagnosticLanding />} />
-        <Route path='/wheel' element={<Wheel />} />
+        <Route path='/assessment' element={<Wheel />} />
         <Route path='result' element={<Email />} />
         <Route path='email' element={<Email />} />
+        <Route path='s/:code' element={<ReferralEntry />} />
         <Route path='referrer' element={<ReferralEntry />} />
         <Route path='progress' element={<ReferralProgress />} />
       </Routes>

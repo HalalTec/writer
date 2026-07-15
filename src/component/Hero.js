@@ -21,7 +21,7 @@ export default function Hero() {
 
           {/* CTA Button */}
           <a
-            href="/wheel"
+            href="/assessment"
             className="mt-9 inline-flex w-full items-center justify-center gap-3 whitespace-nowrap rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-6 py-4 text-[15px] font-semibold text-[#161005] transition duration-300 hover:from-[#EFC078] hover:to-[#E0AC53] sm:w-auto md:px-8 md:text-[17px]"
           >
             Start Your Free 5-Minute Diagnostic

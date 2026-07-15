@@ -129,9 +129,7 @@ function getConfiguredBaseUrl() {
 
 function buildReferrerUrl(code, baseUrl) {
   const resolvedBaseUrl = normalizeBaseUrl(baseUrl || getConfiguredBaseUrl() || "http://localhost:3001");
-  const url = new URL("/referrer", resolvedBaseUrl);
-  url.searchParams.set("code", code);
-  return url.toString();
+  return new URL(`/s/${encodeURIComponent(code)}`, resolvedBaseUrl).toString();
 }
 
 async function getOrCreateReferrer(email, baseUrl) {

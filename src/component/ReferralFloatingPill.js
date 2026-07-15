@@ -19,8 +19,8 @@ export default function ReferralFloatingPill({ shared = false, onInvite, onProgr
   }, []);
 
   const Icon = shared ? TrendingUp : Sparkles;
-  const prompt = shared ? "Ready to check your" : "Know someone who should see their pattern?";
-  const actionLabel = shared ? "My Progress" : "Invite Them";
+  const prompt = "Know someone who'd benefit from this?";
+  const actionLabel =  "Invite Them";
 
   return (
     <div className={`fixed bottom-4 left-4 right-4 z-40 flex justify-center transition-all duration-500 ease-out sm:bottom-6 sm:left-auto sm:right-6 sm:justify-end ${visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"}`}>

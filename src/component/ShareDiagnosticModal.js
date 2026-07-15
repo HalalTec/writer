@@ -11,23 +11,14 @@ import {
   Trophy,
   TrendingUp,
 } from "lucide-react";
+import { buildRandomWhatsAppShareUrl, getReferralCodeFromLink } from "../utils/referral";
 
-const getReferralCodeFromUrl = (shareUrl) => {
-  if (!shareUrl) return "";
-
-  try {
-    const url = new URL(shareUrl, window.location.origin);
-    return String(url.searchParams.get("code") || "").trim().toUpperCase();
-  } catch (error) {
-    return "";
-  }
-};
 
 export default function ShareDiagnosticModal({ onClose, shareUrl = "", resultHeading = "Professional Leverage", resultTitle = "Your Pattern" }) {
   const [copied, setCopied] = useState(false);
   const [progress, setProgress] = useState({ completed: 0, goal: 5 });
   const [progressLoading, setProgressLoading] = useState(false);
-  const referralCode = useMemo(() => getReferralCodeFromUrl(shareUrl), [shareUrl]);
+  const referralCode = useMemo(() => getReferralCodeFromLink(shareUrl), [shareUrl]);
   const completedSteps = Math.min(progress.completed, progress.goal);
   const encodedUrl = encodeURIComponent(shareUrl);
   const shareSubject = `Professional Leverage Diagnostic: ${resultHeading}`;
@@ -106,7 +97,7 @@ export default function ShareDiagnosticModal({ onClose, shareUrl = "", resultHea
       icon: MessageCircle,
       bg: "bg-green-50",
       iconBg: "bg-green-500",
-      onClick: () => openShareUrl(`https://wa.me/?text=${encodedText}`),
+      onClick: () => openShareUrl(buildRandomWhatsAppShareUrl(shareUrl)),
     },
     {
       title: "Send via Email",
@@ -146,7 +137,7 @@ export default function ShareDiagnosticModal({ onClose, shareUrl = "", resultHea
         <h2 className="mt-1.5 text-center text-[20px] font-extrabold leading-tight text-[#061f46] sm:text-[24px]">
           Share the
           <br />
-          {resultHeading}
+          Professional Leverage Diagnostic
         </h2>
 
         <p className="mx-auto mt-1.5 max-w-md text-center text-[13px] leading-relaxed text-gray-700">
@@ -211,88 +202,67 @@ export default function ShareDiagnosticModal({ onClose, shareUrl = "", resultHea
             </p>
           </div>
         </div>
+        <div className="mt-2 rounded-lg border border-[#ead8af] bg-[#fffaf0] px-3 py-2.5 shadow-sm">
+          <div className="grid grid-cols-[40px_minmax(0,1fr)_96px] items-center gap-2 sm:grid-cols-[48px_minmax(0,1fr)_108px] sm:gap-2.5">
+            <div className="flex justify-center">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#fff4d8] sm:h-12 sm:w-12">
+                <Trophy size={28} strokeWidth={2} className="text-[#d49a10]" />
+              </div>
+            </div>
 
-       <div className="mt-2 rounded-lg border border-[#ead8af] bg-[#fffaf0] px-3 py-2.5 shadow-sm">
-  <div className="grid gap-2.5 sm:grid-cols-[48px_minmax(0,1fr)_108px] sm:items-center">
-    {/* Trophy */}
-    <div className="flex justify-center sm:justify-start">
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#fff4d8]">
-        <Trophy
-          size={28}
-          strokeWidth={2}
-          className="text-[#d49a10]"
-        />
-      </div>
-    </div>
+            <div className="min-w-0">
+              <h4 className="text-left text-sm font-extrabold text-[#061f46]">
+                Your Progress
+              </h4>
 
-    {/* Middle section */}
-    <div className="min-w-0">
-      <h4 className="text-center text-sm font-extrabold text-[#061f46] sm:text-left">
-        Your Progress
-      </h4>
+              <div className="mt-1.5 flex items-center">
+                {[1, 2, 3, 4, 5].map((step) => {
+                  const isCompleted = step <= completedSteps;
 
-      <div className="mt-1.5 flex items-center">
-        {[1, 2, 3, 4, 5].map((step) => {
-          const isCompleted = step <= completedSteps;
+                  return (
+                    <div key={step} className={`flex items-center ${step !== 5 ? "flex-1" : ""}`}>
+                      <div
+                        className={`relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${
+                          isCompleted
+                            ? "border-[#d49a10] bg-[#d49a10] text-white shadow-[0_0_0_3px_rgba(212,154,16,0.12)]"
+                            : "border-gray-300 bg-white text-gray-600"
+                        }`}
+                      >
+                        {step}
+                      </div>
 
-          return (
-            <div
-              key={step}
-              className={`flex items-center ${
-                step !== 5 ? "flex-1" : ""
-              }`}
-            >
-              <div
-                className={`relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${
-                  isCompleted
-                    ? "border-[#d49a10] bg-[#d49a10] text-white shadow-[0_0_0_3px_rgba(212,154,16,0.12)]"
-                    : "border-gray-300 bg-white text-gray-600"
-                }`}
-              >
-                {step}
+                      {step !== 5 && (
+                        <div className={`h-px flex-1 ${step < completedSteps ? "bg-[#d49a10]" : "bg-gray-300"}`} />
+                      )}
+                    </div>
+                  );
+                })}
               </div>
 
-              {step !== 5 && (
-                <div
-                  className={`h-px flex-1 ${
-                    step < completedSteps
-                      ? "bg-[#d49a10]"
-                      : "bg-gray-300"
-                  }`}
-                />
-              )}
+              <p className="mt-1.5 text-left text-[10px] leading-[1.4] text-[#061f46]">
+                {progressLoading
+                  ? "Loading progress..."
+                  : `${progress.completed}/${progress.goal} invited professionals have completed the diagnostic.`}
+              </p>
             </div>
-          );
-        })}
-      </div>
 
-      <p className="mt-1.5 text-center text-[10px] leading-[1.4] text-[#061f46] sm:text-left">
-        Invite 5 professionals who complete the diagnostic and receive a
-        complimentary{" "}
-        <span className="font-extrabold text-[#c98b10]">
-          (FREE) 30-minute Professional Leverage Debrief™.
-        </span>
-      </p>
-    </div>
+            <div className="flex flex-col items-stretch">
+              <button
+                type="button"
+                className="flex w-full items-center justify-center gap-1 rounded-md bg-[#d49a10] px-2 py-1.5 text-[10px] font-extrabold text-white shadow-md transition hover:bg-[#bd870d] sm:gap-1.5 sm:px-3 sm:text-[11px]"
+              >
+                <TrendingUp size={14} strokeWidth={2.4} />
+                <span className="whitespace-nowrap">Track Progress</span>
+              </button>
 
-    {/* Right section */}
-    <div className="flex flex-col items-center sm:items-stretch">
-      <button
-        type="button"
-        className="flex w-full items-center justify-center gap-1.5 rounded-md bg-[#d49a10] px-3 py-1.5 text-[11px] font-extrabold text-white shadow-md transition hover:bg-[#bd870d]"
-      >
-        <TrendingUp size={14} strokeWidth={2.4} />
-        Track Progress
-      </button>
-
-      <p className="mt-1.5 text-center text-[9px] leading-tight text-gray-600">
-        See your invites
-        <br />
-        and progress
-      </p>
-    </div>
-  </div>
-</div>
+              <p className="mt-1.5 text-center text-[9px] leading-tight text-gray-600">
+                See your invites
+                <br />
+                and progress
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

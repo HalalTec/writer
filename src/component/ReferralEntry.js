@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 const createInviteToken = () => {
   if (window.crypto?.randomUUID) {
@@ -15,10 +15,11 @@ const normalizeReferralCode = (code) => String(code || "").trim().toUpperCase();
 
 export default function ReferralEntry() {
   const navigate = useNavigate();
+  const { code: pathCode } = useParams();
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const code = normalizeReferralCode(params.get("code"));
+    const code = normalizeReferralCode(pathCode || params.get("code"));
 
     if (!code) {
       navigate("/", { replace: true });
@@ -32,8 +33,8 @@ export default function ReferralEntry() {
     localStorage.setItem("professional_leverage_referrer_code", code);
     localStorage.setItem("professional_leverage_invited_token", token);
 
-    navigate(`/wheel?ref=${encodeURIComponent(code)}&invite=${encodeURIComponent(token)}`, { replace: true });
-  }, [navigate]);
+    navigate(`/assessment?ref=${encodeURIComponent(code)}&invite=${encodeURIComponent(token)}`, { replace: true });
+  }, [navigate, pathCode]);
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#0E1319] px-6 text-white">

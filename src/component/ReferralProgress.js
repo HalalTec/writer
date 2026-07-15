@@ -93,7 +93,7 @@ export default function ReferralProgress() {
 
   const link = useMemo(() => {
     if (storedLink && (!code || getReferralCodeFromLink(storedLink) === code)) return storedLink;
-    return code ? `${window.location.origin}/referrer?code=${encodeURIComponent(code)}` : "";
+    return code ? `${window.location.origin}/s/${encodeURIComponent(code)}` : "";
   }, [code, storedLink]);
   const shareTargets = useMemo(() => buildShareTargets(link), [link]);
 
