@@ -40,6 +40,14 @@ const addEmailToResultUrl = (resultUrl, email) => {
     url.searchParams.set("email", normalizedEmail);
     return `${url.pathname}${url.search}${url.hash}`;
 };
+const CALCULATION_MESSAGES = [
+    "Reading your responses...",
+    "Connecting the patterns across your answers...",
+    "Preparing your Professional Leverage Report...",
+];
+const CALCULATION_MESSAGE_INTERVAL_MS = 1400;
+const MINIMUM_CALCULATION_DISPLAY_MS = CALCULATION_MESSAGES.length * CALCULATION_MESSAGE_INTERVAL_MS;
+
 const Test = () => {
     const navigate = useNavigate();
     const [counter, setCounter] = useState(1);
@@ -55,6 +63,7 @@ const Test = () => {
     const [msg, setMsg] = useState(0)
     const [formCompleted, setFormCompleted] = useState(false)
     const [phase, setPhase] = useState("questions")
+    const [calculationMessageIndex, setCalculationMessageIndex] = useState(0)
     const [generationError, setGenerationError] = useState(null)
     const [preparedResultUrl, setPreparedResultUrl] = useState("")
     const [finalScores, setFinalScores] = useState(null)
@@ -69,8 +78,21 @@ const Test = () => {
         })
     }, [message, msg])
 
+    useEffect(() => {
+        if (phase !== "generating") return undefined;
+
+        const messageTimer = window.setInterval(() => {
+            setCalculationMessageIndex((currentIndex) =>
+                Math.min(currentIndex + 1, CALCULATION_MESSAGES.length - 1)
+            );
+        }, CALCULATION_MESSAGE_INTERVAL_MS);
+
+        return () => window.clearInterval(messageTimer);
+    }, [phase]);
+
     const generateResult = async (scores) => {
         const requestStartedAt = performance.now();
+        setCalculationMessageIndex(0);
         setPhase("generating");
         setGenerationError(null);
         try {
@@ -89,6 +111,10 @@ const Test = () => {
                 totalMs: Math.round(resultReadyAt - requestStartedAt),
             });
             setPreparedResultUrl(addReferralTrackingToResultUrl("/result#r=" + payload));
+            const remainingDisplayTime = MINIMUM_CALCULATION_DISPLAY_MS - (performance.now() - requestStartedAt);
+            if (remainingDisplayTime > 0) {
+                await new Promise((resolve) => window.setTimeout(resolve, remainingDisplayTime));
+            }
             setPhase("form");
         } catch (error) {
             console.error("Result generation error:", {
@@ -272,7 +298,9 @@ const Test = () => {
                 <main className="flex min-h-[70vh] items-center justify-center px-6">
                     <div className="text-center">
                         <div className="mx-auto mb-6 h-10 w-10 animate-spin rounded-full border-2 border-[#D9A44A] border-t-transparent" />
-                        <p className="text-sm uppercase tracking-widest text-[#D9A44A]">Your result is being calculated</p>
+                        <p className="min-h-6 text-sm font-medium text-[#D9A44A]" role="status" aria-live="polite">
+                            {CALCULATION_MESSAGES[calculationMessageIndex]}
+                        </p>
                     </div>
                 </main>
             )}

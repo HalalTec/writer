@@ -27,7 +27,7 @@ export default function ReferralFloatingPill({ shared = false, onInvite, onProgr
       <button
         type="button"
         onClick={shared ? onProgress : onInvite}
-        className={`flex w-full max-w-[420px] items-center justify-between gap-4 rounded-full bg-[#D49A22] px-6 py-4 text-white shadow-lg shadow-yellow-900/20 transition hover:bg-[#C98D18] focus:outline-none focus:ring-2 focus:ring-[#D49A22]/40 focus:ring-offset-2 focus:ring-offset-[#050D18] sm:w-auto sm:max-w-[310px] sm:flex-col sm:items-start sm:justify-center sm:gap-2 sm:px-5 sm:py-4 sm:text-left ${pulse ? "scale-[1.02] shadow-[0_0_0_6px_rgba(212,154,34,0.14),0_14px_34px_rgba(113,63,18,0.24)]" : ""}`}
+        className={`flex w-full max-w-[420px] items-center justify-between gap-4 rounded-full bg-[#D49A22] px-6 py-4 text-white shadow-lg shadow-yellow-900/20 transition hover:bg-[#C98D18] focus:outline-none focus:ring-2 focus:ring-[#D49A22]/40 focus:ring-offset-2 focus:ring-offset-[#050D18] sm:w-auto sm:max-w-[380px] sm:flex-col sm:items-start sm:justify-center sm:gap-2 sm:px-5 sm:py-4 sm:text-left ${pulse ? "scale-[1.02] shadow-[0_0_0_6px_rgba(212,154,34,0.14),0_14px_34px_rgba(113,63,18,0.24)]" : ""}`}
         aria-label={shared ? "View referral progress" : "Invite someone"}
       >
         <div className="flex min-w-0 items-center gap-3 sm:gap-2">

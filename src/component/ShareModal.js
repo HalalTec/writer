@@ -11,6 +11,7 @@ import {
   Trophy,
   TrendingUp,
   Users,
+  LockKeyhole,
 } from "lucide-react";
 import {
   buildShareTargets,
@@ -207,43 +208,69 @@ export default function ShareModal({
                   <ChevronRight className="h-5 w-5 shrink-0 text-slate-700" strokeWidth={2.5} />
                 </button>
               ))}
-            </div>
+              </div>
+                   <div className="mt-2 flex w-full items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
+                          <LockKeyhole size={18} strokeWidth={2.4} />
+                        </div>
 
-            <div className="mt-4 rounded-xl border border-[#F0E3BC] bg-[#FCF6E3] px-4 py-3">
-              <div className="flex flex-col gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F7ECCB]">
-                  <Trophy className="h-6 w-6 text-[#D9A215]" strokeWidth={1.8} />
+                        <div>
+                          <p className="text-sm font-bold text-[#071a3b]">
+                            Your results stay private.
+                          </p>
+                          <p className="mt-0.5 text-xs text-slate-600">
+                            Only the diagnostic link is shared.
+                          </p>
+                        </div>
+                      </div>
+            <div className="mt-4 rounded-xl border border-[#F0E3BC] bg-[#FCF6E3] px-3 py-2.5 sm:px-4 sm:py-3">
+              <div className="grid grid-cols-[40px_minmax(0,1fr)_96px] items-center gap-2 sm:grid-cols-[48px_minmax(0,1fr)_112px] sm:gap-3">
+                <div className="flex justify-center">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F7ECCB] sm:h-12 sm:w-12">
+                    <Trophy className="h-6 w-6 text-[#D9A215]" strokeWidth={1.8} />
+                  </div>
                 </div>
 
-                <div className="min-w-0 flex-1">
-                  <p className="text-[15px] font-bold text-[#14213D]">Your Progress</p>
-                  <div className="mt-2 flex flex-wrap items-center gap-y-2">
+                <div className="min-w-0">
+                  <p className="text-left text-[14px] font-bold text-[#14213D] sm:text-[15px]">Your Progress</p>
+
+                  <div className="mt-1.5 flex items-center">
                     {Array.from({ length: progress.goal }, (_, index) => (
-                      <div key={index} className="flex items-center">
-                        {index > 0 && <div className={`h-[2px] w-4 sm:w-6 ${index <= completedCount ? "bg-[#C9962E]" : "bg-slate-300"}`} />}
-                        <div className={`flex h-7 w-7 items-center justify-center rounded-full border text-[14px] font-bold ${index < completedCount ? "border-[#C9962E] bg-[#D9A215] text-white shadow" : "border-slate-300 bg-white text-slate-500"}`}>
+                      <div key={index} className={`flex items-center ${index < progress.goal - 1 ? "flex-1" : ""}`}>
+                        <div className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[12px] font-bold ${index < completedCount ? "border-[#C9962E] bg-[#D9A215] text-white shadow" : "border-slate-300 bg-white text-slate-500"}`}>
                           {index + 1}
                         </div>
+
+                        {index < progress.goal - 1 && (
+                          <div className={`h-px flex-1 ${index < completedCount ? "bg-[#C9962E]" : "bg-slate-300"}`} />
+                        )}
                       </div>
                     ))}
                   </div>
-                  <p className="mt-2 text-[12px] leading-[1.5] text-[#14213D] sm:text-[14px]">
+
+                  <p className="mt-1.5 text-left text-[10px] leading-[1.4] text-[#14213D] sm:text-[11px]">
                     {progress.completed}/{progress.goal} invited professionals have completed the diagnostic.
                   </p>
                 </div>
 
-                <div className="pt-1 text-center sm:flex sm:justify-end">
+                <div className="flex translate-y-1 flex-col items-stretch">
                   <button
                     type="button"
                     onClick={() => {
                       onClose();
                       navigate(referralCode ? `/progress?code=${encodeURIComponent(referralCode)}` : "/progress");
                     }}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D69E1F] px-4 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#C79218] sm:w-auto"
+                    className="flex w-full items-center justify-center gap-1 rounded-lg bg-[#D69E1F] px-2 py-2 text-[10px] font-bold text-white transition hover:bg-[#C79218] sm:gap-1.5 sm:px-3 sm:text-[11px]"
                   >
                     <TrendingUp className="h-4 w-4" />
-                    <span>Track Progress</span>
+                    <span className="whitespace-nowrap">Track Progress</span>
                   </button>
+
+                  <p className="mt-1.5 text-center text-[9px] leading-tight text-slate-500">
+                    See your invites
+                    <br />
+                    and progress
+                  </p>
                 </div>
               </div>
             </div>
