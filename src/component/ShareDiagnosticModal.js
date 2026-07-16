@@ -121,8 +121,8 @@ export default function ShareDiagnosticModal({ onClose, shareUrl = "", resultHea
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 px-3 py-3">
-      <div className="relative max-h-[calc(100vh-1.5rem)] w-full max-w-md overflow-y-auto rounded-xl bg-white px-4 py-3 shadow-2xl sm:px-5">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 px-2 py-2 sm:px-3 sm:py-3">
+      <div className="relative max-h-[calc(100vh-1rem)] w-full max-w-[370px] overflow-y-auto rounded-xl bg-white px-3 py-2.5 shadow-2xl sm:max-h-[calc(100vh-1.5rem)] sm:max-w-md sm:px-5 sm:py-3">
         <button
           onClick={onClose}
           className="absolute right-3 top-3 text-gray-500 hover:text-gray-800"
@@ -130,17 +130,17 @@ export default function ShareDiagnosticModal({ onClose, shareUrl = "", resultHea
           <X size={20} />
         </button>
 
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-blue-50">
-          <Link size={22} className="text-blue-600" />
+        <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 sm:h-10 sm:w-10">
+          <Link className="h-5 w-5 text-blue-600 sm:h-[22px] sm:w-[22px]" />
         </div>
 
-        <h2 className="mt-1.5 text-center text-[20px] font-extrabold leading-tight text-[#061f46] sm:text-[24px]">
+        <h2 className="mt-1 text-center text-[18px] font-extrabold leading-tight text-[#061f46] sm:mt-1.5 sm:text-[24px]">
           Share the
           <br />
           Professional Leverage Diagnostic
         </h2>
 
-        <p className="mx-auto mt-1.5 max-w-md text-center text-[13px] leading-relaxed text-gray-700">
+        <p className="mx-auto mt-1 max-w-md text-center text-[12px] leading-relaxed text-gray-700 sm:mt-1.5 sm:text-[13px]">
           Invite someone to take the diagnostic through your
           <br className="hidden sm:block" />
           {resultTitle.toLowerCase()}.
@@ -154,11 +154,11 @@ export default function ShareDiagnosticModal({ onClose, shareUrl = "", resultHea
           <div className="h-px flex-1 bg-gray-200" />
         </div>
 
-        <h3 className="text-center text-[15px] font-extrabold text-[#061f46]">
+        <h3 className="text-center text-[12px] font-extrabold text-[#061f46] sm:text-[15px]">
           Choose how you would like to share it:
         </h3>
 
-        <div className="mt-1.5 space-y-1.5">
+        <div className="mt-1 space-y-1 sm:mt-1.5 sm:space-y-1.5">
           {shareOptions.map((item) => {
             const Icon = item.icon;
 
@@ -167,19 +167,19 @@ export default function ShareDiagnosticModal({ onClose, shareUrl = "", resultHea
                 key={item.title === "Copy Private Link" && copied ? "Copied" : item.title}
                 onClick={item.onClick}
                 disabled={!shareUrl}
-                className={`flex w-full items-center rounded-lg border border-slate-200 ${item.bg} px-3 py-1 text-left transition hover:scale-[1.01] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60`}
+                className={`flex w-full items-center rounded-lg border border-slate-200 ${item.bg} px-2.5 py-1 text-left transition sm:px-3 hover:scale-[1.01] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60`}
               >
                 <div
-                  className={`mr-2.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${item.iconBg} text-white`}
+                  className={`mr-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full sm:mr-2.5 sm:h-7 sm:w-7 ${item.iconBg} text-white`}
                 >
-                  <Icon size={16} />
+                  <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </div>
 
                 <div className="flex-1">
-                  <p className="text-sm font-extrabold text-[#061f46]">
+                  <p className="text-[12px] font-extrabold text-[#061f46] sm:text-sm">
                     {item.title === "Copy Private Link" && copied ? "Copied" : item.title}
                   </p>
-                  <p className="text-xs text-gray-600">{item.subtitle}</p>
+                  <p className="text-[10px] text-gray-600 sm:text-xs">{item.subtitle}</p>
                 </div>
 
                 <ChevronRight size={16} className="text-gray-700" />
@@ -188,16 +188,16 @@ export default function ShareDiagnosticModal({ onClose, shareUrl = "", resultHea
           })}
         </div>
 
-        <div className="mt-2 flex w-full items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
-            <LockKeyhole size={18} strokeWidth={2.4} />
+        <div className="mt-1.5 flex w-full items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 shadow-sm sm:mt-2 sm:gap-3 sm:px-3 sm:py-2">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white sm:h-9 sm:w-9">
+            <LockKeyhole className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={2.4} />
           </div>
 
           <div>
-            <p className="text-sm font-bold text-[#071a3b]">
+            <p className="text-[12px] font-bold text-[#071a3b] sm:text-sm">
               Your results stay private.
             </p>
-            <p className="mt-0.5 text-xs text-slate-600">
+            <p className="text-[10px] text-slate-600 sm:mt-0.5 sm:text-xs">
               Only the diagnostic link is shared.
             </p>
           </div>

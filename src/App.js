@@ -5,11 +5,13 @@ import Wheel from './component/Wheel';
 import Email from './component/Email';
 import ReferralEntry from './component/ReferralEntry';
 import ReferralProgress from './component/ReferralProgress';
+import RouteMetadata from './component/RouteMetadata';
 
 
 function App() {
   return (
     <Router>
+       <RouteMetadata />
        <div className="App">
       <Routes>
         <Route path="/" element={<DiagnosticLanding />} />

@@ -117,8 +117,8 @@ export default function ShareModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-3 py-3" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="relative max-h-[calc(100vh-1.5rem)] w-full max-w-[500px] overflow-y-auto rounded-xl bg-white px-5 py-5 text-[#14213D] shadow-2xl sm:px-6" onClick={(event) => event.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-2 py-2 sm:px-3 sm:py-3" role="dialog" aria-modal="true" onClick={onClose}>
+      <div className="relative max-h-[calc(100vh-1rem)] w-full max-w-[370px] overflow-y-auto rounded-xl bg-white px-4 py-4 text-[#14213D] shadow-2xl sm:max-h-[calc(100vh-1.5rem)] sm:max-w-[500px] sm:px-6 sm:py-5" onClick={(event) => event.stopPropagation()}>
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 text-slate-400 transition hover:text-slate-600">
           <X className="h-5 w-5" strokeWidth={2.5} />
         </button>
@@ -170,22 +170,20 @@ export default function ShareModal({
         ) : (
           <>
             <div className="flex justify-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EAF1FE]">
-                <Link2 className="h-7 w-7 text-[#2563EB]" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EAF1FE] sm:h-14 sm:w-14">
+                <Link2 className="h-6 w-6 text-[#2563EB] sm:h-7 sm:w-7" />
               </div>
             </div>
 
-            <h2 className="mt-3 text-center text-[23px] font-extrabold leading-tight tracking-tight sm:text-[26px]">
+            <h2 className="mt-2 text-center text-[20px] font-extrabold leading-tight tracking-tight sm:mt-3 sm:text-[26px]">
               Share the
           <br />
           Professional Leverage Diagnostic
             </h2>
-
-            <p className="mx-auto mt-2 max-w-sm text-center text-[13px] leading-[1.6] text-slate-600 sm:text-[15px]">
+            <p className="mx-auto mt-1.5 max-w-sm text-center text-[12px] leading-[1.5] text-slate-600 sm:mt-2 sm:text-[15px] sm:leading-[1.6]">
               Help a capable professional gain clarity and take their career to the next level.
             </p>
-
-            <div className="mt-3 flex items-center gap-3">
+            <div className="mt-2 flex items-center gap-2 sm:mt-3 sm:gap-3">
               <div className="h-px flex-1 bg-slate-200" />
               <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F1F4F9]">
                 <Users className="h-4 w-4 text-slate-500" />
@@ -193,32 +191,32 @@ export default function ShareModal({
               <div className="h-px flex-1 bg-slate-200" />
             </div>
 
-            <p className="mt-3 text-center text-[14px] font-bold sm:text-[16px]">Choose how you would like to share it:</p>
+            <p className="mt-2 text-center text-[12px] font-bold sm:mt-3 sm:text-[16px]">Choose how you would like to share it:</p>
 
-            <div className="mt-3 space-y-2">
+            <div className="mt-2 space-y-1.5 sm:mt-3 sm:space-y-2">
               {shareOptions.map(({ key, title, subtitle, rowClass, iconClass, Icon }) => (
-                <button key={key} type="button" onClick={() => handleShare(key)} disabled={!referralUrl && !onPrepareReferral} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition disabled:cursor-not-allowed disabled:opacity-60 ${rowClass}`}>
-                  <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white ${iconClass}`}>
-                    <Icon className="h-5 w-5" />
+                <button key={key} type="button" onClick={() => handleShare(key)} disabled={!referralUrl && !onPrepareReferral} className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left transition disabled:cursor-not-allowed disabled:opacity-60 sm:gap-3 sm:px-3 sm:py-2 ${rowClass}`}>
+                  <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white sm:h-10 sm:w-10 ${iconClass}`}>
+                    <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[14px] font-bold text-[#14213D] sm:text-[15px]">{key === "copy" && copied ? "Link Copied!" : title}</p>
-                    <p className="text-[12px] text-slate-500 sm:text-[13px]">{subtitle}</p>
+                    <p className="text-[12px] font-bold text-[#14213D] sm:text-[15px]">{key === "copy" && copied ? "Link Copied!" : title}</p>
+                    <p className="text-[10px] text-slate-500 sm:text-[13px]">{subtitle}</p>
                   </div>
-                  <ChevronRight className="h-5 w-5 shrink-0 text-slate-700" strokeWidth={2.5} />
+                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-700 sm:h-5 sm:w-5" strokeWidth={2.5} />
                 </button>
               ))}
               </div>
-                   <div className="mt-2 flex w-full items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
-                          <LockKeyhole size={18} strokeWidth={2.4} />
+                   <div className="mt-1.5 flex w-full items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 shadow-sm sm:mt-2 sm:gap-3 sm:px-3 sm:py-2">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white sm:h-9 sm:w-9">
+                          <LockKeyhole className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={2.4} />
                         </div>
 
                         <div>
-                          <p className="text-sm font-bold text-[#071a3b]">
+                          <p className="text-[12px] font-bold text-[#071a3b] sm:text-sm">
                             Your results stay private.
                           </p>
-                          <p className="mt-0.5 text-xs text-slate-600">
+                          <p className="text-[10px] text-slate-600 sm:mt-0.5 sm:text-xs">
                             Only the diagnostic link is shared.
                           </p>
                         </div>

@@ -31,7 +31,7 @@
     "dev": "npm run build && node server.js",
     "start": "npm run dev",
     "client": "react-app-rewired start",
-    "build": "react-app-rewired build",
+    "build": "react-app-rewired build && node scripts/generate-route-metadata.js",
     "test": "react-app-rewired test"
   },
   "eslintConfig": {

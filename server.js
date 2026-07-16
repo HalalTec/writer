@@ -71,6 +71,8 @@ function getContentType(filePath) {
     ".css": "text/css",
     ".html": "text/html",
     ".ico": "image/x-icon",
+    ".jpeg": "image/jpeg",
+    ".jpg": "image/jpeg",
     ".js": "text/javascript",
     ".json": "application/json",
     ".map": "application/json",
@@ -148,6 +150,15 @@ function handleStaticRequest(req, res) {
 
   if (requestedPath.startsWith(BUILD_DIR) && fs.existsSync(requestedPath) && fs.statSync(requestedPath).isFile()) {
     sendFile(res, requestedPath);
+    return;
+  }
+
+  const routeIndexPath = requestUrl.pathname.startsWith("/s/")
+    ? path.join(BUILD_DIR, "s", "index.html")
+    : path.join(requestedPath, "index.html");
+
+  if (routeIndexPath.startsWith(BUILD_DIR) && fs.existsSync(routeIndexPath)) {
+    sendFile(res, routeIndexPath);
     return;
   }
 

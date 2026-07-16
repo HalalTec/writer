@@ -55,7 +55,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative h-full w-full">
+        <div className="relative h-full w-full lg:-translate-y-2">
           <img
             src={require('./side.png')}
             alt="Your Professional Pattern preview card"
