@@ -177,8 +177,8 @@ export default function ShareModal({
 
             <h2 className="mt-3 text-center text-[23px] font-extrabold leading-tight tracking-tight sm:text-[26px]">
               Share the
-              <br />
-              {resultHeading}
+          <br />
+          Professional Leverage Diagnostic
             </h2>
 
             <p className="mx-auto mt-2 max-w-sm text-center text-[13px] leading-[1.6] text-slate-600 sm:text-[15px]">
