@@ -63,7 +63,7 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
   const [referralPromptOpen, setReferralPromptOpen] = useState(false);
   const [openShareAfterEmail, setOpenShareAfterEmail] = useState(false);
   const [shareDismissed, setShareDismissed] = useState(false);
-  const [showSharePill, setShowSharePill] = useState(false);
+  const [showSharePill, setShowSharePill] = useState(() => wasSharePrompted());
   const [hasSharedReferral, setHasSharedReferral] = useState(() => wasReferralShared());
 
   useEffect(() => {
@@ -332,7 +332,7 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
             </ul>
 
             <div className="mt-auto pt-6">
-              <a href="https://profleverage.com/debrief" className="flex w-full items-center justify-center gap-3 rounded-lg border border-[#7ED9A6]/60 bg-transparent px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#7ED9A6] transition hover:bg-[#7ED9A6]/10 sm:text-[14px]">
+              <a href="https://go.profleverage.com/debrief" className="flex w-full items-center justify-center gap-3 rounded-lg border border-[#7ED9A6]/60 bg-transparent px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#7ED9A6] transition hover:bg-[#7ED9A6]/10 sm:text-[14px]">
                 <Calendar className="h-4 w-4 shrink-0" />
                 <span>SCHEDULE MY 1-ON-1 DEBRIEF</span>
               </a>
