@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import {
   Award,
   Briefcase,
-  Calendar,
+  CalendarDays,
   ChartColumnIncreasing,
   Check,
   ChevronDown,
+  Clock3,
   Fingerprint,
   Gem,
   Lightbulb,
@@ -15,11 +16,13 @@ import {
   MessageSquareMore,
   ShieldCheck,
   Sparkle,
+  Sparkles,
   Target,
   TriangleAlert,
   ArrowUpRight,
   ArrowRight,
   User,
+  UserRound,
   Users,
 } from "lucide-react";
 import ScoreSnapshot from "./ScoreSnapshot";
@@ -307,40 +310,38 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="flex flex-col rounded-xl border border-[#7ED9A6]/30 bg-[#0C1510] p-6 md:p-7">
-            <div className="flex items-start gap-5">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#7ED9A6]/50">
-                <MessageSquareMore className="h-7 w-7 text-[#7ED9A6]" strokeWidth={1.5} />
+          <div className="relative order-2 overflow-hidden rounded-xl border border-slate-700/70 bg-[#0B121C] p-5 shadow-[0_18px_50px_rgba(0,0,0,0.35)] sm:p-7 md:col-span-2 md:p-9">
+            <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-blue-500/5 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 right-0 h-64 w-64 rounded-full bg-slate-400/5 blur-3xl" />
+
+            <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-slate-700 bg-[#0D1622] sm:h-[72px] sm:w-[72px]">
+                <MessageSquareMore className="h-8 w-8 text-slate-300" strokeWidth={1.6} />
               </div>
-              <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7ED9A6] sm:text-[12px]">Best for Understanding Your Results</p>
-                <h3 className="mt-1 font-serif text-[24px] font-medium leading-[1.15] text-[#F5F1E8] sm:text-[28px]">Professional<br />Leverage Debrief</h3>
-                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7ED9A6] sm:text-[12px]">30-MINUTE LIVE 1-on-1 SESSION</p>
+
+              <div className="min-w-0 flex-1">
+                <h3 className="font-serif text-xl font-medium leading-tight text-slate-100 sm:text-2xl">Need help understanding your results first?</h3>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400 sm:text-[15px]">Talk it through with a real person. Get clarity on your results, the signals that matter most, and what they may be pointing to.</p>
+
+                <a href="https://go.profleverage.com/debrief" className="group mt-5 flex w-full items-center gap-3 rounded-md border border-slate-600 bg-[#0E1722] px-4 py-3 text-left transition-all duration-200 hover:border-slate-400 hover:bg-[#131E2B] focus:outline-none focus:ring-2 focus:ring-slate-400/60">
+                  <CalendarDays className="h-[19px] w-[19px] shrink-0 text-slate-300" strokeWidth={1.7} />
+                  <span className="min-w-0 flex-1 text-xs font-semibold uppercase tracking-[0.025em] text-slate-100 sm:text-sm">Book a 30-minute Professional Leverage Debrief�</span>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-slate-300 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.7} />
+                </a>
+
+                <div className="mt-4 grid grid-cols-1 gap-3 text-sm text-slate-400 sm:grid-cols-3 sm:gap-0">
+                  <div className="flex items-center gap-2 sm:justify-center"><Clock3 className="h-[17px] w-[17px]" strokeWidth={1.7} /><span>30 minutes</span></div>
+                  <div className="flex items-center gap-2 sm:justify-center sm:border-l sm:border-slate-700"><UserRound className="h-[17px] w-[17px]" strokeWidth={1.7} /><span>Live 1-on-1</span></div>
+                  <div className="flex items-center gap-2 sm:justify-center sm:border-l sm:border-slate-700"><Sparkles className="h-[17px] w-[17px]" strokeWidth={1.7} /><span>Practical clarity</span></div>
+                </div>
               </div>
-            </div>
-
-            <div className="mt-5 space-y-1 text-[14px] leading-[1.65] text-slate-300 sm:text-[15px]">
-              <p>Your diagnostic may have raised more questions than it answered.</p>
-              <p>We'll help you understand what your results may be pointing to, what stands out most, and what deserves a closer look.</p>
-            </div>
-
-            <div className="my-5 h-px bg-white/10" />
-            <ul className="space-y-3 text-[14px] text-slate-200 sm:text-[15px]">
-              {["Understand what your results may really mean", "Separate the biggest signals from the background noise", "Decide what deserves deeper exploration"].map((item) => (
-                <li key={item} className="flex items-start gap-3"><Check className="mt-[2px] h-4 w-4 shrink-0 text-[#7ED9A6]" strokeWidth={2.5} /><span>{item}</span></li>
-              ))}
-            </ul>
-
-            <div className="mt-auto pt-6">
-              <a href="https://go.profleverage.com/debrief" className="flex w-full items-center justify-center gap-3 rounded-lg border border-[#7ED9A6]/60 bg-transparent px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#7ED9A6] transition hover:bg-[#7ED9A6]/10 sm:text-[14px]">
-                <Calendar className="h-4 w-4 shrink-0" />
-                <span>SCHEDULE MY 1-ON-1 DEBRIEF</span>
-              </a>
-              <p className="mt-3 text-center text-[12px] text-slate-400 sm:text-[13px]">30 Minutes • Live 1-on-1 • Personalized</p>
             </div>
           </div>
-
-          <div className="flex flex-col rounded-xl border border-[#D9A44A]/40 bg-[#171208] p-6 md:p-7">
+          <div className="order-1 flex flex-col rounded-xl border border-[#D9A44A]/40 bg-[#171208] p-6 md:col-span-2 md:p-7">
+            <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-md border border-[#4A3B20] bg-[#2B2416] px-4 py-2 text-[13px] font-semibold uppercase tracking-wide text-[#F4D37A] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:bg-[#362B19]">
+              <span className="text-sm text-[#F6C34F]" aria-hidden="true">&#9733;</span>
+              <span>Recommended Next Step</span>
+            </div>
             <div className="flex items-start gap-5">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#D9A44A]/60">
                 <Briefcase className="h-7 w-7 text-[#D9A44A]" strokeWidth={1.5} />
@@ -366,10 +367,10 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
 
             <div className="mt-auto pt-6">
               <a href="https://go.profleverage.com/" className="group flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#161005] transition hover:from-[#EFC078] hover:to-[#E0AC53] sm:text-[14px]">
-                <span>Request My Professional Leverage Audit</span>
+                <span>See how it works</span>
                 <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
               </a>
-              <p className="mt-3 text-center text-[12px] text-slate-400 sm:text-[13px]">2 Deep-Dive Sessions • Personalized • Comprehensive</p>
+              <p className="mt-3 text-center text-[12px] text-slate-400 sm:text-[13px]">Personalized • Self-Paced • Private by Design</p>
             </div>
           </div>
         </div>
