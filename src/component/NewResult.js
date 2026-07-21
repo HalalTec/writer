@@ -323,7 +323,7 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
                 <h3 className="font-serif text-xl font-medium leading-tight text-slate-100 sm:text-2xl">Need help understanding your results first?</h3>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400 sm:text-[15px]">Talk it through with a real person. Get clarity on your results, the signals that matter most, and what they may be pointing to.</p>
 
-                <a href="https://go.profleverage.com/debrief" className="group mt-5 flex w-full items-center gap-3 rounded-md border border-slate-600 bg-[#0E1722] px-4 py-3 text-left transition-all duration-200 hover:border-slate-400 hover:bg-[#131E2B] focus:outline-none focus:ring-2 focus:ring-slate-400/60">
+                <a href="https://audit.profleverage.com/debrief" className="group mt-5 flex w-full items-center gap-3 rounded-md border border-slate-600 bg-[#0E1722] px-4 py-3 text-left transition-all duration-200 hover:border-slate-400 hover:bg-[#131E2B] focus:outline-none focus:ring-2 focus:ring-slate-400/60">
                   <CalendarDays className="h-[19px] w-[19px] shrink-0 text-slate-300" strokeWidth={1.7} />
                   <span className="min-w-0 flex-1 text-xs font-semibold uppercase tracking-[0.025em] text-slate-100 sm:text-sm">Book a 30-minute Professional Leverage Debrief�</span>
                   <ArrowRight className="h-5 w-5 shrink-0 text-slate-300 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.7} />
@@ -364,9 +364,8 @@ export default function NewResult({ interpretation, scores, contactEmail = "" })
                 <li key={item} className="flex items-start gap-3"><Check className="mt-[2px] h-4 w-4 shrink-0 text-[#D9A44A]" strokeWidth={2.5} /><span>{item}</span></li>
               ))}
             </ul>
-
             <div className="mt-auto pt-6">
-              <a href="https://go.profleverage.com/" className="group flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#161005] transition hover:from-[#EFC078] hover:to-[#E0AC53] sm:text-[14px]">
+              <a href="https://audit.profleverage.com" className="group flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-b from-[#E8B563] to-[#D9A44A] px-4 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[#161005] transition hover:from-[#EFC078] hover:to-[#E0AC53] sm:text-[14px]">
                 <span>See how it works</span>
                 <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
               </a>
