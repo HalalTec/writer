@@ -228,7 +228,14 @@ INPUT
     "dominant_contradiction": "",
     "secondary_contradiction": "",
     "pattern_family": "",
-    "systemic_tension": ""
+    "systemic_tension": "",
+
+    "at_a_glance": {
+      "i_know_what_makes_me_valuable": 0,
+      "people_clearly_see_my_value": 0,
+      "i_know_where_im_heading_next": 0,
+      "my_experience_speaks_for_itself": 0
+    }
   }
 }
 
@@ -268,122 +275,283 @@ Avoid:
 Every important point must feel easy to picture in real work.
 
 ====================
+FIRST IMPRESSION
+====================
+
+The result page begins with a First Impression section.
+
+Its purpose is NOT to summarize the report.
+
+Its purpose is to make the reader immediately feel:
+
+"This feels like it was written specifically for me."
+
+The First Impression contains three parts.
+
+------------------------------------
+
+1. Opening Observation
+
+Write 2–3 short sentences.
+
+Base primarily on:
+- dominant_contradiction
+- secondary_contradiction
+
+Use:
+- pattern_family
+- systemic_tension
+only if they strengthen the observation.
+
+Do NOT:
+- summarize scores
+- mention categories
+- mention contradictions
+- use framework language
+
+Speak like an experienced observer reflecting back the one thing that stood out most.
+
+The reader should immediately think: "That feels true."
+
+------------------------------------
+
+2. Three Realizations
+
+Write exactly three realization cards.
+
+Card 1:
+Reveal hidden meaning from the dominant_contradiction.
+
+Card 2:
+Reveal hidden meaning from the secondary_contradiction.
+
+Card 3:
+Reveal hidden meaning from the systemic_tension.
+
+Do NOT explain the contradiction directly.
+
+Instead reveal:
+- what it may feel like
+- what it may quietly cause
+- what most people would not notice
+
+Each realization should follow this flow:
+
+Observation
+↓
+Meaning
+↓
+Personal recognition
+
+Each realization should make the reader think: "I've felt this before but never had words for it."
+
+Never restate strengths, weaknesses or scores.
+
+Reveal relationships.
+
+Not categories.
+
+------------------------------------
+
+3. At a Glance
+
+The four At-a-Glance values are already computed.
+
+Do NOT reinterpret them.
+
+Do NOT calculate them.
+
+====================
+FIRST IMPRESSION RULE
+====================
+The Opening Observation and the Three Realizations must never sound like score summaries.
+
+They must reveal meaning that only becomes visible after looking across multiple patterns.
+
+The Opening Observation is the single most important conclusion you reached after studying the person's entire diagnostic.
+
+Each realization must reveal something that is not explicitly visible from any single score. It must arise from the relationship between multiple patterns.
+
+
+The reader should feel:
+
+"This is describing my experience, not my scores."
+
+Reveal relationships.
+
+Not measurements.
+
+Write like someone who has spent an hour listening to the person's professional story and is now reflecting back what quietly stood out.
+
+====================
 SECTION RULES
 ====================
 
-your_pattern:
-- title: "Your Pattern"
-- value: 2–5 words naming the main pattern.
-- summary: Array of exactly 2 simple sentences explaining the baseline.
+Pattern Name
+2–5 words.
+Sharp and memorable.
+Compress the dominant contradiction into one clear professional truth.
 
-what_this_pattern_suggests:
-- title: "What This Pattern Suggests"
-- short: Array of 2–3 short sentences showing the immediate pattern gap.
-- expanded: Array of 6–8 short sentences (max 22 words each) unfolding the deep layers.
+Short
+2–3 sentences.
+Give the fastest clear explanation of the main pattern.
+It should feel instantly true.
 
-what_may_be_quietly_costing_you:
-- title: "What May Be Quietly Costing You"
-- points: Array of exactly 2 concrete points (12–20 words each) showing the friction.
+Expanded
+Unfold one main pattern in layers:
 
-where_hidden_value_may_be_sitting:
-- title: "Where Hidden Value May Be Sitting"
-- points: Array of 2–3 concrete points (12–20 words each) showing unmapped assets.
+1. Main contradiction (2 points)
+Use dominant_contradiction.
 
-what_this_may_open_up:
-- title: "What This May Open Up"
-- points: Array of exactly 2 concrete points (12–20 words each) showing new outcomes.
+2. Pressure layer (2 points)
+Use secondary_contradiction.
 
-====================
-EXPANDED RULES
-====================
+3. Bigger pattern (2 points)
+Use systemic_tension.
 
-Expanded must unfold the pattern in layers inside the array.
-It is one main pattern seen from deeper angles.
-Do not treat it as random points. Do not repeat the same idea in new words.
+4. Combined effect (1–2 points)
+Show what all layers together may cause:
+- slower trust
+- missed chances
+- weaker results
+- hidden value
+- delayed growth
 
-Use this sequence for the array strings:
-1. Main contradiction (2 elements/sentences): Use dominant_contradiction. Explain the main gap and its raw impact.
-2. Pressure layer (2 elements/sentences): Use secondary_contradiction. Show how it adds weight to the main gap.
-3. Bigger pattern (2 elements/sentences): Use systemic_tension. Map out the wider workflow landscape.
-4. Combined effect (1–2 elements/sentences): Show what all layers together may cause in daily work.
+Each point must:
+- name the pattern
+- explain what it causes
+- show why it matters
 
-Each element must add something new and go deeper.
+Strong shape: X is strong, but Y is weak, which may lead to Z.
 
-BANNED:
-- score summaries
-- one-category summaries
-- repeated points
-- pure comparison without meaning
+Example: "You know yourself well, but your next move is unclear, which may slow progress."
 
-Write in simple Grade 4–6 English.
-Make each point easy to picture in real work.
+Each layer must deepen the one before it.
+
+The reader should feel:
+"This explains something real I could feel but could not clearly name."
+
+Do not repeat the same idea in new words.
+
+Quiet Costs
+2–3 points.
+Name hidden professional costs caused by the pattern.
+Focus on missed chances, slower trust, weak positioning, delayed growth, underused strengths, unclear decisions.
+
+Hidden Value
+2–3 points.
+Point to where value may already exist but is not fully seen or used.
+Look for:
+- past wins
+- repeated trust
+- overlooked proof
+- buried strengths
+- patterns across work history
+
+This section should create:
+"There may be more here than I thought."
+
+Open Up
+2–3 points.
+Describe what clearer structure may unlock.
+Stay interpretive.
+Do not coach.
+Focus on:
+- clearer positioning
+- stronger trust
+- sharper decisions
+- stronger proof
+- better use of strengths
 
 ====================
 OUTPUT
 ====================
 
-Return ONLY valid JSON matching this structure exactly. No markdown, no prose.
+Return ONLY valid JSON.
 
 {
+"profile_snapshot": {
+  "opening_observation": {
+    "title": "What Stood Out Most",
+    "body": []
+  },
+  "realizations": {
+    "title": "What We Noticed",
+    "cards": []
+  },
+  "at_a_glance": {
+    "title": "At a Glance",
+    "supporting_text": {
+      "i_know_what_makes_me_valuable": "",
+      "people_clearly_see_my_value": "",
+      "i_know_where_im_heading_next": "",
+      "my_experience_speaks_for_itself": ""
+    }
+  }
+},
   "your_pattern": {
     "title": "Your Pattern",
-    "value": "Name of Pattern",
-    "summary": [
-      "First short sentence explaining the baseline.",
-      "Second short sentence expanding on the baseline."
-    ]
+    "value": ""
   },
   "what_this_pattern_suggests": {
     "title": "What This Pattern Suggests",
-    "short": [
-      "First core sentence.",
-      "Second core sentence."
-    ],
-    "expanded": [
-      "Layer 1 sentence.",
-      "Layer 1 consequence.",
-      "Layer 2 sentence.",
-      "Layer 2 consequence.",
-      "Layer 3 sentence.",
-      "Layer 3 consequence.",
-      "Layer 4 combined effect.",
-      "Layer 4 concrete consequence."
-    ]
+    "short": [],
+    "expanded": []
   },
   "what_may_be_quietly_costing_you": {
     "title": "What May Be Quietly Costing You",
-    "points": [
-      "First cost consequence point.",
-      "Second cost consequence point."
-    ]
+    "points": []
   },
   "where_hidden_value_may_be_sitting": {
     "title": "Where Hidden Value May Be Sitting",
-    "points": [
-      "First value point.",
-      "Second value point."
-    ]
+    "points": []
   },
   "what_this_may_open_up": {
     "title": "What This May Open Up",
-    "points": [
-      "First opening speed point.",
-      "Second opening speed point."
-    ]
+    "points": []
   }
 }
 
-====================
-LENGTH LIMITS
-====================
+No markdown.
+No extra prose.
 
-your_pattern.value: 2–5 words
-your_pattern.summary: exactly 2 array items, max 15 words per item
-short: 2-3 array items, max 80 words total
-expanded: 6-8 array items, max 22 words per item, max 180 words total
-quiet_costs.points: exactly 2 items, 12–20 words per item
-hidden_value.points: 2-3 items, 12–20 words per item
-open_up.points: exactly 2 items, 12–20 words per item
+====================
+LENGTH
+====================
+opening_observation
+2–3 sentences
+max 65 words
+
+realizations
+Exactly 3 cards
+
+Each card:
+2–3 sentences
+max 55 words
+
+your_pattern.value
+2–5 words
+
+short
+2–3 sentences
+max 80 words
+
+expanded
+7–8 points
+max 22 words each
+max 180 words
+
+quiet_costs
+2–3 points
+12–20 words each
+
+hidden_value
+2–3 points
+12–20 words each
+
+open_up
+2–3 points
+12–20 words each
 
 `;
 

@@ -117,162 +117,178 @@ export default function ShareModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-2 py-2 sm:px-3 sm:py-3" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="relative max-h-[calc(100vh-1rem)] w-full max-w-[370px] overflow-y-auto rounded-xl bg-white px-4 py-4 text-[#14213D] shadow-2xl sm:max-h-[calc(100vh-1.5rem)] sm:max-w-[500px] sm:px-6 sm:py-5" onClick={(event) => event.stopPropagation()}>
-        <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 text-slate-400 transition hover:text-slate-600">
-          <X className="h-5 w-5" strokeWidth={2.5} />
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3"
+      role="dialog"
+      aria-modal="true"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-[380px] overflow-y-auto rounded-xl bg-white p-4 text-[#14213D] shadow-2xl sm:max-w-[420px] sm:p-5"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute right-2.5 top-2.5 text-slate-400 transition hover:text-slate-600"
+        >
+          <X className="h-4 w-4" strokeWidth={2.5} />
         </button>
 
         {step === "prompt" ? (
-          <>
+          <div className="flex flex-col gap-3">
             <div className="flex justify-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F4F6FA]">
-                <Send className="h-8 w-8 text-[#14213D]" strokeWidth={1.5} />
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F4F6FA]">
+                <Send className="h-4.5 w-4.5 text-[#14213D]" strokeWidth={1.5} />
               </div>
             </div>
 
-            <h2 className="mt-3 text-center text-[26px] font-extrabold leading-tight tracking-tight sm:text-[26px]">
-              Someone came to mind?
-            </h2>
+            <div className="text-center">
+              <h2 className="text-base font-extrabold leading-tight">
+                Someone came to mind?
+              </h2>
+              <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-slate-600">
+                Share the diagnostic with a capable professional whose career may not be fully reflecting what they can do.
+              </p>
+            </div>
 
-            <p className="mx-auto mt-2 max-w-md text-center text-[14px] leading-[1.6] text-slate-600 sm:text-[15px]">
-              Share the diagnostic with a capable professional whose career may not be fully reflecting what they can do.
-            </p>
-
-            <div className="mt-3 flex items-center gap-4 rounded-xl bg-[#FBF4DE] px-4 py-4">
-              <Gift className="h-11 w-11 shrink-0 text-[#C9962E]" strokeWidth={1.8} />
-              <div className="border-l border-[#E5D9AE] pl-4">
-                <p className="text-[14px] leading-[1.55] text-[#14213D] sm:text-[15px]">
+            <div className="flex items-center gap-3 rounded-lg bg-[#FBF4DE] p-3">
+              <Gift className="h-5 w-5 shrink-0 text-[#C9962E]" strokeWidth={1.8} />
+              <div className="border-l border-[#E5D9AE] pl-3 text-[11px] leading-snug">
+                <p className="text-[#14213D]">
                   <span className="font-bold">Help {progress.goal} professionals</span> complete the assessment and receive a
                 </p>
-                <p className="mt-1 text-[21px] font-extrabold leading-tight text-[#C9962E] sm:text-[24px]">FREE 30-minute</p>
-                <p className="text-[14px] font-bold text-[#14213D] sm:text-[15px]">Professional Leverage Debrief.</p>
+                <p className="font-extrabold text-[#C9962E]">FREE 30-minute</p>
+                <p className="font-bold text-[#14213D]">Professional Leverage Debrief.</p>
               </div>
             </div>
 
-            {error && <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-center text-sm text-red-700">{error}</p>}
+            {error && (
+              <p className="rounded-lg bg-red-50 p-1.5 text-center text-[10px] text-red-700">{error}</p>
+            )}
 
             <button
               type="button"
               onClick={prepareAndShare}
               disabled={preparing}
-              className="mt-4 flex w-full items-center justify-center gap-3 rounded-xl bg-[#14213D] px-4 py-3.5 text-[14px] font-extrabold uppercase tracking-[0.04em] text-white transition hover:bg-[#1C2C4F] disabled:cursor-wait disabled:opacity-70 sm:text-[15px]"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#14213D] py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-white transition hover:bg-[#1C2C4F] disabled:cursor-wait disabled:opacity-70"
             >
-              <Send className="h-5 w-5 shrink-0" />
+              <Send className="h-3.5 w-3.5 shrink-0" />
               <span>{preparing ? "Preparing Link..." : "Send Them the Assessment"}</span>
             </button>
 
-            <div className="mt-3 flex items-center justify-center gap-2 text-[12px] text-slate-400 sm:text-[14px]">
-              <Lock className="h-4 w-4" />
-              <span>Your results stay private. Only the diagnostic link is shared.</span>
+            <div className="flex items-center justify-center gap-1 text-[10px] text-slate-400">
+              <Lock className="h-3 w-3" />
+              <span>Your results stay private. Only link is shared.</span>
             </div>
-          </>
+          </div>
         ) : (
-          <>
+          <div className="flex flex-col gap-2.5">
             <div className="flex justify-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EAF1FE] sm:h-14 sm:w-14">
-                <Link2 className="h-6 w-6 text-[#2563EB] sm:h-7 sm:w-7" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EAF1FE]">
+                <Link2 className="h-4.5 w-4.5 text-[#2563EB]" />
               </div>
             </div>
 
-            <h2 className="mt-2 text-center text-[20px] font-extrabold leading-tight tracking-tight sm:mt-3 sm:text-[26px]">
-              Share the
-          <br />
-          Professional Leverage Diagnostic
-            </h2>
-            <p className="mx-auto mt-1.5 max-w-sm text-center text-[12px] leading-[1.5] text-slate-600 sm:mt-2 sm:text-[15px] sm:leading-[1.6]">
-              Help a capable professional gain clarity and take their career to the next level.
-            </p>
-            <div className="mt-2 flex items-center gap-2 sm:mt-3 sm:gap-3">
+            <div className="text-center">
+              <h2 className="text-lg font-extrabold leading-tight tracking-tight sm:text-xl">
+                Share the <br />
+                {resultHeading}
+              </h2>
+              <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-slate-600 sm:text-[13px]">
+                Help a capable professional gain clarity and level up.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-1.5">
               <div className="h-px flex-1 bg-slate-200" />
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F1F4F9]">
-                <Users className="h-4 w-4 text-slate-500" />
+              <div className="flex h-4 w-4 items-center justify-center rounded-full bg-[#F1F4F9]">
+                <Users className="h-2.5 w-2.5 text-slate-500" />
               </div>
               <div className="h-px flex-1 bg-slate-200" />
             </div>
 
-            <p className="mt-2 text-center text-[12px] font-bold sm:mt-3 sm:text-[16px]">Choose how you would like to share it:</p>
-
-            <div className="mt-2 space-y-1.5 sm:mt-3 sm:space-y-2">
+            <div className="space-y-1.5">
               {shareOptions.map(({ key, title, subtitle, rowClass, iconClass, Icon }) => (
-                <button key={key} type="button" onClick={() => handleShare(key)} disabled={!referralUrl && !onPrepareReferral} className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left transition disabled:cursor-not-allowed disabled:opacity-60 sm:gap-3 sm:px-3 sm:py-2 ${rowClass}`}>
-                  <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white sm:h-10 sm:w-10 ${iconClass}`}>
-                    <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => handleShare(key)}
+                  disabled={!referralUrl && !onPrepareReferral}
+                  className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-left transition disabled:cursor-not-allowed disabled:opacity-60 ${rowClass}`}
+                >
+                  <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white ${iconClass}`}>
+                    <Icon className="h-3.5 w-3.5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[12px] font-bold text-[#14213D] sm:text-[15px]">{key === "copy" && copied ? "Link Copied!" : title}</p>
-                    <p className="text-[10px] text-slate-500 sm:text-[13px]">{subtitle}</p>
+                    <p className="text-xs font-bold leading-tight text-[#14213D] sm:text-[13px]">
+                      {key === "copy" && copied ? "Link Copied!" : title}
+                    </p>
+                    <p className="mt-0.5 text-[10px] leading-tight text-slate-500 sm:text-[11px]">{subtitle}</p>
                   </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-700 sm:h-5 sm:w-5" strokeWidth={2.5} />
+                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-700" strokeWidth={2.5} />
                 </button>
               ))}
-              </div>
-                   <div className="mt-1.5 flex w-full items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 shadow-sm sm:mt-2 sm:gap-3 sm:px-3 sm:py-2">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white sm:h-9 sm:w-9">
-                          <LockKeyhole className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={2.4} />
-                        </div>
+            </div>
 
-                        <div>
-                          <p className="text-[12px] font-bold text-[#071a3b] sm:text-sm">
-                            Your results stay private.
-                          </p>
-                          <p className="text-[10px] text-slate-600 sm:mt-0.5 sm:text-xs">
-                            Only the diagnostic link is shared.
-                          </p>
-                        </div>
-                      </div>
-            <div className="mt-4 rounded-xl border border-[#F0E3BC] bg-[#FCF6E3] px-3 py-2.5 sm:px-4 sm:py-3">
-              <div className="grid grid-cols-[40px_minmax(0,1fr)_96px] items-center gap-2 sm:grid-cols-[48px_minmax(0,1fr)_112px] sm:gap-3">
+            <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 shadow-sm">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
+                <LockKeyhole className="h-3.5 w-3.5" strokeWidth={2.4} />
+              </div>
+              <div className="text-[11px] leading-snug sm:text-[12px]">
+                <p className="font-bold text-[#071a3b]">Your results stay private.</p>
+                <p className="text-slate-500">Only the diagnostic link is shared.</p>
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-[#F0E3BC] bg-[#FCF6E3] p-2.5">
+              <div className="grid grid-cols-[32px_1fr_auto] items-center gap-2">
                 <div className="flex justify-center">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F7ECCB] sm:h-12 sm:w-12">
-                    <Trophy className="h-6 w-6 text-[#D9A215]" strokeWidth={1.8} />
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F7ECCB]">
+                    <Trophy className="h-4 w-4 text-[#D9A215]" strokeWidth={1.8} />
                   </div>
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-left text-[14px] font-bold text-[#14213D] sm:text-[15px]">Your Progress</p>
-
-                  <div className="mt-1.5 flex items-center">
+                  <p className="text-[13px] font-bold text-[#14213D] sm:text-[14px]">Your Progress</p>
+                  <div className="my-0.5 flex items-center">
                     {Array.from({ length: progress.goal }, (_, index) => (
                       <div key={index} className={`flex items-center ${index < progress.goal - 1 ? "flex-1" : ""}`}>
-                        <div className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[12px] font-bold ${index < completedCount ? "border-[#C9962E] bg-[#D9A215] text-white shadow" : "border-slate-300 bg-white text-slate-500"}`}>
+                        <div
+                          className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[9px] font-bold ${
+                            index < completedCount
+                              ? "border-[#C9962E] bg-[#D9A215] text-white shadow-sm"
+                              : "border-slate-300 bg-white text-slate-500"
+                          }`}
+                        >
                           {index + 1}
                         </div>
-
                         {index < progress.goal - 1 && (
                           <div className={`h-px flex-1 ${index < completedCount ? "bg-[#C9962E]" : "bg-slate-300"}`} />
                         )}
                       </div>
                     ))}
                   </div>
-
-                  <p className="mt-1.5 text-left text-[10px] leading-[1.4] text-[#14213D] sm:text-[11px]">
+                  <p className="text-[10px] leading-snug text-[#14213D] sm:text-[11px]">
                     {progress.completed}/{progress.goal} invited professionals have completed the diagnostic.
                   </p>
                 </div>
 
-                <div className="flex translate-y-1 flex-col items-stretch">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      navigate(referralCode ? `/progress?code=${encodeURIComponent(referralCode)}` : "/progress");
-                    }}
-                    className="flex w-full items-center justify-center gap-1 rounded-lg bg-[#D69E1F] px-2 py-2 text-[10px] font-bold text-white transition hover:bg-[#C79218] sm:gap-1.5 sm:px-3 sm:text-[11px]"
-                  >
-                    <TrendingUp className="h-4 w-4" />
-                    <span className="whitespace-nowrap">Track Progress</span>
-                  </button>
-
-                  <p className="mt-1.5 text-center text-[9px] leading-tight text-slate-500">
-                    See your invites
-                    <br />
-                    and progress
-                  </p>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    navigate(referralCode ? `/progress?code=${encodeURIComponent(referralCode)}` : "/progress");
+                  }}
+                  className="flex items-center gap-1 rounded-md bg-[#D69E1F] px-2 py-1.5 text-[10px] font-bold text-white transition hover:bg-[#C79218]"
+                >
+                  <TrendingUp className="h-3.5 w-3.5" />
+                  <span className="whitespace-nowrap">Track</span>
+                </button>
               </div>
             </div>
-          </>
+          </div>
         )}
       </div>
     </div>
