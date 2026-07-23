@@ -6,25 +6,25 @@ import Email from './component/Email';
 import ReferralEntry from './component/ReferralEntry';
 import ReferralProgress from './component/ReferralProgress';
 import RouteMetadata from './component/RouteMetadata';
-
+import Admin from './component/Admin';
 
 function App() {
   return (
     <Router>
-       <RouteMetadata />
-       <div className="App">
-      <Routes>
-        <Route path="/" element={<DiagnosticLanding />} />
-        <Route path='/assessment' element={<Wheel />} />
-        <Route path='result' element={<Email />} />
-        <Route path='email' element={<Email />} />
-        <Route path='s/:code' element={<ReferralEntry />} />
-        <Route path='referrer' element={<ReferralEntry />} />
-        <Route path='progress' element={<ReferralProgress />} />
-      </Routes>
-    </div>
+      <RouteMetadata />
+      <div className="App">
+        <Routes>
+          <Route path="/" element={<DiagnosticLanding />} />
+          <Route path='/assessment' element={<Wheel />} />
+          <Route path='result' element={<Email />} />
+          <Route path='email' element={<Email />} />
+          <Route path='s/:code' element={<ReferralEntry />} />
+          <Route path='referrer' element={<ReferralEntry />} />
+          <Route path='progress' element={<ReferralProgress />} />
+          <Route path='admin' element={<Admin />} />
+        </Routes>
+      </div>
     </Router>
-
   );
 }
 
