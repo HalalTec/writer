@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import pako from "pako";
 import { Buffer } from "buffer";
-import Header from "./Header";
-import NewResult from "./NewResult";
+import ResultExperience from "./result/ResultExperience";
 import { decodeResultPayload, getResultPayloadFromUrl } from "../utils/resultPayload";
 
 const CATEGORY_KEY_MAP = {
@@ -115,8 +114,7 @@ export default function Email() {
   }, [navigate]);
 
   return (
-    <div className="diagnostic-page min-h-screen bg-[#0E1319] text-white">
-      <Header confidential="Your results are private and confidential." />
+    <div className="diagnostic-page min-h-screen bg-[#050505] text-white">
 
       {loading && (
         <main className="flex min-h-[70vh] items-center justify-center px-6">
@@ -138,7 +136,7 @@ export default function Email() {
       )}
 
       {interpretation && scores && (
-        <NewResult interpretation={interpretation} scores={scores} />
+        <ResultExperience interpretation={interpretation} scores={scores} />
       )}
 
     </div>

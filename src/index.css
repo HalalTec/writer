@@ -74,6 +74,16 @@ body {
   .diagnostic-page hr {
     display: none;
   }
+
+  /* Horizontal story carousel track */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* ------------------------------------------------------------------ */
