@@ -7,7 +7,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 const EMAIL_PATTERN = /[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+/i;
-const COMPLETION_EMAIL_WAIT_MS = 1200;
+const COMPLETION_EMAIL_WAIT_MS = 2500;
 
 const extractEmailFromFormMessage = (value, depth = 0) => {
   if (!value || depth > 4) return "";
@@ -45,12 +45,76 @@ const extractEmailFromFormMessage = (value, depth = 0) => {
 
   return "";
 };
+const sanitizeSubmittedName = (value) => {
+  const name = String(value || "").trim().replace(/[<>]/g, "").slice(0, 60);
+  return name && !EMAIL_PATTERN.test(name) ? name : "";
+};
+
+const NAME_FIELD_PATTERN = /^(name|full_?name|first_?name|contact_?name)$/i;
+
+const extractNameFromFormMessage = (value, depth = 0) => {
+  if (!value || depth > 6) return "";
+
+  if (typeof value === "string") {
+    let decoded = value;
+    try {
+      decoded = decodeURIComponent(value.replace(/\+/g, " "));
+    } catch (error) {
+      // Use the original message when it is not URL encoded.
+    }
+
+    try {
+      const parsed = JSON.parse(decoded);
+      const parsedName = extractNameFromFormMessage(parsed, depth + 1);
+      if (parsedName) return parsedName;
+    } catch (error) {
+      // The form also sends plain strings and URLs.
+    }
+
+    const parameterMatch = decoded.match(
+      /(?:^|[?&"'\s])(?:name|full_?name|first_?name|contact_?name)[=:]?["']?([^&#,"'}]+)/i
+    );
+    return sanitizeSubmittedName(parameterMatch?.[1]);
+  }
+
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const name = extractNameFromFormMessage(item, depth + 1);
+      if (name) return name;
+    }
+    return "";
+  }
+
+  if (typeof value !== "object") return "";
+
+  const descriptor = value.field || value.fieldName || value.key || value.id;
+  if (typeof descriptor === "string" && NAME_FIELD_PATTERN.test(descriptor)) {
+    const fieldValue = value.value || value.answer || value.data;
+    const name = sanitizeSubmittedName(fieldValue);
+    if (name) return name;
+  }
+
+  for (const [key, item] of Object.entries(value)) {
+    if (NAME_FIELD_PATTERN.test(key) && typeof item === "string") {
+      const name = sanitizeSubmittedName(item);
+      if (name && !NAME_FIELD_PATTERN.test(name)) return name;
+    }
+  }
+
+  for (const item of Object.values(value)) {
+    const name = extractNameFromFormMessage(item, depth + 1);
+    if (name) return name;
+  }
+
+  return "";
+};
 export default function FinalStepForm({ onComplete, resultUrl }) {
   const completionTimerRef = useRef(null);
   const completedRef = useRef(false);
   const latestEmailRef = useRef("");
+  const latestNameRef = useRef("");
 
-  const finishForm = useCallback((email = "") => {
+  const finishForm = useCallback((email = "", name = "") => {
     if (completedRef.current) return;
 
     completedRef.current = true;
@@ -59,13 +123,18 @@ export default function FinalStepForm({ onComplete, resultUrl }) {
       completionTimerRef.current = null;
     }
 
-    onComplete?.(email || latestEmailRef.current);
+    onComplete?.({
+      email: email || latestEmailRef.current,
+      name: name || latestNameRef.current,
+    });
   }, [onComplete]);
 
-  const completeWhenEmailSettles = useCallback((email = "") => {
-    if (email) {
-      latestEmailRef.current = email;
-      finishForm(email);
+  const completeWhenEmailSettles = useCallback((email = "", name = "") => {
+    if (email) latestEmailRef.current = email;
+    if (name) latestNameRef.current = name;
+
+    if (latestEmailRef.current && latestNameRef.current) {
+      finishForm(latestEmailRef.current, latestNameRef.current);
       return;
     }
 
@@ -73,7 +142,7 @@ export default function FinalStepForm({ onComplete, resultUrl }) {
 
     completionTimerRef.current = window.setTimeout(() => {
       completionTimerRef.current = null;
-      finishForm(latestEmailRef.current);
+      finishForm(latestEmailRef.current, latestNameRef.current);
     }, COMPLETION_EMAIL_WAIT_MS);
   }, [finishForm]);
   const formUrl = new URL(
@@ -105,19 +174,24 @@ export default function FinalStepForm({ onComplete, resultUrl }) {
 
       const action = Array.isArray(event.data) ? event.data[0] : null;
       const email = extractEmailFromFormMessage(event.data);
+      const name = extractNameFromFormMessage(event.data);
 
       if (email) {
         latestEmailRef.current = email;
       }
 
+      if (name) {
+        latestNameRef.current = name;
+      }
+
       if (action === "modify-parent-url") {
         event.stopImmediatePropagation();
-        completeWhenEmailSettles(email);
+        completeWhenEmailSettles(email, name);
         return;
       }
 
       if (action === "set-sticky-contacts") {
-        completeWhenEmailSettles(email);
+        completeWhenEmailSettles(email, name);
       }
     };
 

@@ -1,13 +1,12 @@
-# fly.toml app configuration file generated for professional-leverage on 2026-07-07T10:46:44Z
+# fly.toml app configuration file generated for professional-leverage-new on 2026-07-27T07:51:50+01:00
 #
 # See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
 
-app = 'professional-leverage'
+app = 'professional-leverage-new'
 primary_region = 'ams'
 
 [build]
-
 [http_service]
   internal_port = 8080
   force_https = true

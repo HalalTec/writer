@@ -508,11 +508,11 @@ Return ONLY valid JSON.
   },
   "at_a_glance": {
     "title": "At a Glance",
-    "supporting_text": {
-      "i_know_what_makes_me_valuable": "",
-      "people_clearly_see_my_value": "",
-      "i_know_where_im_heading_next": "",
-      "my_experience_speaks_for_itself": ""
+    "values": {
+      "i_know_what_makes_me_valuable": 0,
+      "people_clearly_see_my_value": 0,
+      "i_know_where_im_heading_next": 0,
+      "my_experience_speaks_for_itself": 0
     }
   }
 },
@@ -590,20 +590,67 @@ const RESPONSE_FORMAT = {
     type: "object",
     additionalProperties: false,
     properties: {
-      your_pattern: {
+      profile_snapshot: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          opening_observation: {
+            type: "object",
+            additionalProperties: false,
+            properties: {
+              title: { type: "string" },
+              body: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 1 },
+            },
+            required: ["title", "body"],
+          },
+          realizations: {
+            type: "object",
+            additionalProperties: false,
+            properties: {
+              title: { type: "string" },
+              cards: {
+                type: "array",
+                minItems: 3,
+                maxItems: 3,
+                items: { type: "array", items: { type: "string" }, minItems: 3, maxItems: 3 },
+              },
+            },
+            required: ["title", "cards"],
+          },
+          at_a_glance: {
+            type: "object",
+            additionalProperties: false,
+            properties: {
+              title: { type: "string" },
+              values: {
+                type: "object",
+                additionalProperties: false,
+                properties: {
+                  i_know_what_makes_me_valuable: { type: "number" },
+                  people_clearly_see_my_value: { type: "number" },
+                  i_know_where_im_heading_next: { type: "number" },
+                  my_experience_speaks_for_itself: { type: "number" },
+                },
+                required: [
+                  "i_know_what_makes_me_valuable",
+                  "people_clearly_see_my_value",
+                  "i_know_where_im_heading_next",
+                  "my_experience_speaks_for_itself",
+                ],
+              },
+            },
+            required: ["title", "values"],
+          },
+        },
+        required: ["opening_observation", "realizations", "at_a_glance"],
+      },      your_pattern: {
         type: "object",
         additionalProperties: false,
         properties: {
           title: { type: "string" },
           value: { type: "string" },
-          summary: {
-            type: "array",
-            items: { type: "string" },
-            minItems: 2,
-            maxItems: 2,
-          },
         },
-        required: ["title", "value", "summary"],
+        required: ["title", "value"],
       },
       what_this_pattern_suggests: {
         type: "object",
@@ -669,6 +716,7 @@ const RESPONSE_FORMAT = {
       },
     },
     required: [
+      "profile_snapshot",
       "your_pattern",
       "what_this_pattern_suggests",
       "what_may_be_quietly_costing_you",
@@ -754,6 +802,21 @@ module.exports = async function handler(req, res) {
 
     const parseStartedAt = Date.now();
     const interpretation = JSON.parse(output);
+    const roundToOneDecimal = (value) => Math.round(value * 10) / 10;
+    interpretation.profile_snapshot.at_a_glance.values = {
+      i_know_what_makes_me_valuable: roundToOneDecimal(
+        (scores.identity_clarity * 0.55) + (scores.value_articulation * 0.45)
+      ),
+      people_clearly_see_my_value: roundToOneDecimal(
+        (scores.evidence_visibility * 0.45) + (scores.positioning_strength * 0.55)
+      ),
+      i_know_where_im_heading_next: roundToOneDecimal(
+        (scores.next_move_clarity * 0.60) + (scores.leverage_utilization * 0.40)
+      ),
+      my_experience_speaks_for_itself: roundToOneDecimal(
+        (scores.trust_pattern_awareness * 0.50) + (scores.signature_strength_recognition * 0.50)
+      ),
+    };
     const parseMs = Date.now() - parseStartedAt;
     const totalMs = Date.now() - requestStartedAt;
     const requestId = response.id || "unknown";

@@ -17,14 +17,6 @@ const fromBase64Url = (value) => {
   return Buffer.from(base64 + "=".repeat((4 - (base64.length % 4)) % 4), "base64");
 };
 
-const packInterpretation = (i) => [
-  [i.your_pattern.title, i.your_pattern.value, i.your_pattern.summary],
-  [i.what_this_pattern_suggests.title, i.what_this_pattern_suggests.short, i.what_this_pattern_suggests.expanded],
-  [i.what_may_be_quietly_costing_you.title, i.what_may_be_quietly_costing_you.points],
-  [i.where_hidden_value_may_be_sitting.title, i.where_hidden_value_may_be_sitting.points],
-  [i.what_this_may_open_up.title, i.what_this_may_open_up.points],
-];
-
 const unpackInterpretation = (p) => ({
   your_pattern: { title: p[0][0], value: p[0][1], summary: p[0][2] },
   what_this_pattern_suggests: { title: p[1][0], short: p[1][1], expanded: p[1][2] },
@@ -41,7 +33,7 @@ const assertValidScores = (scores) => {
 
 export const encodeResultPayload = ({ scores, interpretation }) => {
   assertValidScores(scores);
-  const packed = [1, SCORE_KEYS.map((key) => scores[key]), packInterpretation(interpretation)];
+  const packed = [2, SCORE_KEYS.map((key) => scores[key]), interpretation];
   const bytes = new TextEncoder().encode(JSON.stringify(packed));
   const payload = toBase64Url(pako.deflateRaw(bytes, { level: 9 }));
   if (payload.length > MAX_RESULT_PAYLOAD_LENGTH) {
@@ -54,11 +46,20 @@ export const decodeResultPayload = (payload) => {
   if (!payload || payload.length > MAX_RESULT_PAYLOAD_LENGTH) throw new Error("The result URL is invalid.");
   const json = new TextDecoder().decode(pako.inflateRaw(fromBase64Url(payload)));
   const packed = JSON.parse(json);
-  if (!Array.isArray(packed) || packed[0] !== 1 || !Array.isArray(packed[1]) || packed[1].length !== 8 || !Array.isArray(packed[2]) || packed[2].length !== 5) {
+  if (!Array.isArray(packed) || ![1, 2].includes(packed[0]) || !Array.isArray(packed[1]) || packed[1].length !== 8) {
     throw new Error("The result URL has an unsupported format.");
   }
   const scores = Object.fromEntries(SCORE_KEYS.map((key, index) => [key, Number(packed[1][index])]));
   assertValidScores(scores);
+  if (packed[0] === 2) {
+    if (!packed[2] || typeof packed[2] !== "object" || !packed[2].profile_snapshot) {
+      throw new Error("The result URL has an unsupported format.");
+    }
+    return { scores, interpretation: packed[2] };
+  }
+  if (!Array.isArray(packed[2]) || packed[2].length !== 5) {
+    throw new Error("The result URL has an unsupported format.");
+  }
   return { scores, interpretation: unpackInterpretation(packed[2]) };
 };
 

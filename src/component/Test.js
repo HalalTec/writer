@@ -40,6 +40,14 @@ const addEmailToResultUrl = (resultUrl, email) => {
     url.searchParams.set("email", normalizedEmail);
     return `${url.pathname}${url.search}${url.hash}`;
 };
+const addNameToResultUrl = (resultUrl, name) => {
+    const normalizedName = String(name || "").trim().replace(/[<>]/g, "").slice(0, 60);
+    if (!normalizedName) return resultUrl;
+
+    const url = new URL(resultUrl, window.location.origin);
+    url.searchParams.set("name", normalizedName);
+    return `${url.pathname}${url.search}${url.hash}`;
+};
 const CALCULATION_MESSAGES = [
     "Reading your responses...",
     "Connecting the patterns across your answers...",
@@ -320,7 +328,12 @@ const Test = () => {
                     <div className="max-w-6xl mx-auto">
                         <FinalStepForm
                             resultUrl={preparedResultUrl}
-                            onComplete={(email) => { const nextUrl = addEmailToResultUrl(preparedResultUrl, email); setFormCompleted(true); navigate(nextUrl); }}
+                            onComplete={({ email, name }) => {
+                                const emailUrl = addEmailToResultUrl(preparedResultUrl, email);
+                                const nextUrl = addNameToResultUrl(emailUrl, name);
+                                setFormCompleted(true);
+                                navigate(nextUrl);
+                            }}
                         />
                     </div>
                 </main>
