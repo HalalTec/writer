@@ -4,7 +4,7 @@ import { ChevronDown, Clock3, Info, ShieldCheck } from "lucide-react";
 import Career from "./Career";
 import ResultCard from "./ResultCard";
 import Header from "./Header";
-import FinalStepForm from "./form";
+import FinalStepForm from "./FinalStepForm";
 import { encodeResultPayload } from "../utils/resultPayload";
 const getReferralTracking = () => {
     const params = new URLSearchParams(window.location.search);

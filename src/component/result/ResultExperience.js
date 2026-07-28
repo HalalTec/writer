@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Section01Mirror from "./Section01Mirror";
 import Section02Noticed from "./Section02Noticed";
 import Section03Glance from "./Section03Glance";
@@ -8,14 +9,29 @@ import Section07HiddenValue from "./Section07HiddenValue";
 import Section08OpensUp from "./Section08OpensUp";
 import Section09StoryCarousel from "./Section09StoryCarousel";
 import ShareModal from "../ShareModal";
-import { markSharePrompted, wasSharePrompted } from "../../utils/referral";
+import ReferralFloatingPill from "../ReferralFloatingPill";
+import {
+  getReferralCodeFromLink,
+  getStoredReferralEmail,
+  getStoredReferralLink,
+  markReferralShared,
+  markSharePrompted,
+  rememberReferralLink,
+  wasReferralShared,
+  wasSharePrompted,
+} from "../../utils/referral";
 import { getVisitorName } from "./experienceUtils";
 
 /* The cinematic results experience. Sections are numbered to match the
    design files; later sections slot in as their designs arrive. */
 export default function ResultExperience({ interpretation, scores, contactEmail = "" }) {
+  const navigate = useNavigate();
   const name = getVisitorName();
   const [shareOpen, setShareOpen] = useState(false);
+  const [referralUrl, setReferralUrl] = useState(getStoredReferralLink);
+  const [shared, setShared] = useState(wasReferralShared);
+  const [preparing, setPreparing] = useState(false);
+  const [shareError, setShareError] = useState("");
   const pattern = interpretation.your_pattern;
   const suggestion = interpretation.what_this_pattern_suggests;
   const snapshot = interpretation.profile_snapshot;
@@ -30,6 +46,51 @@ export default function ResultExperience({ interpretation, scores, contactEmail 
     }, 30000);
     return () => clearTimeout(timer);
   }, []);
+
+  const prepareReferral = async () => {
+    if (referralUrl) return true;
+
+    const email = String(contactEmail || getStoredReferralEmail() || "").trim().toLowerCase();
+    if (!email) {
+      setShareError("Your email is missing from this result. Open referral progress to create your private link.");
+      return false;
+    }
+
+    setPreparing(true);
+    setShareError("");
+
+    try {
+      const response = await fetch("/api/referrer-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok || !data?.url) {
+        throw new Error(data?.error || "Could not prepare your referral link.");
+      }
+
+      rememberReferralLink(data.url, email);
+      setReferralUrl(data.url);
+      return true;
+    } catch (error) {
+      setShareError(error.message || "Could not prepare your referral link.");
+      return false;
+    } finally {
+      setPreparing(false);
+    }
+  };
+
+  const handleShared = () => {
+    markReferralShared();
+    setShared(true);
+  };
+
+  const openProgress = () => {
+    const code = getReferralCodeFromLink(referralUrl);
+    navigate(code ? `/progress?code=${encodeURIComponent(code)}` : "/progress");
+  };
 
   return (
     <div className="bg-[#050505]">
@@ -50,11 +111,21 @@ export default function ResultExperience({ interpretation, scores, contactEmail 
       <Section08OpensUp points={interpretation.what_this_may_open_up.points} />
       <Section09StoryCarousel />
 
+      <ReferralFloatingPill
+        shared={shared}
+        onInvite={() => setShareOpen(true)}
+        onProgress={openProgress}
+      />
+
       <ShareModal
         open={shareOpen}
         onClose={() => setShareOpen(false)}
+        referralUrl={referralUrl}
+        onPrepareReferral={prepareReferral}
+        preparing={preparing}
+        error={shareError}
         resultHeading={pattern.value}
-        contactEmail={contactEmail}
+        onReferralActionComplete={handleShared}
       />
     </div>
   );

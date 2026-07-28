@@ -1,7 +1,7 @@
-import Test from "./Test";
+import DiagnosticAssessment from "./DiagnosticAssessment";
 
 const Wheel = () => {
-    return <Test />;
+    return <DiagnosticAssessment />;
 }
 
 export default Wheel;

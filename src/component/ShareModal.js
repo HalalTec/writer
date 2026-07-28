@@ -232,6 +232,20 @@ export default function ShareModal({
               ))}
             </div>
 
+            {referralUrl && (
+              <a
+                href={referralUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open your private invite link"
+                className="flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-[11px] font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-100 sm:text-[12px]"
+              >
+                <Link2 className="h-3.5 w-3.5 shrink-0" />
+                <span className="min-w-0 flex-1 truncate">{referralUrl}</span>
+                <span className="shrink-0">Open link</span>
+              </a>
+            )}
+
             <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 shadow-sm">
               <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
                 <LockKeyhole className="h-3.5 w-3.5" strokeWidth={2.4} />
