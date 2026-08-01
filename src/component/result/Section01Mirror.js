@@ -1,5 +1,6 @@
 import { ChevronDown, Sparkle } from "lucide-react";
 import { emphasize, scrollToSection } from "./experienceUtils";
+import SceneImage from "./SceneImage";
 
 /* CSS recreation of the reference's mirror photograph: gold-rimmed oval
    mirror on a dark pedestal under a warm spotlight. Swap for a real image
@@ -83,6 +84,8 @@ const MirrorScene = () => (
         />
       </div>
     </div>
+
+    <SceneImage src="/results/section-1-mirror.jpg" />
   </div>
 );
 

@@ -1,4 +1,5 @@
 import { ArrowUp, Sparkle } from "lucide-react";
+import SceneImage from "./SceneImage";
 import { scrollToSection } from "./experienceUtils";
 
 /* Light sunrise backdrop: cream sky, sun flare top-right, layered mountain
@@ -30,6 +31,8 @@ const SunriseBackdrop = () => (
       <path d="M-20 260 C120 210 260 290 420 240 C500 215 560 230 620 210" stroke="#D9BC85" strokeOpacity="0.35" strokeWidth="1.5" />
       <path d="M-20 290 C140 245 300 315 470 265 C540 245 590 255 640 240" stroke="#D9BC85" strokeOpacity="0.25" strokeWidth="1.5" />
     </svg>
+
+    <SceneImage src="/results/section-7-sunrise.jpg" />
   </div>
 );
 

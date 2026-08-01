@@ -1,4 +1,5 @@
 import { ChevronDown, Mouse } from "lucide-react";
+import SceneImage from "./SceneImage";
 
 /* CSS/SVG recreation of the mock's painted scene: dusk landscape, winding
    path to a glowing horizon, signpost, doors, scattered photographs.
@@ -79,6 +80,8 @@ const DuskScene = () => (
         </g>
       </g>
     </svg>
+
+    <SceneImage src="/results/section-6-dusk.jpg" />
 
     {/* blend into card — from the top on mobile (stacked), from the left on desktop */}
     <div

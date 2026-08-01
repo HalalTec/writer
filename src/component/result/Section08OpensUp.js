@@ -1,4 +1,5 @@
 import { Sparkle } from "lucide-react";
+import SceneImage from "./SceneImage";
 
 /* Light scene: stone steps rising to an open doorway filled with sunlight.
    Swap for the real image export when available. */
@@ -19,33 +20,34 @@ const DoorwayScene = () => (
           <stop offset="100%" stopColor="#F6CF8B" />
         </linearGradient>
         <linearGradient id="frame" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#E8DCC2" />
-          <stop offset="100%" stopColor="#D6C5A0" />
+          <stop offset="0" stopColor="#D8C7A4" />
+          <stop offset="55%" stopColor="#EADCBE" />
+          <stop offset="100%" stopColor="#BCA679" />
         </linearGradient>
         <linearGradient id="step" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#F0E6CE" />
-          <stop offset="100%" stopColor="#D9C9A4" />
+          <stop offset="0" stopColor="#F5EEDC" />
+          <stop offset="100%" stopColor="#CDBB92" />
         </linearGradient>
       </defs>
 
       {/* glow behind the door */}
-      <ellipse cx="420" cy="240" rx="240" ry="200" fill="#FFEBB8" opacity="0.55" />
+      <ellipse cx="420" cy="250" rx="170" ry="150" fill="#FFEBB8" opacity="0.45" />
 
       {/* door frame */}
       <g transform="rotate(-2 420 250)">
-        <rect x="330" y="90" width="185" height="310" rx="6" fill="url(#frame)" />
+        <rect x="330" y="90" width="185" height="310" rx="6" fill="url(#frame)" stroke="#B49C6C" strokeWidth="2" />
         <rect x="345" y="104" width="152" height="288" rx="4" fill="url(#doorLight)" />
       </g>
       {/* light spill onto the top landing */}
       <path d="M345 396 L500 392 L560 445 L300 452 Z" fill="#FFEBB8" opacity="0.6" />
 
       {/* steps */}
-      <g>
+      <g stroke="#BCA679" strokeWidth="1.5">
         <rect x="300" y="440" width="250" height="34" rx="5" fill="url(#step)" />
-        <rect x="272" y="470" width="300" height="38" rx="5" fill="url(#step)" opacity="0.95" />
-        <rect x="242" y="504" width="350" height="40" rx="5" fill="url(#step)" opacity="0.9" />
-        <rect x="208" y="540" width="404 " height="44" rx="5" fill="url(#step)" opacity="0.85" />
-        <rect x="176" y="580" width="464" height="40" rx="5" fill="url(#step)" opacity="0.8" />
+        <rect x="272" y="470" width="300" height="38" rx="5" fill="url(#step)" />
+        <rect x="242" y="504" width="350" height="40" rx="5" fill="url(#step)" />
+        <rect x="208" y="540" width="404" height="44" rx="5" fill="url(#step)" />
+        <rect x="176" y="580" width="464" height="40" rx="5" fill="url(#step)" />
       </g>
 
       {/* rocks + plants */}
@@ -57,6 +59,8 @@ const DoorwayScene = () => (
         <path d="M620 430 C614 404 624 386 618 366" />
       </g>
     </svg>
+
+    <SceneImage src="/results/section-8-doorway.jpg" />
   </div>
 );
 
