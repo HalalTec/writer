@@ -5,10 +5,7 @@ const clamp = (value, minimum, maximum) =>
   Math.min(Math.max(value, minimum), maximum);
 
 export default function Section05PatternRooms({ title, expanded }) {
-  const cards = [
-    { type: "intro" },
-    ...(expanded || []).map((statement) => ({ type: "statement", statement })),
-  ];
+  const cards = (expanded || []).map((statement) => ({ type: "statement", statement }));
   const sectionRef = useRef(null);
   const touchRef = useRef(null);
   const [active, setActive] = useState(0);
@@ -182,38 +179,17 @@ export default function Section05PatternRooms({ title, expanded }) {
               <div
                 className="w-full max-w-5xl rounded-[28px] px-6 py-14 text-center sm:rounded-[36px] sm:px-16 sm:py-20"
                 style={{
-                  background: card.type === "intro"
-                    ? "linear-gradient(180deg, #080706 0%, #050505 100%)"
-                    : "linear-gradient(180deg, #FBF8EF 0%, #F6F1E2 100%)",
-                  boxShadow: card.type === "intro"
-                    ? "0 0 60px rgba(217,164,74,0.10)"
-                    : "0 30px 80px rgba(0,0,0,0.55), 0 0 40px rgba(217,164,74,0.08)",
+                  background: "linear-gradient(180deg, #FBF8EF 0%, #F6F1E2 100%)",
+                  boxShadow: "0 30px 80px rgba(0,0,0,0.55), 0 0 40px rgba(217,164,74,0.08)",
                 }}
               >
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#C9962E]/40">
                   <Sparkle className="h-7 w-7 text-[#C9962E]" strokeWidth={1.4} />
                 </div>
 
-                {card.type === "intro" ? (
-                  <div className="mx-auto mt-8 max-w-3xl">
-                    <h2 className="font-serif text-[40px] font-medium leading-[1.08] text-[#F5F1E8] sm:text-[58px] md:text-[68px]">
-                      Walk Into
-                      <span className="block text-[#BE8A2E]">The Pattern</span>
-                    </h2>
-                    <p className="mt-7 text-[20px] font-medium text-[#F5F1E8] sm:text-[24px]">
-                      Let&rsquo;s connect the dots.
-                    </p>
-                    <p className="mt-5 text-[15px] leading-[1.8] text-slate-400 sm:text-[17px]">
-                      The observations you&rsquo;ve seen so far are not isolated.
-                      <br />
-                      Together, they begin to tell a coherent story.
-                    </p>
-                  </div>
-                ) : (
-                  <p className="mx-auto mt-8 max-w-3xl font-serif text-[30px] font-medium leading-[1.28] text-[#BE8A2E] sm:text-[44px] md:text-[52px]">
-                    {card.statement}
-                  </p>
-                )}
+                <p className="mx-auto mt-8 max-w-3xl font-serif text-[30px] font-medium leading-[1.28] text-[#BE8A2E] sm:text-[44px] md:text-[52px]">
+                  {card.statement}
+                </p>
 
                 <div className="relative mx-auto mt-10 h-px w-48 bg-gradient-to-r from-transparent via-[#C9962E]/60 to-transparent sm:w-64">
                   <div

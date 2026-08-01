@@ -1,5 +1,5 @@
 import { Gem, Eye, Compass, Shield, ChevronDown, Sparkle } from "lucide-react";
-import { glanceLenses, scrollToSection } from "./experienceUtils";
+import { glanceLenses, scrollToSection, splitTrailingWord } from "./experienceUtils";
 
 const LENS_ICONS = { valuable: Gem, seen: Eye, heading: Compass, proof: Shield };
 
@@ -26,9 +26,9 @@ function GlanceRow({ Icon, label, score, isLast }) {
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-4 self-stretch sm:gap-6">
+      <div className="flex shrink-0 items-stretch gap-4 self-stretch sm:gap-6">
         <div className="hidden w-px bg-white/10 sm:block" />
-        <p className="w-[76px] text-right sm:w-[96px]">
+        <p className="flex w-[76px] items-center justify-end sm:w-[96px]">
           <span className="text-[26px] font-semibold text-[#E8B563] sm:text-[32px]">
             {score.toFixed(1)}
           </span>
@@ -40,6 +40,7 @@ function GlanceRow({ Icon, label, score, isLast }) {
 }
 
 export default function Section03Glance({ snapshot, scores }) {
+  const glanceHeading = splitTrailingWord(snapshot?.title || "At a Glance");
   const fallbackLenses = glanceLenses(scores);
   const snapshotValues = snapshot?.values ? Object.values(snapshot.values) : null;
   const lenses = snapshotValues
@@ -58,7 +59,8 @@ export default function Section03Glance({ snapshot, scores }) {
 
       <div className="mx-auto w-full max-w-6xl px-6">
         <h2 className="font-serif text-[48px] font-medium leading-[1.05] text-[#F5F1E8] sm:text-[64px] md:text-[72px]">
-          {snapshot?.title || "At a Glance"}
+          {glanceHeading.lead}
+          <span className="text-[#D9A44A]">{glanceHeading.gold}</span>
         </h2>
 
         <p className="mt-5 text-[16px] leading-[1.65] text-slate-300 sm:text-[17px]">
@@ -100,7 +102,7 @@ export default function Section03Glance({ snapshot, scores }) {
           </div>
           <button
             type="button"
-            onClick={() => scrollToSection("xp-section-4")}
+            onClick={() => scrollToSection("xp-section-5")}
             aria-label="Continue"
             className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D9A44A]/60 text-[#D9A44A] transition hover:bg-[#D9A44A]/10"
           >

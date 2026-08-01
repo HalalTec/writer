@@ -1,5 +1,5 @@
 import { ChevronDown, Sparkle } from "lucide-react";
-import { scrollToSection } from "./experienceUtils";
+import { emphasize, scrollToSection } from "./experienceUtils";
 
 /* CSS recreation of the reference's mirror photograph: gold-rimmed oval
    mirror on a dark pedestal under a warm spotlight. Swap for a real image
@@ -86,7 +86,7 @@ const MirrorScene = () => (
   </div>
 );
 
-export default function Section01Mirror({ name, subline }) {
+export default function Section01Mirror({ name, subline, highlight }) {
   const firstName = name ? name.trim().split(/\s+/)[0] : null;
   const truncateName = (value) =>
     value && value.length > 15 ? `${value.slice(0, 15)}...` : value || "";
@@ -96,6 +96,7 @@ export default function Section01Mirror({ name, subline }) {
   const sentenceMatch = observationText.match(/^(.+?[.!?])(?:\s+|$)([\s\S]*)$/);
   const firstSentence = sentenceMatch?.[1] || observationText;
   const remainingObservation = sentenceMatch?.[2] || "";
+  const statement = emphasize(firstSentence, highlight);
 
   return (
     <section
@@ -124,13 +125,25 @@ export default function Section01Mirror({ name, subline }) {
           />
         </div>
 
-        <p className="mt-7 text-[18px] font-semibold leading-[1.65] text-slate-400">
-          {firstSentence}
-        </p>
+        <h1 className="mt-6 font-serif text-[42px] font-medium leading-[1.08] text-[#F5F1E8]">
+          {statement.before}
+          {statement.gold && <span className="text-[#D9A44A]">{statement.gold}</span>}
+          {statement.after}
+        </h1>
+
         {remainingObservation && (
-          <p className="mt-3 text-[16px] leading-[1.7] text-slate-400">
-            {remainingObservation}
-          </p>
+          <>
+            <div className="relative mt-8 h-px w-56 bg-gradient-to-r from-[#D9A44A]/70 to-transparent">
+              <div
+                className="absolute -top-[3px] left-6 h-[6px] w-16"
+                style={{ background: "radial-gradient(ellipse at center, rgba(240,210,144,0.5), transparent 70%)" }}
+              />
+            </div>
+
+            <p className="mt-7 text-[16px] leading-[1.7] text-slate-400">
+              {remainingObservation}
+            </p>
+          </>
         )}
 
         <div className="relative mt-2 min-h-[440px] flex-1">
@@ -154,7 +167,7 @@ export default function Section01Mirror({ name, subline }) {
       {/* ---------- Desktop ---------- */}
       <div className="mx-auto hidden w-full max-w-7xl items-center gap-8 px-6 py-16 lg:grid lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:py-10">
         <div className="min-w-0 max-w-xl">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-[#EDE6D6] sm:text-[13px]">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-[#D9A44A] sm:text-[13px]">
             Your Professional Mirror
           </p>
 
@@ -180,11 +193,15 @@ export default function Section01Mirror({ name, subline }) {
           </p>
 
           <div className="mt-7 h-px w-full max-w-lg bg-white/10" />
-          <p className="mt-7 max-w-md text-[18px] font-semibold leading-[1.65] text-slate-400 sm:text-[20px]">
-            {firstSentence}
-          </p>
+
+          <h2 className="mt-7 font-serif text-[30px] font-medium leading-[1.25] text-[#F5F1E8] sm:text-[38px]">
+            {statement.before}
+            {statement.gold && <span className="text-[#D9A44A]">{statement.gold}</span>}
+            {statement.after}
+          </h2>
+
           {remainingObservation && (
-            <p className="mt-3 max-w-md text-[15px] leading-[1.75] text-slate-400 sm:text-[16px]">
+            <p className="mt-6 max-w-md text-[15px] leading-[1.75] text-slate-400 sm:text-[16px]">
               {remainingObservation}
             </p>
           )}

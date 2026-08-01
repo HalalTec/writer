@@ -313,6 +313,21 @@ Speak like an experienced observer reflecting back the one thing that stood out 
 
 The reader should immediately think: "That feels true."
 
+Also return "highlight".
+
+"highlight" is the few words inside the FIRST sentence of the observation that
+carry its core meaning. The result page renders them in gold, so they must be
+copied EXACTLY from that first sentence, character for character.
+
+Rules for highlight:
+- 2–6 words.
+- Must appear verbatim in the first sentence of the observation body.
+- Choose the phrase naming the tension or the value at stake
+  (e.g. "more professional value", "not fully grounded").
+- Never the whole sentence.
+- Do not include the leading "You seem to" / "You appear to".
+- No trailing punctuation.
+
 ------------------------------------
 
 2. Three Realizations
@@ -500,7 +515,8 @@ Return ONLY valid JSON.
 "profile_snapshot": {
   "opening_observation": {
     "title": "What Stood Out Most",
-    "body": []
+    "body": [],
+    "highlight": ""
   },
   "realizations": {
     "title": "What We Noticed",
@@ -548,6 +564,9 @@ LENGTH
 opening_observation
 2–3 sentences
 max 65 words
+
+opening_observation.highlight
+2–6 words, copied verbatim from the first sentence
 
 realizations
 Exactly 3 cards
@@ -600,8 +619,9 @@ const RESPONSE_FORMAT = {
             properties: {
               title: { type: "string" },
               body: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 1 },
+              highlight: { type: "string" },
             },
-            required: ["title", "body"],
+            required: ["title", "body", "highlight"],
           },
           realizations: {
             type: "object",

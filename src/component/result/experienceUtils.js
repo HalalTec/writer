@@ -99,3 +99,31 @@ export const getVisitorName = () => {
     return null;
   }
 };
+
+/* Section headings in the designs put the final word in gold
+   ("What We *Noticed*", "At a *Glance*"). Titles are AI-supplied, so the
+   split is derived rather than hardcoded. */
+export const splitTrailingWord = (title) => {
+  const text = String(title || "").trim();
+  const at = text.lastIndexOf(" ");
+  if (at === -1) return { lead: "", gold: text };
+  return { lead: text.slice(0, at + 1), gold: text.slice(at + 1) };
+};
+
+/* The hero statement renders one phrase in gold. The phrase is supplied by
+   the model (opening_observation.highlight) and must appear verbatim; if it
+   doesn't match, the statement simply renders without emphasis. */
+export const emphasize = (text, phrase) => {
+  const full = String(text || "");
+  const needle = String(phrase || "").trim().replace(/[.,;:]+$/, "");
+  if (!needle) return { before: full, gold: "", after: "" };
+
+  const at = full.toLowerCase().indexOf(needle.toLowerCase());
+  if (at === -1) return { before: full, gold: "", after: "" };
+
+  return {
+    before: full.slice(0, at),
+    gold: full.slice(at, at + needle.length),
+    after: full.slice(at + needle.length),
+  };
+};

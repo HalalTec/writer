@@ -1,7 +1,8 @@
 import { ChevronDown } from "lucide-react";
-import { scrollToSection } from "./experienceUtils";
+import { scrollToSection, splitTrailingWord } from "./experienceUtils";
 
 export default function Section02Noticed({ title, cards }) {
+  const heading = splitTrailingWord(title);
   const observations = cards.map(([statement, body, quote], index) => ({
     number: String(index + 1).padStart(2, "0"),
     statement,
@@ -25,9 +26,20 @@ export default function Section02Noticed({ title, cards }) {
 
       <div className="mx-auto w-full max-w-7xl px-6">
 
+        <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-[#D9A44A] sm:text-[13px]">
+          Section 2
+        </p>
+
         <h2 className="mt-3 font-serif text-[48px] font-medium leading-[1.05] text-[#F5F1E8] sm:text-[64px] md:text-[72px]">
-          {title}
+          {heading.lead}
+          <span className="text-[#D9A44A]">{heading.gold}</span>
         </h2>
+
+        <p className="mt-5 text-[16px] leading-[1.65] text-slate-300 sm:text-[17px]">
+          Three things kept showing up across your responses.
+          <br />
+          Not random. Not small. They shape the bigger picture.
+        </p>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {observations.map(({ number, statement, body, quote }) => (

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Section01Mirror from "./Section01Mirror";
 import Section02Noticed from "./Section02Noticed";
 import Section03Glance from "./Section03Glance";
+import Section04PatternIntro from "./Section04PatternIntro";
 import Section05PatternRooms from "./Section05PatternRooms";
 import Section06QuietCost from "./Section06QuietCost";
 import Section07HiddenValue from "./Section07HiddenValue";
@@ -97,6 +98,7 @@ export default function ResultExperience({ interpretation, scores, contactEmail 
       <Section01Mirror
         name={name}
         subline={snapshot?.opening_observation.body.join(" ") || pattern.summary?.join(" ") || ""}
+        highlight={snapshot?.opening_observation?.highlight || ""}
       />
       {snapshot?.realizations && (
         <Section02Noticed
@@ -105,6 +107,7 @@ export default function ResultExperience({ interpretation, scores, contactEmail 
         />
       )}
       <Section03Glance snapshot={snapshot?.at_a_glance} scores={scores} />
+      <Section04PatternIntro />
       <Section05PatternRooms title={suggestion.title} expanded={suggestion.expanded} />
       <Section06QuietCost points={interpretation.what_may_be_quietly_costing_you.points} />
       <Section07HiddenValue points={interpretation.where_hidden_value_may_be_sitting.points} />
