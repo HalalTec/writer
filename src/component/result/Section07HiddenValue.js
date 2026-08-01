@@ -1,4 +1,4 @@
-import { ArrowDown, Sparkle } from "lucide-react";
+import { ArrowUp, Sparkle } from "lucide-react";
 import { scrollToSection } from "./experienceUtils";
 
 /* Light sunrise backdrop: cream sky, sun flare top-right, layered mountain
@@ -60,7 +60,9 @@ export default function Section07HiddenValue({ points }) {
 
         <p className="mt-7 max-w-md text-[15px] leading-[1.7] text-[#6E7480] sm:text-[16px]">
           Within your experience, there are signs
+          <br />
           of value that are easier to miss than to see.
+          <br />
           Let&rsquo;s uncover them.
         </p>
 
@@ -96,7 +98,7 @@ export default function Section07HiddenValue({ points }) {
           className="mx-auto mt-12 flex flex-col items-center gap-2"
         >
           <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C9962E]/50 text-[#C9962E] transition hover:bg-[#C9962E]/10">
-            <ArrowDown className="h-4 w-4" />
+            <ArrowUp className="h-4 w-4" />
           </span>
           <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#C9962E]">
             Scroll

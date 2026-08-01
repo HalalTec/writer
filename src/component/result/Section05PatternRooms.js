@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Mouse, Sparkle } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Mouse, Sparkle } from "lucide-react";
+import { emphasize } from "./experienceUtils";
 
 const clamp = (value, minimum, maximum) =>
   Math.min(Math.max(value, minimum), maximum);
 
-export default function Section05PatternRooms({ title, expanded }) {
-  const cards = (expanded || []).map((statement) => ({ type: "statement", statement }));
+export default function Section05PatternRooms({ title, expanded, highlights }) {
+  const cards = (expanded || []).map((statement, index) => ({
+    statement,
+    parts: emphasize(statement, (highlights || [])[index]),
+  }));
   const sectionRef = useRef(null);
   const touchRef = useRef(null);
   const [active, setActive] = useState(0);
@@ -125,6 +129,7 @@ export default function Section05PatternRooms({ title, expanded }) {
         <div className="absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-[#050505] via-[#050505]/95 to-transparent">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
             <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.25em] sm:gap-4 sm:text-[13px]">
+              <span className="text-[#D9A44A]">Room 5</span>
               <span className="h-4 w-px bg-white/20" />
               <span className="hidden text-slate-300 sm:inline">{title}</span>
               <span className="text-slate-300 sm:hidden">The Pattern</span>
@@ -187,8 +192,10 @@ export default function Section05PatternRooms({ title, expanded }) {
                   <Sparkle className="h-7 w-7 text-[#C9962E]" strokeWidth={1.4} />
                 </div>
 
-                <p className="mx-auto mt-8 max-w-3xl font-serif text-[30px] font-medium leading-[1.28] text-[#BE8A2E] sm:text-[44px] md:text-[52px]">
-                  {card.statement}
+                <p className="mx-auto mt-8 max-w-3xl font-serif text-[30px] font-medium leading-[1.28] text-[#1B1B20] sm:text-[44px] md:text-[52px]">
+                  {card.parts.before}
+                  {card.parts.gold && <span className="text-[#BE8A2E]">{card.parts.gold}</span>}
+                  {card.parts.after}
                 </p>
 
                 <div className="relative mx-auto mt-10 h-px w-48 bg-gradient-to-r from-transparent via-[#C9962E]/60 to-transparent sm:w-64">
@@ -199,11 +206,14 @@ export default function Section05PatternRooms({ title, expanded }) {
                 </div>
               </div>
 
-              <div className="mt-8 flex items-center gap-3 text-[#D9A44A]">
-                <Mouse className="h-5 w-5" strokeWidth={1.6} />
-                <span className="text-[12px] font-semibold uppercase tracking-[0.3em]">
-                  {index < lastIndex ? "Scroll horizontally" : "Continue scrolling"}
-                </span>
+              <div className="mt-8 flex flex-col items-center gap-1 text-[#D9A44A]">
+                <div className="flex items-center gap-3">
+                  <Mouse className="h-5 w-5" strokeWidth={1.6} />
+                  <span className="text-[12px] font-semibold uppercase tracking-[0.3em]">
+                    Scroll
+                  </span>
+                </div>
+                <ChevronDown className="h-5 w-5 text-[#D9A44A]/80" />
               </div>
             </article>
           ))}

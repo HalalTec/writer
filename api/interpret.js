@@ -443,6 +443,22 @@ Example: "You know yourself well, but your next move is unclear, which may slow 
 
 Each layer must deepen the one before it.
 
+Also return "expanded_highlights": one entry per expanded point, same order,
+same length as "expanded".
+
+Each highlight is the few words inside its point that name the weakness or
+tension — the "but Y is weak" part of the shape. The result page renders them
+in gold inside otherwise dark text, so they must be copied EXACTLY from that
+point, character for character.
+
+Rules for each highlight:
+- 2–6 words.
+- Must appear verbatim in the matching expanded point.
+- Prefer the phrase naming what is unclear, hidden, or underused
+  (e.g. "your next step remains unusually unclear").
+- Never the whole point.
+- No trailing punctuation.
+
 The reader should feel:
 "This explains something real I could feel but could not clearly name."
 
@@ -539,7 +555,8 @@ Return ONLY valid JSON.
   "what_this_pattern_suggests": {
     "title": "What This Pattern Suggests",
     "short": [],
-    "expanded": []
+    "expanded": [],
+    "expanded_highlights": []
   },
   "what_may_be_quietly_costing_you": {
     "title": "What May Be Quietly Costing You",
@@ -586,6 +603,10 @@ expanded
 7–8 points
 max 22 words each
 max 180 words
+
+expanded_highlights
+One entry per "expanded" point, in the same order
+2–6 words, copied verbatim from that point
 
 quiet_costs
 2–3 points
@@ -689,8 +710,14 @@ const RESPONSE_FORMAT = {
             minItems: 6,
             maxItems: 8,
           },
+          expanded_highlights: {
+            type: "array",
+            items: { type: "string" },
+            minItems: 6,
+            maxItems: 8,
+          },
         },
-        required: ["title", "short", "expanded"],
+        required: ["title", "short", "expanded", "expanded_highlights"],
       },
       what_may_be_quietly_costing_you: {
         type: "object",

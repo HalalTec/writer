@@ -108,7 +108,11 @@ export default function ResultExperience({ interpretation, scores, contactEmail 
       )}
       <Section03Glance snapshot={snapshot?.at_a_glance} scores={scores} />
       <Section04PatternIntro />
-      <Section05PatternRooms title={suggestion.title} expanded={suggestion.expanded} />
+      <Section05PatternRooms
+        title={suggestion.title}
+        expanded={suggestion.expanded}
+        highlights={suggestion.expanded_highlights}
+      />
       <Section06QuietCost points={interpretation.what_may_be_quietly_costing_you.points} />
       <Section07HiddenValue points={interpretation.where_hidden_value_may_be_sitting.points} />
       <Section08OpensUp points={interpretation.what_this_may_open_up.points} />
