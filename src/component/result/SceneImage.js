@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 /* The section artwork in the designs is painted imagery. Each section ships a
    CSS/SVG stand-in; dropping the real export into public/results/ under the
@@ -19,4 +19,28 @@ export default function SceneImage({ src, alt = "", className = "", style }) {
       style={style}
     />
   );
+}
+
+/* Some sections need to know whether the export exists before choosing a
+   layout — a full-bleed photograph is positioned differently from the CSS
+   stand-in it replaces. Preloading answers that without rendering anything. */
+export function useSceneImage(src) {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!src) return undefined;
+
+    let cancelled = false;
+    const image = new Image();
+    image.onload = () => {
+      if (!cancelled) setReady(true);
+    };
+    image.src = src;
+
+    return () => {
+      cancelled = true;
+    };
+  }, [src]);
+
+  return ready;
 }

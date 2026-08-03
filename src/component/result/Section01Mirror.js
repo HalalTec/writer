@@ -1,6 +1,6 @@
 import { ChevronDown, Sparkle } from "lucide-react";
 import { emphasize, scrollToSection } from "./experienceUtils";
-import SceneImage from "./SceneImage";
+import SceneImage, { useSceneImage } from "./SceneImage";
 
 /* CSS recreation of the reference's mirror photograph: gold-rimmed oval
    mirror on a dark pedestal under a warm spotlight. Swap for a real image
@@ -85,11 +85,14 @@ const MirrorScene = () => (
       </div>
     </div>
 
-    <SceneImage src="/results/section-1-mirror.jpg" />
+    <SceneImage src="/results/section-1-mirror-mobile.jpg" />
   </div>
 );
 
+const MIRROR_ART = "/results/section-1-mirror.jpg";
+
 export default function Section01Mirror({ name, subline, highlight }) {
+  const mirrorArtReady = useSceneImage(MIRROR_ART);
   const firstName = name ? name.trim().split(/\s+/)[0] : null;
   const truncateName = (value) =>
     value && value.length > 15 ? `${value.slice(0, 15)}...` : value || "";
@@ -168,7 +171,7 @@ export default function Section01Mirror({ name, subline, highlight }) {
       </div>
 
       {/* ---------- Desktop ---------- */}
-      <div className="mx-auto hidden w-full max-w-7xl items-center gap-8 px-6 py-16 lg:grid lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:py-10">
+      <div className="relative z-10 mx-auto hidden w-full max-w-7xl items-center gap-8 px-6 py-16 lg:grid lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:py-10">
         <div className="min-w-0 max-w-xl">
           <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-[#D9A44A] sm:text-[13px]">
             Your Professional Mirror
@@ -223,8 +226,20 @@ export default function Section01Mirror({ name, subline, highlight }) {
           </button>
         </div>
 
-        <MirrorScene />
+        {/* The design bleeds the photograph to the frame edges, so when the
+            export is present it is positioned against the section rather than
+            boxed inside the grid column. */}
+        {mirrorArtReady ? <div aria-hidden="true" /> : <MirrorScene />}
       </div>
+
+      {mirrorArtReady && (
+        <img
+          src={MIRROR_ART}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover lg:block"
+        />
+      )}
     </section>
   );
 }

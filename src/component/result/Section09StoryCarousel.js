@@ -14,7 +14,7 @@ import {
 
 /* "As-is" artwork slides load exports dropped into public/results/.
    Until the file exists, a quiet placeholder renders instead. */
-const AsIsImage = ({ src, alt, className, style, hideOnError = false }) => {
+const AsIsImage = ({ src, mobileSrc, alt, className, style, hideOnError = false }) => {
   const [failed, setFailed] = useState(false);
 
   if (failed && hideOnError) return null;
@@ -31,7 +31,10 @@ const AsIsImage = ({ src, alt, className, style, hideOnError = false }) => {
     );
   }
 
-  return (
+  /* Some artwork ships as a landscape export for wide screens and a portrait
+     one for phones; <picture> picks the right crop instead of letting
+     object-cover chop the composition. */
+  const image = (
     <img
       src={src}
       alt={alt}
@@ -39,6 +42,15 @@ const AsIsImage = ({ src, alt, className, style, hideOnError = false }) => {
       style={style}
       onError={() => setFailed(true)}
     />
+  );
+
+  if (!mobileSrc) return image;
+
+  return (
+    <picture>
+      <source media="(max-width: 1023px)" srcSet={mobileSrc} />
+      {image}
+    </picture>
   );
 };
 
@@ -186,11 +198,14 @@ const SlideMemories = () => {
             className="absolute inset-0"
             style={{ background: "radial-gradient(ellipse at center, rgba(246,206,126,0.35), transparent 65%)" }}
           />
+          {/* The export carries its own near-white ground; `darken` lets the
+              slide's warmer cream win wherever the artwork is lighter, so the
+              image reads as part of the page rather than a pasted rectangle. */}
           <AsIsImage
             src="/results/section-8c-art.png"
             alt="Memories forming a portrait"
             className="relative max-h-full max-w-full object-contain"
-            style={{ filter: "drop-shadow(0 20px 50px rgba(140,100,40,0.18))" }}
+            style={{ mixBlendMode: "darken" }}
           />
         </div>
 
@@ -286,6 +301,7 @@ const SlideMemoryWall = () => (
   <div className="relative h-full w-full overflow-hidden bg-[#0A0805]">
     <AsIsImage
       src="/results/section-8f.jpg"
+      mobileSrc="/results/section-8f-mobile.jpg"
       alt="A wall of glowing remembered moments, with an open door"
       className="absolute inset-0 h-full w-full object-cover"
     />
