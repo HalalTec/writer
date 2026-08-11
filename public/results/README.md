@@ -4,13 +4,19 @@ Each section ships a CSS/SVG stand-in so the page is never broken by a missing
 file. Dropping the real export here (exact filename) layers it over the
 stand-in automatically — no code change.
 
+Everything here is JPEG at quality 92. Nothing in public/ is processed by the
+build — whatever size a file is here is the size it ships at — so save
+photographic artwork as JPEG, not PNG. Reserve PNG for artwork that genuinely
+needs an alpha channel; none of these do, and the three that were PNG cost
+2.2MB between them for no gain.
+
 Present (extracted from the design mocks):
   section-1-mirror.jpg        Section 1 backdrop, desktop. Full 1536x1024
                               frame with the mock's baked-in copy painted out
                               so the live text sits on clean black.
   section-1-mirror-mobile.jpg Section 1, mobile crop (mirror + pedestal only)
-  section-8c-art.png          Carousel slide 3, portrait collage
-  section-8d.png              Carousel slide 4, constellation (chrome trimmed
+  section-8c-art.jpg          Carousel slide 3, portrait collage
+  section-8d.jpg              Carousel slide 4, constellation (chrome trimmed
                               so the live sparkle badge and dots aren't doubled)
   section-8f.jpg              Carousel slide 6, memory wall, landscape
   section-8f-mobile.jpg       Carousel slide 6, memory wall, portrait
@@ -24,7 +30,7 @@ Present (extracted from the design mocks):
   section-8-doorway.jpg       Section 8 doorway, desktop. Full frame with the
                               left painted cream and feathered.
   section-8-doorway-mobile.jpg  Section 8, phone crop (steps + doorway only)
-  section-9-door.png          Golden doorway for the next-chapter CTA. Carries
+  section-9-door.jpg          Golden doorway for the next-chapter CTA. Carries
                               the mock's own ground, so it is drawn with
                               mix-blend-mode: darken and a feathered mask.
   section-8a-bg.jpg           Carousel slide 1 sunrise mountains. The mock

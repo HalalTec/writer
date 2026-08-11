@@ -17,7 +17,7 @@ import {
    it sit on the card without reading as a pasted rectangle. */
 const DOOR_MASK = "radial-gradient(closest-side at 50% 50%, #000 56%, transparent 100%)";
 
-const AsIsImage = ({ src, mobileSrc, alt, className, style, hideOnError = false }) => {
+const AsIsImage = ({ src, mobileSrc, alt, className, style, hideOnError = false, loading }) => {
   const [failed, setFailed] = useState(false);
 
   if (failed && hideOnError) return null;
@@ -43,6 +43,7 @@ const AsIsImage = ({ src, mobileSrc, alt, className, style, hideOnError = false 
       alt={alt}
       className={className}
       style={style}
+      loading={loading}
       onError={() => setFailed(true)}
     />
   );
@@ -206,7 +207,8 @@ const SlideMemories = () => {
               slide's warmer cream win wherever the artwork is lighter, so the
               image reads as part of the page rather than a pasted rectangle. */}
           <AsIsImage
-            src="/results/section-8c-art.png"
+            src="/results/section-8c-art.jpg"
+            loading="lazy"
             alt="Memories forming a portrait"
             className="relative max-h-full max-w-full object-contain"
             style={{ mixBlendMode: "darken" }}
@@ -250,7 +252,8 @@ const SlideConstellation = () => (
   <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
     <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, #F6EDDD 0%, #F1E5CE 100%)" }} />
     <AsIsImage
-      src="/results/section-8d.png"
+      src="/results/section-8d.jpg"
+      loading="lazy"
       alt="Career, projects, trusted moments, repeated wins, patterns, identity"
       className="relative h-[92%] max-w-full rounded-[24px] object-contain"
       style={{ filter: "drop-shadow(0 24px 60px rgba(120,90,40,0.22))" }}
@@ -311,6 +314,7 @@ const SlideMemoryWall = () => (
   <div className="relative h-full w-full overflow-hidden bg-[#0A0805]">
     <AsIsImage
       src="/results/section-8f.jpg"
+      loading="lazy"
       mobileSrc="/results/section-8f-mobile.jpg"
       alt="A wall of glowing remembered moments, with an open door"
       className="absolute inset-0 h-full w-full object-cover"
@@ -382,7 +386,8 @@ const SlideNextChapter = () => (
           style={{ maskImage: DOOR_MASK, WebkitMaskImage: DOOR_MASK }}
         >
           <AsIsImage
-            src="/results/section-9-door.png"
+            src="/results/section-9-door.jpg"
+            loading="lazy"
             alt=""
             hideOnError
             className="absolute inset-0 h-full w-full object-cover"
