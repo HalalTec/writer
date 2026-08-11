@@ -14,10 +14,11 @@ Present (extracted from the design mocks):
                               so the live sparkle badge and dots aren't doubled)
   section-8f.jpg              Carousel slide 6, memory wall, landscape
   section-8f-mobile.jpg       Carousel slide 6, memory wall, portrait
+  section-6-dusk.jpg          Section 6 dusk path, signpost, doors, photographs
+                              (cropped from section5.png, clear of the copy)
 
 Still wanted — these sections fall back to the CSS scene. The mocks bake copy
 and cards over the art, so a clean art-only export is needed:
-  section-6-dusk.jpg          Section 6 dusk path, signpost, doors, photographs
   section-7-sunrise.jpg       Section 7 sunrise over mountain ridges
   section-8-doorway.jpg       Section 8 stone steps up to a sunlit doorway
   section-8a-bg.jpg           Carousel slide 1 sunrise mountains (optional)

@@ -85,11 +85,11 @@ const DuskScene = () => (
 
     {/* blend into card — from the top on mobile (stacked), from the left on desktop */}
     <div
-      className="absolute inset-x-0 top-0 h-24 lg:inset-y-0 lg:left-0 lg:right-auto lg:h-auto lg:w-40"
+      className="absolute inset-x-0 top-0 h-24 lg:inset-y-0 lg:left-0 lg:right-auto lg:h-auto lg:w-64"
       style={{ background: "linear-gradient(to bottom, #0B0906, transparent)" }}
     />
     <div
-      className="absolute inset-y-0 left-0 hidden w-40 lg:block"
+      className="absolute inset-y-0 left-0 hidden w-64 lg:block"
       style={{ background: "linear-gradient(to right, #0B0906, transparent)" }}
     />
   </div>
@@ -104,7 +104,7 @@ export default function Section06QuietCost({ points }) {
       className="relative flex min-h-screen flex-col items-center justify-center bg-[#050505] px-4 py-14 sm:px-6"
     >
       <div className="w-full max-w-7xl overflow-hidden rounded-[24px] border border-[#4a3a20]/50 bg-[#0B0906]">
-        <div className="grid lg:grid-cols-[1fr_1.05fr]">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
           <div className="px-7 py-12 sm:px-12 sm:py-16">
             <h2 className="font-serif text-[38px] font-medium leading-[1.08] text-[#F5F1E8] sm:text-[52px] md:text-[58px]">
               What May Be
