@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ChevronDown,
-  ChevronLeft,
   ChevronRight,
   Compass,
   Grip,
@@ -131,19 +130,19 @@ const SlideAnswersExist = () => (
   <div className="relative flex h-full w-full items-center justify-center overflow-hidden px-8">
     <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, #FBF4E4 0%, #F8EEDA 100%)" }} />
     <div className="relative text-center">
-      <p className="font-serif text-[34px] font-medium leading-[1.3] text-[#212B36] sm:text-[48px] md:text-[56px]">
+      <p className="font-serif text-[34px] font-medium leading-[1.3] text-[#212B36] sm:text-[52px] md:text-[72px]">
         Some of the <span className="text-[#BE8A2E]">strongest</span>
         <br />
         answers may already exist&hellip;
       </p>
 
-      <div className="my-8 flex items-center justify-center gap-2.5 sm:my-10">
+      <div className="my-9 flex items-center justify-center gap-2.5 sm:my-14">
         <span className="h-2 w-2 rounded-full bg-[#C9962E]" />
         <span className="h-2 w-2 rounded-full bg-[#C9962E]/70" />
         <span className="h-2 w-2 rounded-full bg-[#C9962E]/40" />
       </div>
 
-      <p className="font-serif text-[34px] font-medium leading-[1.3] text-[#212B36] sm:text-[48px] md:text-[56px]">
+      <p className="font-serif text-[34px] font-medium leading-[1.3] text-[#212B36] sm:text-[52px] md:text-[72px]">
         &hellip;inside <span className="text-[#BE8A2E]">experiences</span>
         <br />
         we haven&rsquo;t explored yet.
@@ -263,12 +262,18 @@ const SlideConstellation = () => (
 const SlidePartOfStory = () => (
   <div className="relative flex h-full w-full items-center justify-center overflow-hidden px-8">
     <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, #FBF3E2 0%, #F7ECD6 100%)" }} />
-    <div
-      className="absolute right-[18%] top-[52%] h-24 w-24"
-      style={{ background: "radial-gradient(circle, rgba(246,206,126,0.55), transparent 70%)" }}
-    />
 
     <div className="relative max-w-3xl text-center">
+      {/* The design catches two small flares on the headline itself — one on
+          the opening letter, one on the tail of the gold line. */}
+      <div
+        className="pointer-events-none absolute left-[14%] top-[12%] h-20 w-20 -translate-x-1/2 -translate-y-1/2"
+        style={{ background: "radial-gradient(circle, rgba(255,236,190,0.75), transparent 68%)" }}
+      />
+      <div
+        className="pointer-events-none absolute left-[86%] top-[30%] h-24 w-24 -translate-x-1/2 -translate-y-1/2"
+        style={{ background: "radial-gradient(circle, rgba(255,232,175,0.8), transparent 68%)" }}
+      />
       <h3 className="font-serif text-[40px] font-medium leading-[1.15] text-[#212B36] sm:text-[56px] md:text-[64px]">
         Today&rsquo;s answers
         <br />
@@ -317,14 +322,18 @@ const SlideMemoryWall = () => (
 const SlideStoryBegins = () => (
   <div className="relative flex h-full w-full items-center justify-center overflow-hidden px-8">
     <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, #FBF3E4 0%, #F8EEDB 100%)" }} />
-    <div
-      className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/3"
-      style={{ background: "radial-gradient(circle, rgba(246,206,126,0.45), transparent 70%)" }}
-    />
 
-    <p className="relative text-center font-serif text-[30px] font-medium leading-[1.3] text-[#212B36] sm:text-[44px] md:text-[52px]">
-      That&rsquo;s where the rest of <span className="text-[#BE8A2E]">your story</span> begins.
-    </p>
+    <div className="relative w-full max-w-6xl">
+      {/* A single flare caught on the gold words, as in the design. */}
+      <div
+        className="pointer-events-none absolute left-[66%] top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2"
+        style={{ background: "radial-gradient(circle, rgba(255,232,175,0.7), transparent 68%)" }}
+      />
+
+      <p className="relative text-center font-serif text-[30px] font-medium leading-[1.3] text-[#212B36] sm:text-[48px] md:text-[64px]">
+        That&rsquo;s where the rest of <span className="text-[#BE8A2E]">your story</span> begins.
+      </p>
+    </div>
   </div>
 );
 
@@ -554,27 +563,6 @@ export default function Section09StoryCarousel() {
         </div>
       </div>
 
-      {/* side arrows */}
-      {active > 0 && (
-        <button
-          type="button"
-          aria-label="Previous slide"
-          onClick={() => goTo(active - 1)}
-          className="absolute left-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 lg:flex items-center justify-center rounded-full border border-[#C9962E]/40 bg-white/30 text-[#BE8A2E] backdrop-blur-[2px] transition hover:bg-white/60"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-      )}
-      {active < SLIDES.length - 1 && (
-        <button
-          type="button"
-          aria-label="Next slide"
-          onClick={() => goTo(active + 1)}
-          className="absolute right-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 lg:flex items-center justify-center rounded-full border border-[#C9962E]/40 bg-white/30 text-[#BE8A2E] backdrop-blur-[2px] transition hover:bg-white/60"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
-      )}
       </section>
 
       <section
