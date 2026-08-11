@@ -16,10 +16,20 @@ Present (extracted from the design mocks):
   section-8f-mobile.jpg       Carousel slide 6, memory wall, portrait
   section-6-dusk.jpg          Section 6 dusk path, signpost, doors, photographs
                               (cropped from section5.png, clear of the copy)
+  section-6-dusk-mobile.jpg   Section 6, phone crop (from section5_mobile.png).
+                              The landscape one gets cropped to a band by
+                              object-cover in the phone layout's shorter box.
+  section-7-sunrise.jpg       Section 7 sunrise over mountain ridges. Mobile
+                              reuses this file, masked into the upper right.
+  section-8-doorway.jpg       Section 8 doorway, desktop. Full frame with the
+                              left painted cream and feathered.
+  section-8-doorway-mobile.jpg  Section 8, phone crop (steps + doorway only)
+  section-9-door.png          Golden doorway for the next-chapter CTA. Carries
+                              the mock's own ground, so it is drawn with
+                              mix-blend-mode: darken and a feathered mask.
 
-Still wanted — these sections fall back to the CSS scene. The mocks bake copy
-and cards over the art, so a clean art-only export is needed:
-  section-7-sunrise.jpg       Section 7 sunrise over mountain ridges
-  section-8-doorway.jpg       Section 8 stone steps up to a sunlit doorway
-  section-8a-bg.jpg           Carousel slide 1 sunrise mountains (optional)
-  section-9-door.png          Section 9 golden doorway beside the CTA
+Still wanted — this slide falls back to its CSS scene:
+  section-8a-bg.jpg           Carousel slide 1 sunrise mountains (optional).
+                              The mock bakes the heading, the scroll cue and a
+                              dot row over the art; removing them cleanly needs
+                              retouching, not a crop.
