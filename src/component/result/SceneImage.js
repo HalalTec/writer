@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
    filename below layers it on top, which is what makes those panels match the
    designs exactly. If the file is absent the <img> removes itself and the CSS
    scene shows through, so the page is never broken by a missing asset. */
-export default function SceneImage({ src, alt = "", className = "", style }) {
+export default function SceneImage({ src, mobileSrc, alt = "", className = "", style }) {
   const [failed, setFailed] = useState(false);
   if (failed) return null;
 
-  return (
+  const image = (
     <img
       src={src}
       alt={alt}
@@ -18,6 +18,15 @@ export default function SceneImage({ src, alt = "", className = "", style }) {
       className={`absolute inset-0 h-full w-full object-cover ${className}`}
       style={style}
     />
+  );
+
+  if (!mobileSrc) return image;
+
+  return (
+    <picture>
+      <source media="(max-width: 1023px)" srcSet={mobileSrc} />
+      {image}
+    </picture>
   );
 }
 

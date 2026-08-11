@@ -102,7 +102,7 @@ export default function Section03Glance({ snapshot, scores }) {
           </div>
           <button
             type="button"
-            onClick={() => scrollToSection("xp-section-5")}
+            onClick={() => scrollToSection("xp-section-4")}
             aria-label="Continue"
             className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D9A44A]/60 text-[#D9A44A] transition hover:bg-[#D9A44A]/10"
           >

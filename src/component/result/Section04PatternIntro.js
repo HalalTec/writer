@@ -7,18 +7,29 @@ export default function Section04PatternIntro() {
       id="xp-section-4"
       className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#050505] px-6 py-20"
     >
-      {/* side glows */}
+      {/* The design lights the frame from off-canvas: a bright flare clipped by
+          the left edge above centre, a wider wash on the right, and warmth
+          pooling into the lower corners. */}
       <div
-        className="pointer-events-none absolute -left-40 top-1/2 h-[560px] w-[360px] -translate-y-1/2"
-        style={{ background: "radial-gradient(ellipse at left center, rgba(233,190,120,0.20), transparent 65%)" }}
+        className="pointer-events-none absolute -left-24 top-[14%] h-[420px] w-[300px]"
+        style={{ background: "radial-gradient(ellipse at 20% 50%, rgba(247,214,152,0.55), rgba(217,164,74,0.18) 38%, transparent 70%)" }}
       />
       <div
-        className="pointer-events-none absolute -right-40 top-1/2 h-[560px] w-[360px] -translate-y-1/2"
-        style={{ background: "radial-gradient(ellipse at right center, rgba(233,190,120,0.14), transparent 65%)" }}
+        className="pointer-events-none absolute -left-56 top-[30%] h-[720px] w-[620px]"
+        style={{ background: "radial-gradient(ellipse at 15% 40%, rgba(200,148,72,0.22), transparent 68%)" }}
       />
-      {/* faint arcs */}
-      <div className="pointer-events-none absolute -left-64 top-1/2 h-[900px] w-[600px] -translate-y-1/2 rounded-full border border-[#D9A44A]/10" />
-      <div className="pointer-events-none absolute -right-64 top-1/2 h-[900px] w-[600px] -translate-y-1/2 rounded-full border border-[#D9A44A]/10" />
+      <div
+        className="pointer-events-none absolute -right-52 top-[6%] h-[820px] w-[640px]"
+        style={{ background: "radial-gradient(ellipse at 80% 45%, rgba(207,157,80,0.24), transparent 68%)" }}
+      />
+      <div
+        className="pointer-events-none absolute -bottom-40 -right-24 h-[520px] w-[560px]"
+        style={{ background: "radial-gradient(ellipse at 70% 70%, rgba(184,136,64,0.18), transparent 70%)" }}
+      />
+
+      {/* Edges of two very large circles; only the curve reads on screen. */}
+      <div className="pointer-events-none absolute -left-[73rem] top-1/2 h-[1700px] w-[1500px] -translate-y-1/2 rounded-full border border-[#D9A44A]/[0.07]" />
+      <div className="pointer-events-none absolute -right-[73rem] top-1/2 h-[1700px] w-[1500px] -translate-y-1/2 rounded-full border border-[#D9A44A]/[0.07]" />
 
       <div className="text-center">
         <h2 className="font-serif text-[56px] font-medium leading-[1.04] text-[#F5F1E8] sm:text-[80px] md:text-[92px]">

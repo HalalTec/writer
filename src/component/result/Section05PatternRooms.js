@@ -5,6 +5,27 @@ import { emphasize } from "./experienceUtils";
 const clamp = (value, minimum, maximum) =>
   Math.min(Math.max(value, minimum), maximum);
 
+const EdgeBeams = ({ side }) => (
+  <div
+    className={`pointer-events-none absolute top-1/2 z-10 h-[640px] w-[260px] -translate-y-1/2 overflow-hidden ${
+      side === "left" ? "left-0" : "right-0 scale-x-[-1]"
+    }`}
+  >
+    <div
+      className="absolute inset-0"
+      style={{ background: "radial-gradient(ellipse at 0% 50%, rgba(233,190,120,0.22), transparent 70%)" }}
+    />
+    <div
+      className="absolute left-[-120px] top-1/2 h-[70px] w-[420px] origin-left -rotate-[38deg]"
+      style={{ background: "linear-gradient(to right, rgba(247,214,152,0.34), transparent 78%)", filter: "blur(18px)" }}
+    />
+    <div
+      className="absolute left-[-120px] top-1/2 h-[70px] w-[420px] origin-left rotate-[38deg]"
+      style={{ background: "linear-gradient(to right, rgba(247,214,152,0.30), transparent 78%)", filter: "blur(18px)" }}
+    />
+  </div>
+);
+
 export default function Section05PatternRooms({ title, expanded, highlights }) {
   const cards = (expanded || []).map((statement, index) => ({
     statement,
@@ -131,7 +152,7 @@ export default function Section05PatternRooms({ title, expanded, highlights }) {
             <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.25em] sm:gap-4 sm:text-[13px]">
               <span className="text-[#D9A44A]">Room 5</span>
               <span className="h-4 w-px bg-white/20" />
-              <span className="hidden text-slate-300 sm:inline">{title}</span>
+              <span className="hidden text-slate-300 sm:inline">Walk Into The Pattern</span>
               <span className="text-slate-300 sm:hidden">The Pattern</span>
             </div>
 
@@ -159,14 +180,10 @@ export default function Section05PatternRooms({ title, expanded, highlights }) {
           </div>
         </div>
 
-        <div
-          className="pointer-events-none absolute left-0 top-0 z-10 h-full w-40"
-          style={{ background: "linear-gradient(to right, rgba(233,190,120,0.10), transparent)" }}
-        />
-        <div
-          className="pointer-events-none absolute right-0 top-0 z-10 h-full w-40"
-          style={{ background: "linear-gradient(to left, rgba(233,190,120,0.10), transparent)" }}
-        />
+        {/* Light rakes in from behind the card at both edges, crossing at
+            mid-height the way the design lights the room. */}
+        <EdgeBeams side="left" />
+        <EdgeBeams side="right" />
 
         <div
           className="flex h-full will-change-transform"
@@ -182,17 +199,17 @@ export default function Section05PatternRooms({ title, expanded, highlights }) {
               aria-hidden={index !== active}
             >
               <div
-                className="w-full max-w-5xl rounded-[28px] px-6 py-14 text-center sm:rounded-[36px] sm:px-16 sm:py-20"
+                className="w-full max-w-6xl rounded-[28px] px-6 py-14 text-center sm:rounded-[36px] sm:px-16 sm:py-24"
                 style={{
                   background: "linear-gradient(180deg, #FBF8EF 0%, #F6F1E2 100%)",
                   boxShadow: "0 30px 80px rgba(0,0,0,0.55), 0 0 40px rgba(217,164,74,0.08)",
                 }}
               >
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#C9962E]/40">
-                  <Sparkle className="h-7 w-7 text-[#C9962E]" strokeWidth={1.4} />
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#C9962E]/40 sm:h-20 sm:w-20">
+                  <Sparkle className="h-7 w-7 text-[#C9962E] sm:h-8 sm:w-8" strokeWidth={1.4} />
                 </div>
 
-                <p className="mx-auto mt-8 max-w-3xl font-serif text-[30px] font-medium leading-[1.28] text-[#1B1B20] sm:text-[44px] md:text-[52px]">
+                <p className="mx-auto mt-8 max-w-3xl font-serif text-[30px] font-medium leading-[1.22] text-[#1B1B20] sm:text-[46px] md:text-[58px]">
                   {card.parts.before}
                   {card.parts.gold && <span className="text-[#BE8A2E]">{card.parts.gold}</span>}
                   {card.parts.after}

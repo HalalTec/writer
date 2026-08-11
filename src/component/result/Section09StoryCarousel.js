@@ -14,6 +14,10 @@ import {
 
 /* "As-is" artwork slides load exports dropped into public/results/.
    Until the file exists, a quiet placeholder renders instead. */
+/* The doorway export carries the mock's own ground. Feathering its edges lets
+   it sit on the card without reading as a pasted rectangle. */
+const DOOR_MASK = "radial-gradient(closest-side at 50% 50%, #000 56%, transparent 100%)";
+
 const AsIsImage = ({ src, mobileSrc, alt, className, style, hideOnError = false }) => {
   const [failed, setFailed] = useState(false);
 
@@ -323,83 +327,6 @@ const SlideStoryBegins = () => (
   </div>
 );
 
-/* Golden doorway artwork for the Next Chapter card; a real export at
-   /results/section-9-door.png takes over this CSS/SVG scene when present. */
-const GoldenDoor = () => (
-  <div className="relative flex h-full min-h-[280px] items-center justify-center">
-    <div
-      className="absolute inset-0"
-      style={{ background: "radial-gradient(ellipse at center, rgba(246,206,126,0.5), transparent 68%)" }}
-    />
-    <svg viewBox="0 0 320 320" className="relative h-[92%] max-h-[340px] w-auto">
-      <defs>
-        <linearGradient id="doorGlow" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFF6DC" />
-          <stop offset="60%" stopColor="#FFE3A0" />
-          <stop offset="100%" stopColor="#F2C878" />
-        </linearGradient>
-        <linearGradient id="doorArch" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#EFE2C4" />
-          <stop offset="100%" stopColor="#DCC89B" />
-        </linearGradient>
-        <linearGradient id="doorLeaf" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#E9C878" />
-          <stop offset="100%" stopColor="#C79A45" />
-        </linearGradient>
-      </defs>
-
-      {/* light rays */}
-      <g opacity="0.55" stroke="#E8C77E" strokeWidth="1">
-        {[...Array(9)].map((_, i) => {
-          const angle = -60 + i * 15;
-          const rad = (angle * Math.PI) / 180;
-          return (
-            <line
-              key={i}
-              x1="150"
-              y1="160"
-              x2={150 + Math.cos(rad) * 150}
-              y2={160 + Math.sin(rad) * 150}
-            />
-          );
-        })}
-      </g>
-
-      {/* arch frame */}
-      <path
-        d="M92 268 L92 128 Q92 60 150 60 Q208 60 208 128 L208 268 Z"
-        fill="url(#doorArch)"
-      />
-      {/* glowing opening */}
-      <path
-        d="M104 268 L104 132 Q104 74 150 74 Q196 74 196 132 L196 268 Z"
-        fill="url(#doorGlow)"
-      />
-      {/* open door leaf */}
-      <path d="M196 268 L196 88 L242 116 L242 282 Z" fill="url(#doorLeaf)" />
-      <path d="M236 120 L236 276 M230 124 L230 272" stroke="#A87E33" strokeWidth="2" opacity="0.5" />
-      <circle cx="204" cy="190" r="4" fill="#8A6524" />
-
-      {/* threshold + base */}
-      <rect x="76" y="266" width="168" height="14" rx="6" fill="#E6D3A6" />
-      <rect x="60" y="278" width="200" height="12" rx="6" fill="#DCC894" opacity="0.8" />
-
-      {/* sparkle particles */}
-      <g fill="#E8C77E">
-        {[[60, 100, 2.4], [42, 170, 1.8], [70, 230, 2], [258, 90, 2.2], [276, 160, 1.6], [252, 226, 2.4], [150, 34, 2], [110, 52, 1.4], [196, 44, 1.6]].map(([cx, cy, r], i) => (
-          <circle key={i} cx={cx} cy={cy} r={r} opacity={0.85 - (i % 3) * 0.2} />
-        ))}
-      </g>
-    </svg>
-    <AsIsImage
-      src="/results/section-9-door.png"
-      alt=""
-      hideOnError
-      className="absolute inset-0 h-full w-full object-contain"
-    />
-  </div>
-);
-
 /* Slide H — "Ready to see the whole story?" (client's section 9) */
 const SlideNextChapter = () => (
   <div className="relative h-full w-full overflow-y-auto overflow-x-hidden">
@@ -437,23 +364,40 @@ const SlideNextChapter = () => (
       </p>
 
       {/* main card */}
-      <div className="mt-8 rounded-2xl bg-[#FDFAF2]/90 p-7 shadow-[0_20px_60px_rgba(140,100,40,0.12)] sm:p-9">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.45fr_1fr]">
-          <div>
-            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#BE8A2E] sm:text-[12px]">
-              <Sparkle className="h-3.5 w-3.5" strokeWidth={2} />
-              <span>The Next Step</span>
-            </p>
+      <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#FDFAF2]/90 p-7 shadow-[0_20px_60px_rgba(140,100,40,0.12)] sm:p-9">
+        {/* The mobile design tucks the doorway into the card's top-right
+            corner alongside the copy instead of stacking it underneath. */}
+        <div
+          className="pointer-events-none absolute right-0 top-7 aspect-[356/300] w-1/2 lg:inset-y-0 lg:top-0 lg:aspect-auto lg:h-[82%] lg:w-[44%]"
+          style={{ maskImage: DOOR_MASK, WebkitMaskImage: DOOR_MASK }}
+        >
+          <AsIsImage
+            src="/results/section-9-door.png"
+            alt=""
+            hideOnError
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ mixBlendMode: "darken" }}
+          />
+        </div>
 
-            <h3 className="mt-3 font-serif text-[28px] font-medium text-[#212B36] sm:text-[34px]">
-              Professional Leverage Audit™
-            </h3>
+        <div className="grid items-center gap-8">
+          <div className="lg:pr-[44%]">
+            <div className="pr-[48%] lg:pr-0">
+              <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#BE8A2E] sm:text-[12px]">
+                <Sparkle className="h-3.5 w-3.5" strokeWidth={2} />
+                <span>The Next Step</span>
+              </p>
 
-            <p className="mt-4 max-w-xl text-[14px] leading-[1.65] text-[#3A4350] sm:text-[15px]">
-              A comprehensive extraction and analysis process that uncovers
-              the patterns, evidence and hidden connections behind your career.
-              We go deeper—<span className="text-[#BE8A2E]">far beyond</span> what a 20-minute diagnostic can reveal.
-            </p>
+              <h3 className="mt-3 font-serif text-[24px] font-medium leading-[1.15] text-[#212B36] sm:text-[34px]">
+                Professional Leverage Audit™
+              </h3>
+
+              <p className="mt-4 max-w-xl text-[14px] leading-[1.65] text-[#3A4350] sm:text-[15px]">
+                A comprehensive extraction and analysis process that uncovers
+                the patterns, evidence and hidden connections behind your career.
+                We go deeper—<span className="text-[#BE8A2E]">far beyond</span> what a 20-minute diagnostic can reveal.
+              </p>
+            </div>
 
             <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#C9962E]/20">
               {[
@@ -471,13 +415,11 @@ const SlideNextChapter = () => (
               ))}
             </div>
           </div>
-
-          <GoldenDoor />
         </div>
 
         <button
           type="button"
-          className="group mt-7 flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-b from-[#D8A945] to-[#B8862A] px-6 py-4 text-[16px] font-semibold text-white shadow-[0_10px_30px_rgba(184,134,42,0.35)] transition hover:from-[#E0B453] hover:to-[#C19130] sm:text-[18px]"
+          className="group relative mx-auto mt-7 flex w-full max-w-lg items-center justify-center gap-3 rounded-xl bg-gradient-to-b from-[#D8A945] to-[#B8862A] px-6 py-4 text-[16px] font-semibold text-white shadow-[0_10px_30px_rgba(184,134,42,0.35)] transition hover:from-[#E0B453] hover:to-[#C19130] sm:text-[18px]"
         >
           <span>Continue My Story</span>
           <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -617,7 +559,7 @@ export default function Section09StoryCarousel() {
           type="button"
           aria-label="Previous slide"
           onClick={() => goTo(active - 1)}
-          className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#C9962E]/40 bg-white/30 text-[#BE8A2E] backdrop-blur-[2px] transition hover:bg-white/60"
+          className="absolute left-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 lg:flex items-center justify-center rounded-full border border-[#C9962E]/40 bg-white/30 text-[#BE8A2E] backdrop-blur-[2px] transition hover:bg-white/60"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -627,7 +569,7 @@ export default function Section09StoryCarousel() {
           type="button"
           aria-label="Next slide"
           onClick={() => goTo(active + 1)}
-          className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#C9962E]/40 bg-white/30 text-[#BE8A2E] backdrop-blur-[2px] transition hover:bg-white/60"
+          className="absolute right-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 lg:flex items-center justify-center rounded-full border border-[#C9962E]/40 bg-white/30 text-[#BE8A2E] backdrop-blur-[2px] transition hover:bg-white/60"
         >
           <ChevronRight className="h-5 w-5" />
         </button>

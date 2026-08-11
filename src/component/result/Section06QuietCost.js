@@ -5,7 +5,7 @@ import SceneImage from "./SceneImage";
    path to a glowing horizon, signpost, doors, scattered photographs.
    Drop a real image export in place of this composition when available. */
 const DuskScene = () => (
-  <div className="relative min-h-[300px] overflow-hidden lg:min-h-[520px]">
+  <div className="relative aspect-[792/584] overflow-hidden lg:aspect-auto lg:min-h-[520px]">
     {/* sky */}
     <div
       className="absolute inset-0"
@@ -81,17 +81,26 @@ const DuskScene = () => (
       </g>
     </svg>
 
-    <SceneImage src="/results/section-6-dusk.jpg" />
-
-    {/* blend into card — from the top on mobile (stacked), from the left on desktop */}
-    <div
-      className="absolute inset-x-0 top-0 h-24 lg:inset-y-0 lg:left-0 lg:right-auto lg:h-auto lg:w-64"
-      style={{ background: "linear-gradient(to bottom, #0B0906, transparent)" }}
+    <SceneImage
+      src="/results/section-6-dusk.jpg"
+      mobileSrc="/results/section-6-dusk-mobile.jpg"
     />
+
+    {/* On desktop the scene sits beside the copy, so it fades into the card
+        from the left. The mobile design butts it straight against the quote. */}
     <div
       className="absolute inset-y-0 left-0 hidden w-64 lg:block"
       style={{ background: "linear-gradient(to right, #0B0906, transparent)" }}
     />
+
+    {/* Mobile keeps the scroll cue on the artwork, inside the card. */}
+    <div className="absolute inset-x-0 bottom-4 flex flex-col items-center text-[#D9A44A] lg:hidden">
+      <div className="flex items-center gap-3">
+        <Mouse className="h-5 w-5" strokeWidth={1.6} />
+        <span className="text-[12px] font-semibold uppercase tracking-[0.3em]">Scroll</span>
+      </div>
+      <ChevronDown className="mt-1 h-5 w-5 text-[#D9A44A]/80" />
+    </div>
   </div>
 );
 
@@ -105,7 +114,7 @@ export default function Section06QuietCost({ points }) {
     >
       <div className="w-full max-w-7xl overflow-hidden rounded-[24px] border border-[#4a3a20]/50 bg-[#0B0906]">
         <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-          <div className="px-7 py-12 sm:px-12 sm:py-16">
+          <div className="px-7 pb-5 pt-12 sm:px-12 sm:pt-16 lg:pb-16">
             <h2 className="font-serif text-[38px] font-medium leading-[1.08] text-[#F5F1E8] sm:text-[52px] md:text-[58px]">
               What May Be
               <span className="block text-[#D9A44A]">Quietly Costing You</span>
@@ -118,17 +127,17 @@ export default function Section06QuietCost({ points }) {
               />
             </div>
 
-            <div className="mt-10 space-y-0">
+            <div className="mt-6 space-y-0 lg:mt-10">
               {items.map((point, index) => (
                 <div
                   key={index}
-                  className={`flex items-start gap-6 py-7 ${index > 0 ? "border-t border-white/[0.07]" : ""}`}
+                  className={`flex items-start gap-6 py-5 lg:py-7 ${index > 0 ? "border-t border-white/[0.07]" : ""}`}
                 >
                   <span className="font-serif text-[34px] font-medium leading-none text-[#C9962E] sm:text-[40px]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="mt-1 w-px self-stretch bg-white/15" />
-                  <p className="font-serif text-[18px] leading-[1.55] text-[#E9E4D8] sm:text-[21px]">
+                  <p className="font-serif text-[18px] leading-[1.35] text-[#E9E4D8] sm:text-[21px] lg:leading-[1.55]">
                     {point}
                   </p>
                 </div>
@@ -148,11 +157,11 @@ export default function Section06QuietCost({ points }) {
         </div>
       </div>
 
-      <div className="mt-7 flex items-center gap-3 text-[#D9A44A]">
+      <div className="mt-7 hidden items-center gap-3 text-[#D9A44A] lg:flex">
         <Mouse className="h-5 w-5" strokeWidth={1.6} />
         <span className="text-[12px] font-semibold uppercase tracking-[0.3em]">Scroll</span>
       </div>
-      <ChevronDown className="mt-1 h-5 w-5 text-[#D9A44A]/80" />
+      <ChevronDown className="mt-1 hidden h-5 w-5 text-[#D9A44A]/80 lg:block" />
 
       {/* bottom hairline */}
       <div className="mt-5 h-px w-64 bg-gradient-to-r from-transparent via-[#D9A44A]/70 to-transparent" />

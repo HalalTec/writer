@@ -1,5 +1,5 @@
 import { Sparkle } from "lucide-react";
-import SceneImage from "./SceneImage";
+import SceneImage, { useSceneImage } from "./SceneImage";
 
 /* Light scene: stone steps rising to an open doorway filled with sunlight.
    Swap for the real image export when available. */
@@ -60,31 +60,43 @@ const DoorwayScene = () => (
       </g>
     </svg>
 
-    <SceneImage src="/results/section-8-doorway.jpg" />
+    <SceneImage src="/results/section-8-doorway-mobile.jpg" />
   </div>
 );
 
+const DOORWAY_ART = "/results/section-8-doorway.jpg";
+const DOORWAY_MASK =
+  "radial-gradient(125% 115% at 100% 25%, #000 42%, rgba(0,0,0,0.5) 66%, transparent 86%)";
+
 export default function Section08OpensUp({ points }) {
+  const doorwayArtReady = useSceneImage(DOORWAY_ART);
   const items = points.slice(0, 2);
 
   return (
     <section id="xp-section-8" className="relative min-h-screen overflow-hidden">
       <div className="absolute inset-0" style={{ background: "linear-gradient(160deg, #FAF7EF 0%, #F6F0E1 100%)" }} />
 
-      {/* Mobile: doorway as a top background behind the content */}
-      <div className="pointer-events-none absolute right-0 top-0 h-[54%] w-[82%] lg:hidden">
+      {/* The design runs the scene across the whole frame, so the export is
+          positioned against the section rather than boxed in the grid column. */}
+      {doorwayArtReady && (
+        <img
+          src={DOORWAY_ART}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover lg:block"
+        />
+      )}
+
+      {/* Mobile: the doorway sits in the upper right and dissolves into the
+          page. Masked rather than overlaid so it leaves no edge. */}
+      <div
+        className="pointer-events-none absolute right-0 top-[100px] h-[380px] w-[80%] overflow-hidden lg:hidden"
+        style={{ maskImage: DOORWAY_MASK, WebkitMaskImage: DOORWAY_MASK }}
+      >
         <DoorwayScene />
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(to left, transparent 40%, #FAF7EF)" }}
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-32"
-          style={{ background: "linear-gradient(to top, #FAF7EF, transparent)" }}
-        />
       </div>
 
-      <div className="relative mx-auto grid min-h-screen w-full max-w-7xl items-center gap-6 px-6 py-16 sm:px-10 lg:grid-cols-[1fr_1.05fr]">
+      <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-7xl items-center gap-6 px-6 py-16 sm:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <div>
           <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#C9962E]/30">
             <Sparkle className="h-6 w-6 text-[#C9962E]" strokeWidth={1.4} />
@@ -133,9 +145,7 @@ export default function Section08OpensUp({ points }) {
           </div>
         </div>
 
-        <div className="hidden lg:block">
-          <DoorwayScene />
-        </div>
+        <div className="hidden lg:block">{doorwayArtReady ? null : <DoorwayScene />}</div>
       </div>
     </section>
   );

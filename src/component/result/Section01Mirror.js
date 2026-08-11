@@ -103,6 +103,11 @@ export default function Section01Mirror({ name, subline, highlight }) {
   const firstSentence = sentenceMatch?.[1] || observationText;
   const remainingObservation = sentenceMatch?.[2] || "";
   const statement = emphasize(firstSentence, highlight);
+  /* The mobile design leads the remainder with its first sentence set brighter
+     than the paragraph that follows it. */
+  const remainderMatch = remainingObservation.match(/^(.+?[.!?])(?:\s+|$)([\s\S]*)$/);
+  const remainderLead = remainderMatch?.[1] || remainingObservation;
+  const remainderRest = remainderMatch?.[2] || "";
 
   return (
     <section
@@ -110,28 +115,28 @@ export default function Section01Mirror({ name, subline, highlight }) {
       className="relative flex min-h-screen items-center overflow-hidden bg-[#050505]"
     >
       {/* ---------- Mobile ---------- */}
-      <div className="flex min-h-screen w-full flex-col px-6 pb-14 pt-10 lg:hidden">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#D9A44A]/50">
+      <div className="flex min-h-screen w-full flex-col px-6 pt-8 lg:hidden">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9A44A]/50">
           <Sparkle className="h-5 w-5 text-[#D9A44A]" strokeWidth={1.5} />
         </div>
 
-        <p className="mt-6 text-[12px] font-semibold uppercase tracking-[0.3em] text-[#D9A44A]">
+        <p className="mt-5 text-[12px] font-semibold uppercase tracking-[0.28em] text-[#D9A44A]">
           Your Professional Mirror
         </p>
 
-        <p className="mt-3 text-[26px] font-medium text-[#F5F1E8]">
+        <p className="mt-3 text-[22px] text-[#F5F1E8]">
           <span className="text-slate-400">Hello, </span>
           {mobileName ? `${mobileName}.` : ""}
         </p>
 
-        <div className="relative mt-5 h-px w-56 bg-gradient-to-r from-[#D9A44A]/80 via-[#D9A44A]/30 to-transparent">
+        <div className="relative mt-4 h-px w-32 bg-gradient-to-r from-[#D9A44A]/80 via-[#D9A44A]/30 to-transparent">
           <div
-            className="absolute -top-[3px] left-8 h-[7px] w-20"
+            className="absolute -top-[3px] left-6 h-[7px] w-16"
             style={{ background: "radial-gradient(ellipse at center, rgba(240,210,144,0.6), transparent 70%)" }}
           />
         </div>
 
-        <h1 className="mt-6 font-serif text-[42px] font-medium leading-[1.08] text-[#F5F1E8]">
+        <h1 className="mt-5 font-serif text-[34px] font-medium leading-[1.1] text-[#F5F1E8]">
           {statement.before}
           {statement.gold && <span className="text-[#D9A44A]">{statement.gold}</span>}
           {statement.after}
@@ -139,35 +144,47 @@ export default function Section01Mirror({ name, subline, highlight }) {
 
         {remainingObservation && (
           <>
-            <div className="relative mt-8 h-px w-56 bg-gradient-to-r from-[#D9A44A]/70 to-transparent">
+            <div className="relative mt-6 h-px w-32 bg-gradient-to-r from-[#D9A44A]/70 to-transparent">
               <div
-                className="absolute -top-[3px] left-6 h-[6px] w-16"
+                className="absolute -top-[3px] left-5 h-[6px] w-14"
                 style={{ background: "radial-gradient(ellipse at center, rgba(240,210,144,0.5), transparent 70%)" }}
               />
             </div>
 
-            <p className="mt-7 text-[16px] leading-[1.7] text-slate-400">
-              {remainingObservation}
+            <p className="mt-6 text-[16px] leading-[1.6] text-[#E9E4D8]">
+              {remainderLead}
             </p>
+
+            {remainderRest && (
+              <p className="mt-4 text-[16px] leading-[1.6] text-slate-400">
+                {remainderRest}
+              </p>
+            )}
           </>
         )}
 
-        <div className="relative mt-2 min-h-[440px] flex-1">
+        {/* The photograph bleeds to the screen edges under the copy, with the
+            scroll cue sitting on top of it. */}
+        <div className="relative -mx-6 mt-auto aspect-[586/1024] pt-6">
           <MirrorScene />
-        </div>
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 h-24"
+            style={{ background: "linear-gradient(to bottom, #050505, transparent)" }}
+          />
 
-        <button
-          type="button"
-          onClick={() => scrollToSection("xp-section-2")}
-          className="mt-6 flex flex-col items-center gap-3 self-center"
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9A44A]/60 text-[#D9A44A]">
-            <ChevronDown className="h-5 w-5" />
-          </span>
-          <span className="text-[12px] font-semibold uppercase tracking-[0.3em] text-[#D9A44A]">
-            Scroll to Continue
-          </span>
-        </button>
+          <button
+            type="button"
+            onClick={() => scrollToSection("xp-section-2")}
+            className="absolute inset-x-0 bottom-6 flex flex-col items-center gap-3"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D9A44A]/60 text-[#D9A44A]">
+              <ChevronDown className="h-5 w-5" />
+            </span>
+            <span className="text-[12px] font-semibold uppercase tracking-[0.3em] text-[#D9A44A]">
+              Scroll to Continue
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* ---------- Desktop ---------- */}
