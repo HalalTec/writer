@@ -18,3 +18,4 @@ server.out.log
 server.err.log
 .vercel
 /data
+.claude
