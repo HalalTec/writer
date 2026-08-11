@@ -108,6 +108,7 @@ const SlideStoryIntro = ({ onAdvance }) => (
 
       <p className="mt-9 max-w-sm text-[16px] leading-[1.7] text-[#5B6470] sm:text-[18px]">
         Everything you&rsquo;ve seen so far came
+        <br />
         from the answers you gave today.
       </p>
     </div>

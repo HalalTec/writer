@@ -27,9 +27,7 @@ Present (extracted from the design mocks):
   section-9-door.png          Golden doorway for the next-chapter CTA. Carries
                               the mock's own ground, so it is drawn with
                               mix-blend-mode: darken and a feathered mask.
-
-Still wanted — this slide falls back to its CSS scene:
-  section-8a-bg.jpg           Carousel slide 1 sunrise mountains (optional).
-                              The mock bakes the heading, the scroll cue and a
-                              dot row over the art; removing them cleanly needs
-                              retouching, not a crop.
+  section-8a-bg.jpg           Carousel slide 1 sunrise mountains. The mock
+                              bakes the badge, dot row, heading and scroll cue
+                              over the photograph, so this one is inpainted
+                              rather than cropped — see tools/repair-8a-bg.sh.
