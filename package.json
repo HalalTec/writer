@@ -14,8 +14,8 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "react-app-rewired start",
-    "build": "react-app-rewired build && node scripts/generate-route-metadata.js",
+    "start": "node init && react-app-rewired start",
+    "build": "node init && react-app-rewired build && node scripts/generate-route-metadata.js",
     "test": "react-app-rewired test",
     "serve": "node server.js",
     "test:ci": "react-app-rewired test --watchAll=false",
