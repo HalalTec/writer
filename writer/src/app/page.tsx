@@ -1,0 +1,8 @@
+import Link from "next/link";
+import { prisma } from "@/lib/prisma";
+import WritingCard from "@/components/WritingCard";
+export default async function Home() {
+ const featured=await prisma.writing.findMany({where:{status:"published",isPublic:true},orderBy:{publishedAt:"desc"},take:6,include:{user:{select:{name:true}}}});
+ return <><section className="py-16 md:py-24 text-center"><p className="text-indigo-600 font-semibold mb-3">A home for your words</p><h1 className="text-4xl md:text-6xl font-bold tracking-tight max-w-3xl mx-auto">Your ideas deserve to be <span className="text-indigo-600">read.</span></h1><p className="text-gray-600 text-lg max-w-2xl mx-auto mt-6">Write stories, articles, journals, poems and essays. Keep them private or share your work with the world.</p><div className="flex justify-center gap-3 mt-8"><Link href="/register" className="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700">Start writing</Link><Link href="/explore" className="bg-white border px-6 py-3 rounded-lg font-medium hover:bg-gray-50">Explore writings</Link></div></section>
+ <section className="pb-12"><div className="flex items-center justify-between mb-6"><div><h2 className="text-2xl font-bold">Featured writings</h2><p className="text-gray-500 mt-1">Discover what people are sharing.</p></div><Link href="/explore" className="text-indigo-600 font-medium text-sm">Explore all →</Link></div>{featured.length?<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{featured.map(w=><WritingCard key={w.id} writing={w} showAuthor/>)}</div>:<div className="bg-white border rounded-xl p-12 text-center text-gray-500">No published writings yet. Be the first to share something.</div>}</section></>;
+}
